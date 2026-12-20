@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Open: rise into place and fade in. 200 ms, decelerate — reads as "up from the
+     mini player", without being slow. System animator-duration scale applies. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:interpolator/decelerate_quad"
+    android:duration="200">
+    <translate android:fromYDelta="6%" android:toYDelta="0" />
+    <alpha android:fromAlpha="0.0" android:toAlpha="1.0" />
+</set>

@@ -1,10 +1,12 @@
 package com.bee.chorus
 
+import android.app.Activity
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.IntentSender
 import android.media.MediaScannerConnection
+import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
 import android.view.View
@@ -108,6 +110,19 @@ class PlayerActivity : AppCompatActivity() {
         CycleMode.applyTheme(this, cycle)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_player)
+
+        // Activity transitions: the player rises over the library (a slide-up reads as
+        // "grown from the mini player"). API 34+ has overrideActivityTransition, which
+        // also covers back/close; older paths use the classic pending-transition pair,
+        // with the close half wired in finish().
+        if (Build.VERSION.SDK_INT >= 34) {
+            overrideActivityTransition(
+                Activity.OVERRIDE_TRANSITION_OPEN, R.anim.slide_up_in, R.anim.stay)
+            overrideActivityTransition(
+                Activity.OVERRIDE_TRANSITION_CLOSE, R.anim.stay, R.anim.slide_down_out)
+        } else {
+            overridePendingTransition(R.anim.slide_up_in, R.anim.stay)
+        }
 
         // Edge-to-edge is forced at targetSdk 36; inset so controls clear the
         // status and navigation bars.
@@ -398,6 +413,15 @@ class PlayerActivity : AppCompatActivity() {
         // covers anything still in flight.
         io.shutdown()
         super.onDestroy()
+    }
+
+    override fun finish() {
+        super.finish()
+        // Pre-34 devices: the close half of the transition (34+ handles it via
+        // overrideActivityTransition(OVER_TRANSITION_CLOSE) set in onCreate).
+        if (Build.VERSION.SDK_INT < 34) {
+            overridePendingTransition(R.anim.stay, R.anim.slide_down_out)
+        }
     }
 
     companion object {

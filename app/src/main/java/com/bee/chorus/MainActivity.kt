@@ -14,6 +14,7 @@ import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.view.Gravity
 import android.view.View
+import android.view.animation.DecelerateInterpolator
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -1561,6 +1562,7 @@ class MainActivity : AppCompatActivity() {
 
     /** Show one content view, hide the rest of the top-level panels. */
     private fun show(target: Int) {
+        val previous = activePanel
         activePanel = target
         // Back has somewhere to step out of everywhere except the track screen (see
         // stepBack); there the system handles it and the app leaves the normal way.
@@ -1570,12 +1572,26 @@ class MainActivity : AppCompatActivity() {
             R.id.playlist_home, R.id.playlist_panel, R.id.search_panel, R.id.queue_panel,
             R.id.settings_panel
         )
+        var incoming: View? = null
         for (id in panels) {
             val v: View = findViewById(id)
+            val wasVisible = v.visibility == View.VISIBLE
             v.visibility = if (id == target) View.VISIBLE else View.GONE
+            if (id == target && !wasVisible) incoming = v
         }
         // The rail belongs to one panel: refresh it now that a different one is up.
         updateAzRail()
+        // Panel change animation: a 180 ms fade and rise on the incoming panel.
+        // ViewPropertyAnimator follows the system's animator-duration scale, so a
+        // user with "remove animations" on gets a plain swap for free.
+        if (incoming != null && previous != target) {
+            incoming.alpha = 0f
+            incoming.translationY = 24f
+            incoming.animate().alpha(1f).translationY(0f).setDuration(180L)
+                .setInterpolator(DecelerateInterpolator())
+                .withEndAction { incoming.translationY = 0f }
+                .start()
+        }
         // Keep the strip in step with the content. playlist_panel is the Lists tab's own
         // detail screen, so opening a playlist leaves that tab lit.
         PANEL_TABS[target]?.let { highlightTab(it) }
