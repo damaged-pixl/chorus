@@ -1,0 +1,196 @@
+package com.bee.chorus.playback
+
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackParameters
+import androidx.media3.common.Player
+import androidx.media3.exoplayer.ExoPlayer
+import com.bee.chorus.data.Settings
+import java.util.concurrent.Executors
+import java.util.concurrent.ThreadFactory
+
+/**
+ * Dual-player crossfade that never swaps the session player.
+ *
+ * Design, and why: Media3's [MediaSession] is built on exactly one [Player], and
+ * every consumer — the notification, the widget, the sleep timer, queue persistence —
+ * reads that one object. A classic two-player crossfade swaps players mid-track, which
+ * breaks all of those unless the session is rebuilt on a delegating player. This
+ * instead keeps the session player as the *only* session player:
+ *
+ *  1. When the main player enters the last `fade` seconds of a track, a *shadow*
+ *     [ExoPlayer] is created on the same audio session id (so the equaliser keeps
+ *     shaping both), with its own [ReplayGainProvider] (so the incoming track carries
+ *     its own gain rather than the outgoing one's).
+ *  2. Over the fade window the main player's volume ramps down while the shadow ramps
+ *     in, playing the next queue item.
+ *  3. At the moment the main player would naturally auto-advance, the shadow is at
+ *     (or within a few ms of) the same content position. The takeover seeks the main
+ *     player to that position in the now-current item, restores its volume, and
+ *     releases the shadow. The seek lands on audio the shadow was already producing,
+ *     so the handover is masked by the fade itself.
+ *
+ * Cancel rules (all restore the main volume to 1): pause, skip, seek, queue-shape
+ * change, idle. The shadow never requests audio focus and never becomes the session
+ * player, so nothing outside this class can see it.
+ *
+ * ReplayGain compromise, stated plainly: during the fade the *outgoing* tail plays
+ * through the main player's gain while the *incoming* head plays through the shadow's
+ * own gain — both correct for their own track. Only if a change of ReplayGain mode
+ * lands inside a fade window would one side carry a stale factor until the transition.
+ */
+class Crossfade(
+    private val context: Context,
+    private val audioSessionId: Int,
+    private val replayGainMode: () -> Settings.ReplayGainMode,
+) {
+
+    private val handler = Handler(Looper.getMainLooper())
+    private val gainIo = Executors.newSingleThreadExecutor(DaemonThreadFactory)
+
+    private var fading = false
+    private var shadow: ExoPlayer? = null
+    private var shadowGain: ReplayGainProvider? = null
+    private var hostVolume = 1f
+    private var elapsedMs = 0L
+    private var fadeMs = 0L
+    private var tick: Runnable? = null
+
+    /** True while a fade window is open. The service checks this on every transition. */
+    val isFading: Boolean get() = fading
+
+    /**
+     * Called from the service's `onEvents` hook. Arms the fade when the host player
+     * has entered the last `fade` seconds of a track that has a next item to fade
+     * into. Cheap to call often: every guard is a field or a seek-free read.
+     */
+    fun maybeArm(player: Player) {
+        if (fading) return
+        val seconds = Settings.crossfadeSeconds(context)
+        if (seconds <= 0) return
+        // End-of-track sleep must stop at the boundary it was promised, not glide
+        // past it into a fade.
+        if (SleepTimer.mode() == SleepTimer.Mode.END_OF_TRACK) return
+        if (!player.isPlaying || player.playbackState != Player.STATE_READY) return
+        if (player.repeatMode == Player.REPEAT_MODE_ONE) return
+        val duration = player.duration
+        if (duration == C.TIME_UNSET || duration <= 0L) return
+        val fade = seconds * 1000L
+        if (duration <= fade * 2L) return
+        if (player.currentPosition < duration - fade) return
+        val nextIndex = player.nextMediaItemIndex
+        if (nextIndex == C.INDEX_UNSET) return
+        val next: MediaItem = player.getMediaItemAt(nextIndex)
+        if (next.mediaId == player.currentMediaItem?.mediaId) return
+        val uri = next.localConfiguration?.uri ?: return
+
+        val host = player
+        val ownGain = ReplayGainProvider()
+        val sp = ExoPlayer.Builder(context, ChorusRenderersFactory(context, ownGain))
+            .setAudioAttributes(
+                androidx.media3.common.AudioAttributes.Builder()
+                    .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
+                    .setUsage(C.USAGE_MEDIA)
+                    .build(),
+                /* handleAudioFocus = */ false   // the session player owns focus
+            )
+            .build()
+        sp.setAudioSessionId(audioSessionId)
+        sp.volume = 0f
+        sp.playbackParameters = PlaybackParameters(host.playbackParameters.speed)
+        sp.setMediaItem(next)
+        sp.prepare()
+        sp.play()
+        // The incoming track's gain is parsed off the playback looper, same as the
+        // service does at a transition.
+        val id = next.mediaId.toLongOrNull()
+        val mode = replayGainMode()
+        if (id != null) {
+            gainIo.execute { ownGain.setFactor(ReplayGain.factorFor(context, id, uri, mode)) }
+        }
+
+        shadow = sp
+        shadowGain = ownGain
+        fading = true
+        elapsedMs = 0L
+        fadeMs = fade
+
+        // Volume ramp: ~24 steps over the window keeps the fade smooth without a
+        // dedicated animation clock. Each step is one volume write per player.
+        val steps = 24
+        val stepMs = fade / steps
+        var i = 0
+        val run = Runnable { /* replaced below */ }
+        val loop = object : Runnable {
+            override fun run() {
+                if (!fading) return
+                i++
+                elapsedMs = (i * stepMs).coerceAtMost(fadeMs)
+                val t = elapsedMs.toFloat() / fadeMs
+                hostVolume = 1f - t
+                host.volume = hostVolume
+                shadow?.volume = t
+                if (i < steps) handler.postDelayed(this, stepMs)
+            }
+        }
+        tick = loop
+        handler.postDelayed(loop, stepMs)
+    }
+
+    /**
+     * The main player just transitioned while a fade was open. [elapsedMs] is how much
+     * of the incoming track the shadow has already produced, so the host seeks there
+     * and carries on: nothing outside this class ever learns a crossfade happened.
+     */
+    fun completeTakeover(player: Player) {
+        if (!fading) return
+        stopRamp()
+        val pos = elapsedMs
+        player.volume = 1f
+        hostVolume = 1f
+        if (pos in 1 until (player.duration.takeIf { it != C.TIME_UNSET } ?: Long.MAX_VALUE)) {
+            player.seekTo(pos)
+        }
+        releaseShadow()
+    }
+
+    /**
+     * Any exit that is not the natural transition — pause, skip, seek, queue-shape
+     * change, idle. Restores the host volume and drops the shadow; the next arm
+     * starts fresh from wherever playback actually is.
+     */
+    fun cancel(player: Player?) {
+        if (!fading) return
+        stopRamp()
+        player?.volume = 1f
+        hostVolume = 1f
+        releaseShadow()
+    }
+
+    private fun stopRamp() {
+        tick?.let { handler.removeCallbacks(it) }
+        tick = null
+        fading = false
+    }
+
+    private fun releaseShadow() {
+        shadow?.release()
+        shadow = null
+        shadowGain = null
+    }
+
+    /** Service teardown: everything the fade owns dies with it (no persistence). */
+    fun release() {
+        stopRamp()
+        releaseShadow()
+        gainIo.shutdownNow()
+    }
+
+    private object DaemonThreadFactory : ThreadFactory {
+        override fun newThread(r: Runnable): Thread =
+            Thread(r, "chorus-fade-gain").apply { isDaemon = true }
+    }
+}

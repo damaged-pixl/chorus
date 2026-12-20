@@ -66,6 +66,12 @@ object Settings {
     private const val KEY_SPEED = "playback_speed"
     private const val DEFAULT_SPEED = 1f
 
+    // Crossfade: seconds of overlap between tracks; 0 disables it. The service reads
+    // this at the fade point of each track, so a change needs no listener — the next
+    // track boundary simply picks the new value up.
+    private const val KEY_CROSSFADE_SECONDS = "crossfade_seconds"
+    private const val DEFAULT_CROSSFADE_SECONDS = 0
+
     // Sleep-timer restore state: a wall-clock epoch-ms deadline (the only clock that
     // still means something after the process has been killed) or the end-of-track
     // flag, written as one atomic pair so a reader never sees a half-updated timer.
@@ -218,6 +224,14 @@ object Settings {
     /** Playback speed multiplier; 1f is normal. Written by `PlayerHolder.setSpeed`. */
     fun speed(ctx: Context): Float =
         prefs(ctx).getFloat(KEY_SPEED, DEFAULT_SPEED)
+
+    /** Seconds of crossfade between tracks; 0 (the default) is off. */
+    fun crossfadeSeconds(ctx: Context): Int =
+        prefs(ctx).getInt(KEY_CROSSFADE_SECONDS, DEFAULT_CROSSFADE_SECONDS)
+
+    fun setCrossfadeSeconds(ctx: Context, value: Int) {
+        prefs(ctx).edit().putInt(KEY_CROSSFADE_SECONDS, value).apply()
+    }
 
     fun setSpeed(ctx: Context, value: Float) {
         prefs(ctx).edit().putFloat(KEY_SPEED, value).apply()

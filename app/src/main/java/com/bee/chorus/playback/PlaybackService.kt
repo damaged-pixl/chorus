@@ -40,11 +40,24 @@ import java.util.concurrent.ThreadFactory
  * Gapless playback: nothing here opts *out* of it. ExoPlayer applies encoded gapless
  * metadata (MP3 LAME/Xing gapless info, FLAC SEEKTABLE+padding trimming) in
  * DefaultAudioSink by default, and the sink chain ([ChorusRenderersFactory]) preserves
- * that. There is deliberately no crossfade.
+ * that. Optional crossfade ([Crossfade]) also never swaps this player: a shadow player
+ * carries the incoming track during the fade, and this player seeks into it at the
+ * natural transition, so the session, the queue and every consumer stay coherent.
  */
 class PlaybackService : MediaSessionService() {
 
     private var mediaSession: MediaSession? = null
+
+    /**
+     * The audio session id picked in [onCreate] for the main player's sink. The
+     * crossfade's shadow player reuses it, so one equaliser shapes both players.
+     */
+    private var audioSessionId: Int = 0
+
+    /** The crossfade controller; lazy because it needs [audioSessionId] first. */
+    private val crossfade by lazy {
+        Crossfade(applicationContext, audioSessionId) { Settings.replayGainMode(this) }
+    }
 
     /**
      * Service IO: play-stat and queue-snapshot writes, one daemon thread, so a transition
@@ -110,6 +123,7 @@ class PlaybackService : MediaSessionService() {
         // the sink is built on it from the first frame, nothing has to be torn down, and
         // the equaliser can attach straight away instead of racing the first buffer.
         val sessionId = Util.generateAudioSessionId(this)
+        audioSessionId = sessionId
         player.setAudioSessionId(sessionId)
         equaliser.attach(sessionId)
 
@@ -131,12 +145,28 @@ class PlaybackService : MediaSessionService() {
         // (auto-advance, user skip, new queue) counts as one genuine play of the new track.
         player.addListener(object : Player.Listener {
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+                // A crossfade's takeover comes first: the host seeks to where the
+                // shadow's audio left off, so the stats write below records a play of
+                // the item actually being listened to.
+                if (crossfade.isFading) crossfade.completeTakeover(player)
                 val id = mediaItem?.mediaId?.toLongOrNull() ?: return
                 statsIo.execute { statsStore.recordPlay(id) }
                 // ReplayGain. The URI lives on the item's local configuration (built by
                 // PlayerHolder/restore); no URI, no gain. Parsed on the IO thread and
                 // cached per id, so only the first play of an untagged track costs a read.
                 applyGain(mediaItem, Settings.replayGainMode(this@PlaybackService))
+            }
+
+            // The fade is a playing-state machine: any pause, skip or seek is an exit,
+            // and the volumes go back where they were.
+            override fun onIsPlayingChanged(isPlaying: Boolean) {
+                if (!isPlaying) crossfade.cancel(player)
+            }
+
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState == Player.STATE_IDLE || playbackState == Player.STATE_ENDED) {
+                    crossfade.cancel(player)
+                }
             }
 
             // A session id change (our own setAudioSessionId, or a future one) re-hangs the
@@ -150,6 +180,9 @@ class PlaybackService : MediaSessionService() {
             // avoids polling; the existing code above is untouched.
             override fun onEvents(player: Player, events: Player.Events) {
                 ChorusWidget.push(this@PlaybackService, player)
+                // Crossfade arming is a cheap guard away: the settings read happens
+                // only when the fade-point test passes.
+                crossfade.maybeArm(player)
                 // Queue persistence: every meaningful change arrives here (transition,
                 // queue edit, shuffle/repeat flip, play/pause = a fresh position to save).
                 persistHandler.removeCallbacks(persistQueue)
@@ -421,6 +454,7 @@ class PlaybackService : MediaSessionService() {
         Settings.removeEqualiserListener(equaliserListener)
         // The effect is attached to the player's session, so it goes first: releasing the
         // player underneath a live effect leaves the platform holding a dead session.
+        crossfade.release()
         equaliser.release()
         // Same reasoning, and the same pairing: one registration in onCreate, one removal here.
         audioManager.unregisterAudioDeviceCallback(deviceCallback)

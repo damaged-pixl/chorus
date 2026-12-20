@@ -1316,6 +1316,29 @@ class MainActivity : AppCompatActivity() {
                 .chorusShow()
         }
 
+        // Crossfade: off, or a fade length in seconds.
+        val crossfadeValue = findViewById<TextView>(R.id.settings_crossfade_value)
+        fun showCrossfade() {
+            val s = Settings.crossfadeSeconds(this)
+            crossfadeValue.text = if (s == 0) "Off" else "$s s"
+        }
+        showCrossfade()
+        findViewById<View>(R.id.settings_crossfade).setOnClickListener {
+            val seconds = intArrayOf(0, 2, 4, 6, 8, 10)
+            val labels = arrayOf("Off", "2 seconds", "4 seconds", "6 seconds", "8 seconds", "10 seconds")
+            val current = seconds.indexOf(Settings.crossfadeSeconds(this)).coerceAtLeast(0)
+            var dialog: AlertDialog? = null
+            dialog = Dialogs.builder(this)
+                .setTitle("Crossfade")
+                .setSingleChoiceItems(labels, current) { _, which ->
+                    Settings.setCrossfadeSeconds(this, seconds[which])
+                    showCrossfade()
+                    dialog?.dismiss()
+                }
+                .setNegativeButton("Cancel", null)
+                .chorusShow()
+        }
+
         // Equaliser: the phone's own effect chain, as one of its presets or hand-set bands.
         val eqValue = findViewById<TextView>(R.id.settings_equaliser_value)
         fun showEqualiser() {
