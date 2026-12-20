@@ -58,9 +58,40 @@ class Crossfade(
     private var elapsedMs = 0L
     private var fadeMs = 0L
     private var tick: Runnable? = null
+    private var host: Player? = null
 
     /** True while a fade window is open. The service checks this on every transition. */
     val isFading: Boolean get() = fading
+
+    /**
+     * A 500 ms arm-check ticker. Player events fire only at discrete moments — play,
+     * pause, seek, transition — and a track plays for minutes without any of them, so
+     * the fade-point test has to run on a clock, exactly like the UI's seek-bar tick.
+     * The guard inside [maybeArm] makes every tick a no-op while nothing is near its
+     * end; the ticker runs only while the host is playing.
+     */
+    private val armTicker = object : Runnable {
+        override fun run() {
+            host?.let { maybeArm(it) }
+            if (host != null) handler.postDelayed(this, 500L)
+        }
+    }
+
+    /** The host started (or resumed) playing: the ticker follows it. */
+    fun onHostPlaying(player: Player) {
+        host = player
+        handler.removeCallbacks(armTicker)
+        handler.postDelayed(armTicker, 500L)
+        // A resume can land straight inside a fade window; one arm-check now, and the
+        // ticker keeps testing from here.
+        maybeArm(player)
+    }
+
+    /** The host paused: any open fade is cancelled and the ticker stops. */
+    fun onHostPaused(player: Player) {
+        handler.removeCallbacks(armTicker)
+        cancel(player)
+    }
 
     /**
      * Called from the service's `onEvents` hook. Arms the fade when the host player
@@ -185,6 +216,8 @@ class Crossfade(
     /** Service teardown: everything the fade owns dies with it (no persistence). */
     fun release() {
         stopRamp()
+        handler.removeCallbacks(armTicker)
+        host = null
         releaseShadow()
         gainIo.shutdownNow()
     }

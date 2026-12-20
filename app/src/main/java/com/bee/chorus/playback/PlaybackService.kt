@@ -157,10 +157,12 @@ class PlaybackService : MediaSessionService() {
                 applyGain(mediaItem, Settings.replayGainMode(this@PlaybackService))
             }
 
-            // The fade is a playing-state machine: any pause, skip or seek is an exit,
-            // and the volumes go back where they were.
+            // The fade is a playing-state machine: playing starts the arm-check ticker,
+            // and any pause, skip or seek is an exit — the volumes go back where they
+            // were and the ticker stops until the next play.
             override fun onIsPlayingChanged(isPlaying: Boolean) {
-                if (!isPlaying) crossfade.cancel(player)
+                if (isPlaying) crossfade.onHostPlaying(player)
+                else crossfade.onHostPaused(player)
             }
 
             override fun onPlaybackStateChanged(playbackState: Int) {
