@@ -72,7 +72,7 @@ class SearchPanel @JvmOverloads constructor(
         input = findViewById(R.id.search_input)
         status = findViewById(R.id.search_status)
         emptyView = findViewById(R.id.search_empty)
-        listView = findViewById(R.id.search_list)
+        listView = findViewById<RecyclerView>(R.id.search_list).also { Ui.fastItemAnimator(it) }
 
         listView.layoutManager = LinearLayoutManager(context)
         listView.adapter = adapter

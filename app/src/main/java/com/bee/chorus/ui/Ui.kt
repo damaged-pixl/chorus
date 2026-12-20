@@ -10,6 +10,7 @@ import android.graphics.drawable.RippleDrawable
 import android.graphics.drawable.StateListDrawable
 import android.util.TypedValue
 import androidx.core.graphics.ColorUtils
+import androidx.recyclerview.widget.RecyclerView
 import com.bee.chorus.R
 
 /**
@@ -26,6 +27,21 @@ import com.bee.chorus.R
  * automatically.
  */
 internal object Ui {
+
+    /**
+     * A tuned [DefaultItemAnimator] for every list: adds and moves at 150 ms, removes
+     * at 120 ms — the stock 250 ms reads as sluggish on a queue reorder or an
+     * add-to-queue. Installed per RecyclerView at its setup site.
+     */
+    fun fastItemAnimator(rv: RecyclerView) {
+        val a = androidx.recyclerview.widget.DefaultItemAnimator()
+        a.addDuration = 150L
+        a.removeDuration = 120L
+        a.moveDuration = 150L
+        a.changeDuration = 120L
+        a.supportsChangeAnimations = false   // no cross-fade on a rebind: rows stay put
+        rv.itemAnimator = a
+    }
 
     /** Tint alpha for the selected tab's pill: a hint of accent, never a solid block. */
     private const val TINT_ALPHA = 0x26

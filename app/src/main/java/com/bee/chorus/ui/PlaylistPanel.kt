@@ -86,7 +86,7 @@ class PlaylistPanel @JvmOverloads constructor(
         playAllButton = findViewById(R.id.playlist_play_all)
         shuffleAllButton = findViewById(R.id.playlist_shuffle_all)
         exportButton = findViewById(R.id.playlist_export)
-        listView = findViewById(R.id.playlist_list)
+        listView = findViewById<RecyclerView>(R.id.playlist_list).also { Ui.fastItemAnimator(it) }
 
         listView.layoutManager = LinearLayoutManager(context)
         listView.adapter = adapter

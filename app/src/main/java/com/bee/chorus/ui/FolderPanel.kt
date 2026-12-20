@@ -69,7 +69,7 @@ class FolderPanel @JvmOverloads constructor(
 
         crumbBar = findViewById(R.id.folder_crumbs)
         emptyView = findViewById(R.id.folder_empty)
-        listView = findViewById(R.id.folder_list)
+        listView = findViewById<RecyclerView>(R.id.folder_list).also { Ui.fastItemAnimator(it) }
 
         listView.layoutManager = LinearLayoutManager(context)
         listView.adapter = ConcatAdapter(folderAdapter, trackAdapter)

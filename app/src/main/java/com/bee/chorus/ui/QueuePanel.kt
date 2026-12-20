@@ -76,7 +76,7 @@ class QueuePanel @JvmOverloads constructor(
         saveButton = findViewById(R.id.queue_save)
         nowPlaying = findViewById(R.id.queue_now_playing)
         emptyView = findViewById(R.id.queue_empty)
-        listView = findViewById(R.id.queue_list)
+        listView = findViewById<RecyclerView>(R.id.queue_list).also { Ui.fastItemAnimator(it) }
 
         listView.layoutManager = LinearLayoutManager(context)
         listView.adapter = adapter

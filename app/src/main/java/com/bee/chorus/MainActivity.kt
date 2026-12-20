@@ -586,6 +586,7 @@ class MainActivity : AppCompatActivity() {
             setHasFixedSize(true)
             layoutManager = LinearLayoutManager(this@MainActivity)
             adapter = trackAdapter
+            Ui.fastItemAnimator(this)
             trackAdapter.onLongClick = { track -> addToPlaylistDialog(listOf(track)) }
         }
         findViewById<RecyclerView>(R.id.album_list).apply {
@@ -593,6 +594,7 @@ class MainActivity : AppCompatActivity() {
             setHasFixedSize(true)
             layoutManager = LinearLayoutManager(this@MainActivity)
             adapter = albumAdapter
+            Ui.fastItemAnimator(this)
             albumAdapter.onLongClick = { album -> albumOptionsDialog(album) }
         }
         findViewById<RecyclerView>(R.id.playlist_list).apply {
@@ -600,6 +602,7 @@ class MainActivity : AppCompatActivity() {
             setHasFixedSize(true)
             layoutManager = LinearLayoutManager(this@MainActivity)
             adapter = playlistAdapter
+            Ui.fastItemAnimator(this)
             playlistAdapter.onLongClick = { id, name -> playlistOptionsDialog(id, name) }
         }
 

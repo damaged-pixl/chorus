@@ -57,7 +57,7 @@ class ArtistPanel @JvmOverloads constructor(
 
         crumbBar = findViewById(R.id.artist_crumbs)
         emptyView = findViewById(R.id.artist_empty)
-        listView = findViewById(R.id.artist_list)
+        listView = findViewById<RecyclerView>(R.id.artist_list).also { Ui.fastItemAnimator(it) }
 
         listView.layoutManager = LinearLayoutManager(context)
         listView.adapter = adapter
