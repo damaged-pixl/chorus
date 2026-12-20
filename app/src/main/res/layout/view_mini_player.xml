@@ -76,8 +76,8 @@
 
         <ImageView
             android:id="@+id/mini_play_pause"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:clickable="true"
             android:focusable="true"
             android:scaleType="center"

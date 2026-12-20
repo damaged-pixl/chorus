@@ -36,7 +36,7 @@
     <!-- Ink -->
     <color name="chorus_light_text_primary">#FF101014</color>
     <color name="chorus_light_text_secondary">#FF5B5B66</color>
-    <color name="chorus_light_text_muted">#FF8A8A96</color>
+    <color name="chorus_light_text_muted">#FF6E6E7A</color>
     <color name="chorus_light_divider">#1F000000</color>
 
     <!-- Amber accent. The raw amber is only ever a fill; ink ON amber needs the darkened

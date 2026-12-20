@@ -58,14 +58,13 @@
         android:includeFontPadding="false"
         android:textColor="?android:attr/textColorPrimary" />
 
-    <TextView
+    <ImageView
         android:id="@+id/chevron"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
-        android:text="&#8250;"
-        android:textSize="20sp"
-        android:includeFontPadding="false"
-        android:textColor="?android:attr/textColorSecondary"
+        android:scaleType="center"
+        android:src="@drawable/ic_chevron"
+        android:tint="?android:attr/textColorSecondary"
         android:importantForAccessibility="no" />
 </LinearLayout>

@@ -94,9 +94,10 @@
          tap is consumed here and never also triggers the row's play action. -->
     <ImageView
         android:id="@+id/track_star"
-        android:layout_width="44dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="4dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="8dp"
+        android:foreground="?android:attr/selectableItemBackgroundBorderless"
         android:clickable="true"
         android:focusable="true"
         android:scaleType="center"

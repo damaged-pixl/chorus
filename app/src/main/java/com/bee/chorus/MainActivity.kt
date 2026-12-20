@@ -1410,6 +1410,11 @@ class MainActivity : AppCompatActivity() {
 
         // Resume position: reopen on the same track at the same point.
         val resumeSwitch = findViewById<SwitchCompat>(R.id.settings_resume_switch)
+        // The whole row is tappable, like every value row above: the label half must
+        // not feel dead next to switches that do respond (ripple comes from the row
+        // background in view_settings.xml).
+        (resumeSwitch.parent as? android.view.ViewGroup)
+            ?.setOnClickListener { resumeSwitch.toggle() }
         resumeSwitch.isChecked = Settings.resumePosition(this)
         resumeSwitch.setOnCheckedChangeListener { _, checked ->
             Settings.setResumePosition(this, checked)
@@ -1417,6 +1422,8 @@ class MainActivity : AppCompatActivity() {
 
         // Default shuffle: the state every session starts in.
         val shuffleSwitch = findViewById<SwitchCompat>(R.id.settings_shuffle_switch)
+        (shuffleSwitch.parent as? android.view.ViewGroup)
+            ?.setOnClickListener { shuffleSwitch.toggle() }
         shuffleSwitch.isChecked = Settings.defaultShuffle(this)
         shuffleSwitch.setOnCheckedChangeListener { _, checked ->
             Settings.setDefaultShuffle(this, checked)
@@ -1449,6 +1456,8 @@ class MainActivity : AppCompatActivity() {
 
         // Play on connect: plug in headphones or pair Bluetooth and it starts.
         val connectSwitch = findViewById<SwitchCompat>(R.id.settings_connect_switch)
+        (connectSwitch.parent as? android.view.ViewGroup)
+            ?.setOnClickListener { connectSwitch.toggle() }
         connectSwitch.isChecked = Settings.playOnConnect(this)
         connectSwitch.setOnCheckedChangeListener { _, checked ->
             Settings.setPlayOnConnect(this, checked)
@@ -1456,6 +1465,8 @@ class MainActivity : AppCompatActivity() {
 
         // Restore after reboot: the queue comes back paused rather than empty.
         val bootSwitch = findViewById<SwitchCompat>(R.id.settings_boot_switch)
+        (bootSwitch.parent as? android.view.ViewGroup)
+            ?.setOnClickListener { bootSwitch.toggle() }
         bootSwitch.isChecked = Settings.restoreOnBoot(this)
         bootSwitch.setOnCheckedChangeListener { _, checked ->
             Settings.setRestoreOnBoot(this, checked)

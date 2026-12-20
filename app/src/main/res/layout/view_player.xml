@@ -242,8 +242,8 @@
                  text, which reads as a sheet of lyrics rather than a menu. -->
             <ImageView
                 android:id="@+id/player_lyrics_toggle"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_marginStart="8dp"
                 android:background="?android:attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
@@ -258,9 +258,9 @@
                  controller — so this is a way out to it rather than a second view. -->
             <ImageView
                 android:id="@+id/player_queue"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginStart="4dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
                 android:background="?android:attr/selectableItemBackgroundBorderless"
                 android:clickable="true"

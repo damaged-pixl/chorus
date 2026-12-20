@@ -241,7 +241,9 @@
                 <TextView
                     android:id="@+id/sort_title"
                     android:layout_width="wrap_content"
+                    android:minHeight="44dp"
                     android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
                     android:background="?android:attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
@@ -256,8 +258,9 @@
                 <TextView
                     android:id="@+id/sort_plays"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+    android:minHeight="44dp"                    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+                    android:layout_marginStart="8dp"
                     android:background="?android:attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
@@ -272,8 +275,9 @@
                 <TextView
                     android:id="@+id/sort_recent"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+    android:minHeight="44dp"                    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+                    android:layout_marginStart="8dp"
                     android:background="?android:attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
@@ -288,8 +292,9 @@
                 <TextView
                     android:id="@+id/sort_added"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+    android:minHeight="44dp"                    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+                    android:layout_marginStart="8dp"
                     android:background="?android:attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
@@ -338,6 +343,7 @@
                 <TextView
                     android:id="@+id/album_artists"
                     android:layout_width="wrap_content"
+    android:minHeight="44dp"
                     android:layout_height="wrap_content"
                     android:background="?android:attr/selectableItemBackground"
                     android:clickable="true"
@@ -352,6 +358,7 @@
 
                 <TextView
                     android:id="@+id/album_sort_title"
+                    android:minHeight="44dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="?android:attr/selectableItemBackground"
@@ -366,9 +373,10 @@
                     android:textSize="12sp" />
                 <TextView
                     android:id="@+id/album_sort_artist"
+                    android:minHeight="44dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="8dp"
                     android:background="?android:attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
@@ -380,10 +388,11 @@
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
                 <TextView
+                    android:minHeight="44dp"
                     android:id="@+id/album_sort_year"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="8dp"
                     android:background="?android:attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
@@ -395,10 +404,11 @@
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
                 <TextView
+                    android:minHeight="44dp"
                     android:id="@+id/album_sort_added"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="8dp"
                     android:background="?android:attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
