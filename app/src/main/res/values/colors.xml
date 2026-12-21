@@ -22,27 +22,31 @@
   colour split in the app is the one drawable that cannot read a theme attribute — but it
   turns out to need no split, so it lives here with the rest.
 
+  v1.3 "warm hi-fi" repaint: the palettes moved from blue-greys to warm ones — aged
+  paper and espresso ink with a burnt-amber accent in the light mode; warm charcoal and
+  cream ink with a glowing amber accent in the dark mode. Cycle mode is untouched: it is
+  a pure-contrast mode, not a look.
 -->
 <resources>
-    <color name="ic_launcher_background">#FF05050E</color>
+    <color name="ic_launcher_background">#FF171209</color>
 
     <!-- ==================== light palette (DayNight, light) ==================== -->
 
-    <!-- Surfaces: a hair off-white page so white cards/art still read as separate. -->
-    <color name="chorus_light_bg">#FFF5F5FC</color>
-    <color name="chorus_light_surface">#FFFFFFFF</color>
-    <color name="chorus_light_surface_elevated">#FFFFFFFF</color>
+    <!-- Surfaces: aged-paper page so white cards/art still read as separate. -->
+    <color name="chorus_light_bg">#FFF6F0E4</color>
+    <color name="chorus_light_surface">#FFFCF8EF</color>
+    <color name="chorus_light_surface_elevated">#FFFCF8EF</color>
 
-    <!-- Ink -->
-    <color name="chorus_light_text_primary">#FF101028</color>
-    <color name="chorus_light_text_secondary">#FF4A4A6E</color>
-    <color name="chorus_light_text_muted">#FF6E6E7A</color>
-    <color name="chorus_light_divider">#1F000000</color>
+    <!-- Ink: espresso browns instead of blue-blacks. -->
+    <color name="chorus_light_text_primary">#FF262016</color>
+    <color name="chorus_light_text_secondary">#FF665742</color>
+    <color name="chorus_light_text_muted">#FF8C7C64</color>
+    <color name="chorus_light_divider">#1F262016</color>
 
-    <!-- Amber accent. The raw amber is only ever a fill; ink ON amber needs the darkened
-         chorus_light_accent_text to stay legible on a light page. -->
-    <color name="chorus_light_accent">#FF16A34A</color>
-    <color name="chorus_light_accent_text">#FF15803D</color>
+    <!-- Burnt-amber accent. The raw amber is only ever a fill; ink ON amber needs the
+         darkened chorus_light_accent_text to stay legible on a light page. -->
+    <color name="chorus_light_accent">#FFB45309</color>
+    <color name="chorus_light_accent_text">#FF92400E</color>
 
     <color name="chorus_light_status_bar">@color/chorus_light_bg</color>
     <color name="chorus_light_nav_bar">@color/chorus_light_bg</color>
@@ -52,77 +56,79 @@
          luminance-aware row tile (see TrackAdapter.roundedSurface), which already adapts,
          and a drawable cannot read ?attr — so a themed tint would need a second mechanism
          for one grey. -->
-    <color name="chorus_art_placeholder_tint">#33808080</color>
+    <color name="chorus_art_placeholder_tint">#33807868</color>
 
-    <!-- Player: the page behind the artwork wash is light, so dark ink over a white scrim. -->
-    <color name="chorus_light_player_bg">#FFF5F5FC</color>
-    <color name="chorus_light_player_text">#FF101028</color>
-    <color name="chorus_light_player_text_secondary">#B3101014</color>
-    <color name="chorus_light_player_text_muted">#99101014</color>
+    <!-- Player: the page behind the artwork wash is light, so dark ink over a warm-white scrim. -->
+    <color name="chorus_light_player_bg">#FFF6F0E4</color>
+    <color name="chorus_light_player_text">#FF262016</color>
+    <color name="chorus_light_player_text_secondary">#B3262016</color>
+    <color name="chorus_light_player_text_muted">#99262016</color>
     <color name="chorus_light_player_text_shadow">#00000000</color>
-    <!-- Near-black card behind the artwork square, so a pale sleeve still reads on a pale
-         page. The dark palette makes this transparent and lets the art float instead. -->
-    <color name="chorus_light_player_art_card">#FF14141A</color>
-    <color name="chorus_light_player_scrim_mid">#CCFFFFFF</color>
-    <color name="chorus_light_player_scrim_low">#F2FFFFFF</color>
-    <color name="chorus_light_player_scrim_end">#FAFFFFFF</color>
-    <color name="chorus_light_player_surface">#FF101014</color>
-    <color name="chorus_light_player_on_surface">#FFFFFFFF</color>
-    <color name="chorus_light_player_pill">#1F000000</color>
-    <color name="chorus_light_player_pill_border">#33000000</color>
-    <color name="chorus_light_player_pill_on">#6616A34A</color>
-    <color name="chorus_light_player_on_pill_text">#FF101014</color>
-    <color name="chorus_light_player_pill_strong">#FF101028</color>
-    <color name="chorus_light_player_on_strong_pill_text">#FFFFFFFF</color>
-    <color name="chorus_light_player_ripple">#33000000</color>
-    <color name="chorus_light_player_seek_track">#33000000</color>
-    <color name="chorus_light_player_seek_thumb">#FF101014</color>
-    <color name="chorus_light_player_seek_halo">#40000000</color>
+    <!-- Near-black walnut card behind the artwork square, so a pale sleeve still reads on
+         a pale page. The dark palette makes this transparent and lets the art float. -->
+    <color name="chorus_light_player_art_card">#FF1B140C</color>
+    <color name="chorus_light_player_scrim_mid">#CCFCF8EF</color>
+    <color name="chorus_light_player_scrim_low">#F2FCF8EF</color>
+    <color name="chorus_light_player_scrim_end">#FAFCF8EF</color>
+    <color name="chorus_light_player_surface">#FF1B140C</color>
+    <color name="chorus_light_player_on_surface">#FFF6F0E4</color>
+    <color name="chorus_light_player_pill">#1F262016</color>
+    <color name="chorus_light_player_pill_border">#33262016</color>
+    <color name="chorus_light_player_pill_on">#66B45309</color>
+    <color name="chorus_light_player_on_pill_text">#FF92400E</color>
+    <color name="chorus_light_player_pill_strong">#FF262016</color>
+    <color name="chorus_light_player_on_strong_pill_text">#FFF6F0E4</color>
+    <color name="chorus_light_player_ripple">#33262016</color>
+    <color name="chorus_light_player_seek_track">#33262016</color>
+    <color name="chorus_light_player_seek_thumb">#FF1B140C</color>
+    <color name="chorus_light_player_seek_halo">#40262016</color>
 
     <!-- ==================== dark palette (DayNight, night) ===================== -->
 
-    <color name="chorus_dark_bg">#FF05050E</color>
-    <color name="chorus_dark_surface">#FF10102A</color>
-    <color name="chorus_dark_surface_elevated">#FF181838</color>
+    <!-- Warm charcoal surfaces, cream ink: a dimly-lit listening room, not a blue cave. -->
+    <color name="chorus_dark_bg">#FF120E09</color>
+    <color name="chorus_dark_surface">#FF1D1810</color>
+    <color name="chorus_dark_surface_elevated">#FF261F15</color>
 
-    <color name="chorus_dark_text_primary">#FFFFFFFF</color>
-    <color name="chorus_dark_text_secondary">#C5C7F0</color>
-    <color name="chorus_dark_text_muted">#8A8DB8</color>
-    <color name="chorus_dark_divider">#1F8080FF</color>
+    <color name="chorus_dark_text_primary">#FFF3EADB</color>
+    <color name="chorus_dark_text_secondary">#CCD9C9AD</color>
+    <color name="chorus_dark_text_muted">#99A89477</color>
+    <color name="chorus_dark_divider">#29D9C9AD</color>
 
-    <!-- Amber is the accent in both modes; only the ink ON amber changes. -->
-    <color name="chorus_dark_accent">#FF22C55E</color>
-    <color name="chorus_dark_accent_text">#FF4ADE80</color>
+    <!-- Glowing amber is the accent in both modes; only the ink ON amber changes. -->
+    <color name="chorus_dark_accent">#FFD97706</color>
+    <color name="chorus_dark_accent_text">#FFFBBF24</color>
 
     <color name="chorus_dark_status_bar">@color/chorus_dark_bg</color>
     <color name="chorus_dark_nav_bar">@color/chorus_dark_bg</color>
 
-    <!-- Player: light ink over a dark scrim, art floating with no card behind it. -->
-    <color name="chorus_dark_player_bg">#FF05050E</color>
-    <color name="chorus_dark_player_text">#FFFFFFFF</color>
-    <color name="chorus_dark_player_text_secondary">#C5C7F0</color>
-    <color name="chorus_dark_player_text_muted">#8A8DB8</color>
+    <!-- Player: light cream ink over a warm-dark scrim, art floating with no card behind it. -->
+    <color name="chorus_dark_player_bg">#FF120E09</color>
+    <color name="chorus_dark_player_text">#FFF3EADB</color>
+    <color name="chorus_dark_player_text_secondary">#CCD9C9AD</color>
+    <color name="chorus_dark_player_text_muted">#99A89477</color>
     <color name="chorus_dark_player_text_shadow">#99000000</color>
     <color name="chorus_dark_player_art_card">#00000000</color>
     <color name="chorus_dark_player_scrim_mid">#33000000</color>
     <color name="chorus_dark_player_scrim_low">#B3000000</color>
-    <color name="chorus_dark_player_scrim_end">#F20A0A14</color>
-    <color name="chorus_dark_player_surface">#FFFFFFFF</color>
-    <color name="chorus_dark_player_on_surface">#FF101014</color>
+    <color name="chorus_dark_player_scrim_end">#F2120E09</color>
+    <color name="chorus_dark_player_surface">#FFF3EADB</color>
+    <color name="chorus_dark_player_on_surface">#FF120E09</color>
     <color name="chorus_dark_player_pill">#1FFFFFFF</color>
     <color name="chorus_dark_player_pill_border">#1AFFFFFF</color>
-    <color name="chorus_dark_player_pill_on">#6622C55E</color>
-    <color name="chorus_dark_player_on_pill_text">#FF4ADE80</color>
-    <color name="chorus_dark_player_pill_strong">#FF22C55E</color>
-    <color name="chorus_dark_player_on_strong_pill_text">#FF101014</color>
-    <color name="chorus_dark_player_ripple">#33FFFFFF</color>
-    <color name="chorus_dark_player_seek_track">#33FFFFFF</color>
-    <color name="chorus_dark_player_seek_thumb">#FFFFFFFF</color>
-    <color name="chorus_dark_player_seek_halo">#40FFFFFF</color>
+    <color name="chorus_dark_player_pill_on">#66D97706</color>
+    <color name="chorus_dark_player_on_pill_text">#FFFBBF24</color>
+    <color name="chorus_dark_player_pill_strong">#FFD97706</color>
+    <color name="chorus_dark_player_on_strong_pill_text">#FF120E09</color>
+    <color name="chorus_dark_player_ripple">#33F3EADB</color>
+    <color name="chorus_dark_player_seek_track">#33F3EADB</color>
+    <color name="chorus_dark_player_seek_thumb">#FFF3EADB</color>
+    <color name="chorus_dark_player_seek_halo">#40F3EADB</color>
 
     <!-- ===================== cycle-mode overrides ============================= -->
     <!-- Only what differs from the light palette for direct-sunlight legibility: pure
-         black ink, a pure white page, and no alpha in the text ramp. -->
+         black ink, a pure white page, and no alpha in the text ramp. Unchanged by the
+         v1.3 repaint: cycle mode is contrast and target size, never a look. -->
 
     <color name="chorus_cycle_bg">#FFFFFFFF</color>
     <color name="chorus_cycle_text">#FF000000</color>
@@ -144,8 +150,9 @@
          Chorus theme in scope to resolve ?attr against. These are therefore deliberately
          fixed values rather than design tokens: a dark card like the media notification,
          which reads on any wallpaper and in any system UI mode. They are the *only*
-         non-themed colours in the app and must stay widget-only. -->
-    <color name="chorus_widget_bg">#F20A0A14</color>
+         non-themed colours in the app and must stay widget-only. Warmed to match the
+         v1.3 palette, but still fixed values. -->
+    <color name="chorus_widget_bg">#F2120E09</color>
     <color name="chorus_widget_text">#FFFFFFFF</color>
     <color name="chorus_widget_text_dim">#B8FFFFFF</color>
     <color name="chorus_widget_divider">#22FFFFFF</color>

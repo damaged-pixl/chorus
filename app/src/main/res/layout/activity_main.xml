@@ -260,7 +260,7 @@
                     android:paddingBottom="6dp"
                     android:text="@string/layout_az"
                     android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/sort_plays"
@@ -277,7 +277,7 @@
                     android:paddingBottom="6dp"
                     android:text="@string/list_most_played"
                     android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/sort_recent"
@@ -294,7 +294,7 @@
                     android:paddingBottom="6dp"
                     android:text="@string/list_recently_played"
                     android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/sort_added"
@@ -311,7 +311,7 @@
                     android:paddingBottom="6dp"
                     android:text="@string/list_recently_added"
                     android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
             </LinearLayout>
             </HorizontalScrollView>
 
@@ -389,7 +389,7 @@
                     android:paddingBottom="6dp"
                     android:text="@string/browse_artists"
                     android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <!-- Hairline divider: the Artists door reads as a different kind of
                      control than the sort chips that follow (colour set in code). -->
@@ -416,7 +416,7 @@
                     android:paddingBottom="6dp"
                     android:text="@string/panel_genres"
                     android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/album_sort_title"
@@ -432,7 +432,7 @@
                     android:paddingBottom="6dp"
                     android:text="@string/layout_az"
                     android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
                 <TextView
                     android:id="@+id/album_sort_artist"
                     android:minHeight="48dp"
@@ -448,7 +448,7 @@
                     android:paddingBottom="6dp"
                     android:text="@string/label_artist"
                     android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
                 <TextView
                     android:minHeight="48dp"
                     android:id="@+id/album_sort_year"
@@ -464,7 +464,7 @@
                     android:paddingBottom="6dp"
                     android:text="@string/label_year"
                     android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
                 <TextView
                     android:minHeight="48dp"
                     android:id="@+id/album_sort_added"
@@ -480,7 +480,7 @@
                     android:paddingBottom="6dp"
                     android:text="@string/list_recently_added"
                     android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
             </LinearLayout>
             </HorizontalScrollView>
 

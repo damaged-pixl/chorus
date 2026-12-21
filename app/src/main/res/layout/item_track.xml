@@ -12,7 +12,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="72dp"
+    android:minHeight="78dp"
     android:orientation="horizontal"
     android:gravity="center_vertical"
     android:baselineAligned="false"
@@ -20,8 +20,8 @@
     android:clickable="true"
     android:focusable="true"
     android:paddingEnd="6dp"
-    android:paddingTop="8dp"
-    android:paddingBottom="8dp">
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
 
     <!-- Now-playing cue. INVISIBLE rather than gone while idle so its width is reserved:
          rows then never shift as the cue moves from one track to the next. Its colour
@@ -55,7 +55,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:drawableTint="?android:attr/textColorPrimary"
-            android:textSize="16sp"
+            android:textSize="17sp"
             android:textStyle="bold"
             android:singleLine="true"
             android:ellipsize="end"
