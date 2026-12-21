@@ -194,6 +194,6 @@ internal object Ui {
      * Only ever seen by a build that has no app theme mapped onto `colorAccent`; the real
      * value always comes from the theme.
      */
-    private const val FALLBACK_ACCENT = 0xFFFFC107.toInt()
+    private const val FALLBACK_ACCENT = 0xFF22C55E.toInt()
 }
 

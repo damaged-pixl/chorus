@@ -85,7 +85,7 @@
             android:tint="?android:attr/textColorPrimary" />
     </LinearLayout>
 
-    <!-- Same amber as the full player's seek fill, so both players read as one system.
+    <!-- Same accent as the full player seek fill, so both players read as one system.
          pivotX=0 makes scaleX grow the bar left-to-right; hidden at 0 when idle. -->
     <View
         android:id="@+id/mini_progress"

@@ -24,25 +24,25 @@
 
 -->
 <resources>
-    <color name="ic_launcher_background">#101014</color>
+    <color name="ic_launcher_background">#FF05050E</color>
 
     <!-- ==================== light palette (DayNight, light) ==================== -->
 
     <!-- Surfaces: a hair off-white page so white cards/art still read as separate. -->
-    <color name="chorus_light_bg">#FFF4F4F7</color>
+    <color name="chorus_light_bg">#FFF5F5FC</color>
     <color name="chorus_light_surface">#FFFFFFFF</color>
     <color name="chorus_light_surface_elevated">#FFFFFFFF</color>
 
     <!-- Ink -->
-    <color name="chorus_light_text_primary">#FF101014</color>
-    <color name="chorus_light_text_secondary">#FF5B5B66</color>
+    <color name="chorus_light_text_primary">#FF101028</color>
+    <color name="chorus_light_text_secondary">#FF4A4A6E</color>
     <color name="chorus_light_text_muted">#FF6E6E7A</color>
     <color name="chorus_light_divider">#1F000000</color>
 
     <!-- Amber accent. The raw amber is only ever a fill; ink ON amber needs the darkened
          chorus_light_accent_text to stay legible on a light page. -->
-    <color name="chorus_light_accent">#FFFFC107</color>
-    <color name="chorus_light_accent_text">#FF8A6D00</color>
+    <color name="chorus_light_accent">#FF16A34A</color>
+    <color name="chorus_light_accent_text">#FF15803D</color>
 
     <color name="chorus_light_status_bar">@color/chorus_light_bg</color>
     <color name="chorus_light_nav_bar">@color/chorus_light_bg</color>
@@ -55,8 +55,8 @@
     <color name="chorus_art_placeholder_tint">#33808080</color>
 
     <!-- Player: the page behind the artwork wash is light, so dark ink over a white scrim. -->
-    <color name="chorus_light_player_bg">#FFF4F4F7</color>
-    <color name="chorus_light_player_text">#FF101014</color>
+    <color name="chorus_light_player_bg">#FFF5F5FC</color>
+    <color name="chorus_light_player_text">#FF101028</color>
     <color name="chorus_light_player_text_secondary">#B3101014</color>
     <color name="chorus_light_player_text_muted">#99101014</color>
     <color name="chorus_light_player_text_shadow">#00000000</color>
@@ -70,9 +70,9 @@
     <color name="chorus_light_player_on_surface">#FFFFFFFF</color>
     <color name="chorus_light_player_pill">#1F000000</color>
     <color name="chorus_light_player_pill_border">#33000000</color>
-    <color name="chorus_light_player_pill_on">#66FFC107</color>
+    <color name="chorus_light_player_pill_on">#6616A34A</color>
     <color name="chorus_light_player_on_pill_text">#FF101014</color>
-    <color name="chorus_light_player_pill_strong">#FF101014</color>
+    <color name="chorus_light_player_pill_strong">#FF101028</color>
     <color name="chorus_light_player_on_strong_pill_text">#FFFFFFFF</color>
     <color name="chorus_light_player_ripple">#33000000</color>
     <color name="chorus_light_player_seek_track">#33000000</color>
@@ -81,39 +81,39 @@
 
     <!-- ==================== dark palette (DayNight, night) ===================== -->
 
-    <color name="chorus_dark_bg">#FF07070A</color>
-    <color name="chorus_dark_surface">#FF121218</color>
-    <color name="chorus_dark_surface_elevated">#FF1A1A22</color>
+    <color name="chorus_dark_bg">#FF05050E</color>
+    <color name="chorus_dark_surface">#FF10102A</color>
+    <color name="chorus_dark_surface_elevated">#FF181838</color>
 
     <color name="chorus_dark_text_primary">#FFFFFFFF</color>
-    <color name="chorus_dark_text_secondary">#B8FFFFFF</color>
-    <color name="chorus_dark_text_muted">#99FFFFFF</color>
-    <color name="chorus_dark_divider">#1AFFFFFF</color>
+    <color name="chorus_dark_text_secondary">#C5C7F0</color>
+    <color name="chorus_dark_text_muted">#8A8DB8</color>
+    <color name="chorus_dark_divider">#1F8080FF</color>
 
     <!-- Amber is the accent in both modes; only the ink ON amber changes. -->
-    <color name="chorus_dark_accent">#FFFFC107</color>
-    <color name="chorus_dark_accent_text">#FFFFD54F</color>
+    <color name="chorus_dark_accent">#FF22C55E</color>
+    <color name="chorus_dark_accent_text">#FF4ADE80</color>
 
     <color name="chorus_dark_status_bar">@color/chorus_dark_bg</color>
     <color name="chorus_dark_nav_bar">@color/chorus_dark_bg</color>
 
     <!-- Player: light ink over a dark scrim, art floating with no card behind it. -->
-    <color name="chorus_dark_player_bg">#FF07070A</color>
+    <color name="chorus_dark_player_bg">#FF05050E</color>
     <color name="chorus_dark_player_text">#FFFFFFFF</color>
-    <color name="chorus_dark_player_text_secondary">#B8FFFFFF</color>
-    <color name="chorus_dark_player_text_muted">#99FFFFFF</color>
+    <color name="chorus_dark_player_text_secondary">#C5C7F0</color>
+    <color name="chorus_dark_player_text_muted">#8A8DB8</color>
     <color name="chorus_dark_player_text_shadow">#99000000</color>
     <color name="chorus_dark_player_art_card">#00000000</color>
     <color name="chorus_dark_player_scrim_mid">#33000000</color>
     <color name="chorus_dark_player_scrim_low">#B3000000</color>
-    <color name="chorus_dark_player_scrim_end">#F20A0A0E</color>
+    <color name="chorus_dark_player_scrim_end">#F20A0A14</color>
     <color name="chorus_dark_player_surface">#FFFFFFFF</color>
     <color name="chorus_dark_player_on_surface">#FF101014</color>
     <color name="chorus_dark_player_pill">#1FFFFFFF</color>
     <color name="chorus_dark_player_pill_border">#1AFFFFFF</color>
-    <color name="chorus_dark_player_pill_on">#66FFC107</color>
-    <color name="chorus_dark_player_on_pill_text">#FFFFD54F</color>
-    <color name="chorus_dark_player_pill_strong">#FFFFC107</color>
+    <color name="chorus_dark_player_pill_on">#6622C55E</color>
+    <color name="chorus_dark_player_on_pill_text">#FF4ADE80</color>
+    <color name="chorus_dark_player_pill_strong">#FF22C55E</color>
     <color name="chorus_dark_player_on_strong_pill_text">#FF101014</color>
     <color name="chorus_dark_player_ripple">#33FFFFFF</color>
     <color name="chorus_dark_player_seek_track">#33FFFFFF</color>
@@ -145,7 +145,7 @@
          fixed values rather than design tokens: a dark card like the media notification,
          which reads on any wallpaper and in any system UI mode. They are the *only*
          non-themed colours in the app and must stay widget-only. -->
-    <color name="chorus_widget_bg">#F2101014</color>
+    <color name="chorus_widget_bg">#F20A0A14</color>
     <color name="chorus_widget_text">#FFFFFFFF</color>
     <color name="chorus_widget_text_dim">#B8FFFFFF</color>
     <color name="chorus_widget_divider">#22FFFFFF</color>

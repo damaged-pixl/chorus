@@ -7,7 +7,7 @@
     <!-- Chorus launcher mark.
          The seek bar rendered as a vinyl record: the player's own most recognisable
          element, drawn from the app's palette instead of a generic music note.
-         Amber #FFC107 is chorusAccent; the label grey is #2A2A31 (one step off the
+         Green #22C55E is chorusAccent; the label grey is #2A2A31 (one step off the
          #101014 launcher background).
          Adaptive-icon safe zone: a circular mask keeps roughly the inner 66dp of this
          108dp canvas, so the mark's diameter is 56dp (26..82) — inside the safe zone.
@@ -29,7 +29,7 @@
 
     <!-- Seek thumb, at rest: the record itself. -->
     <path
-        android:fillColor="#FFFFC107"
+        android:fillColor="#FF22C55E"
         android:pathData="M54,54 m-28,0 a28,28 0 1 1 56,0 a28,28 0 1 1 -56,0" />
 
     <!-- One record groove. A single thin ring concentric with the spindle: enough to
