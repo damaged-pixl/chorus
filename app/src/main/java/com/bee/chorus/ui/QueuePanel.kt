@@ -1,6 +1,7 @@
 package com.bee.chorus.ui
 
 import android.content.Context
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.util.AttributeSet
 import android.view.LayoutInflater
@@ -363,6 +364,24 @@ class QueuePanel @JvmOverloads constructor(
             private val title: TextView = view.findViewById(R.id.title)
             private val subtitle: TextView = view.findViewById(R.id.subtitle)
             private val position: TextView = view.findViewById(R.id.duration)
+            // The row layout's star slot becomes the row-options button in the queue:
+            // move up / move down / remove, no long-press memorised.
+            private val options: ImageView = view.findViewById(R.id.track_star)
+
+            private val optionsTint =
+                ColorStateList.valueOf(Theming.color(view.context, R.attr.chorusTextMuted))
+
+            init {
+                // Set once: the button consumes its own taps, so a press never also seeks.
+                options.setOnClickListener {
+                    val p = bindingAdapterPosition
+                    if (p != RecyclerView.NO_POSITION) {
+                        // mediaId, not the position: the options sheet outlives the row's
+                        // index (the queue can advance while it is open).
+                        onRowLongClick(items[p].mediaId, items[p].title)
+                    }
+                }
+            }
 
             fun bind(row: QueueRow) {
                 val playing = bindingAdapterPosition == currentIndex
@@ -391,6 +410,14 @@ class QueuePanel @JvmOverloads constructor(
                 } else {
                     art.setImageDrawable(null)
                 }
+
+                // The star slot is this row's options button; the layout defaults it to
+                // gone, and a row recycled in from the track list may arrive visible as
+                // a star, so state is set on every bind.
+                options.visibility = View.VISIBLE
+                options.setImageResource(R.drawable.ic_overflow)
+                options.imageTintList = optionsTint
+                options.contentDescription = "Queue row options"
 
                 itemView.setOnClickListener {
                     val p = bindingAdapterPosition

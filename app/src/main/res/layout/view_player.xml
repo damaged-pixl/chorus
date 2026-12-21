@@ -226,10 +226,9 @@
             <TextView
                 android:id="@+id/player_speed"
                 android:layout_width="48dp"
-                android:layout_height="40dp"
+                android:layout_height="48dp"
                 android:layout_marginStart="8dp"
                 android:clickable="true"
-                android:contentDescription="Playback speed, 1 times, tap to change"
                 android:focusable="true"
                 android:gravity="center"
                 android:maxLines="1"

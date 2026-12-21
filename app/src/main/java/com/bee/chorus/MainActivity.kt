@@ -576,11 +576,10 @@ class MainActivity : AppCompatActivity() {
         trackAdapter = TrackAdapter(onClick = { index, list -> PlayerHolder.play(list, index) })
         // Named onClick here too: AlbumAdapter gained an onLongClick parameter, so a bare
         // trailing lambda would bind to onLongClick instead of onClick.
-        albumAdapter = AlbumAdapter(onClick = { album ->
-            val tracks = library.filter { it.albumId == album.id }
-                .sortedBy { it.trackNo }
-            PlayerHolder.play(tracks, 0)
-        })
+        // A tile's tap opens the album's detail (Play all / Shuffle all at the top) rather
+        // than replacing the whole queue unannounced; the long-press keeps the options
+        // sheet (add to playlist / show in folder).
+        albumAdapter = AlbumAdapter(onClick = { album -> openAlbumDetail(album) })
         // Named onClick: PlaylistAdapter gained onLongClick, so a positional lambda
         // would bind to onLongClick instead of onClick.
         playlistAdapter = PlaylistAdapter(onClick = { id, name -> openPlaylist(id, name) })
@@ -629,16 +628,14 @@ class MainActivity : AppCompatActivity() {
             if (albumTracks.isNotEmpty()) PlayerHolder.play(albumTracks, 0)
         }
 
-        // Favourites exports through the panel's own button; a saved playlist keeps its
-        // long-press Export in the Lists tab. The SAF picker lives here, in the Activity.
-        // Album-mode rows: nothing to reorder or delete there, so a long press is the
-        // same add-to-playlist chooser every other list screen offers.
+        // Exports through the panel's own button (Favourites and saved playlists). The
+        // SAF picker lives here, in the Activity. Album-mode rows: nothing to reorder
+        // or delete there, so a long press is the same add-to-playlist chooser every
+        // other list screen offers.
         playlistPanel.onAlbumRowLongPress = { track ->
             addToPlaylistDialog(listOf(track))
         }
-        playlistPanel.onExportFavourites = {
-            startExport(PlaylistPanel.FAVOURITES, "Favourites")
-        }
+        playlistPanel.onExport = { id, name -> startExport(id, name) }
         // The queue becomes a playlist through the panel's Save button: name it here,
         // write it in the store the Lists tab reads, and leave the queue untouched.
         queuePanel.onSaveQueue = { ids -> saveQueueAsPlaylist(ids) }

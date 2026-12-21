@@ -8,6 +8,8 @@ import android.text.TextWatcher
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -63,6 +65,13 @@ class SearchPanel @JvmOverloads constructor(
 
     private var pendingQuery: String = ""
 
+    /**
+     * True once [setTracks] has delivered a library. Until then no empty-state message
+     * is shown: "No music on this phone yet" before the scan has even answered would be
+     * a lie to anyone who owns music.
+     */
+    private var loaded = false
+
     private val debounce = Runnable { runSearch(pendingQuery) }
 
     init {
@@ -91,6 +100,20 @@ class SearchPanel @JvmOverloads constructor(
             }
         })
 
+        // The keyboard's Search key must do what it says: search now, without waiting
+        // out the debounce, and put the keyboard away.
+        input.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                main.removeCallbacks(debounce)
+                runSearch(input.text.toString())
+                val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+                imm.hideSoftInputFromWindow(input.windowToken, 0)
+                true
+            } else {
+                false
+            }
+        }
+
         showResults(emptyList())
     }
 
@@ -102,6 +125,7 @@ class SearchPanel @JvmOverloads constructor(
      */
     fun setTracks(list: List<Track>) {
         allTracks = list
+        loaded = true
         main.removeCallbacks(debounce)
         main.post(debounce)
     }
@@ -142,6 +166,12 @@ class SearchPanel @JvmOverloads constructor(
     private fun showResults(list: List<Track>) {
         results = list
         adapter.submit(list)
+        if (!loaded) {
+            // The library has not arrived yet; say nothing rather than a wrong empty state.
+            emptyView.visibility = View.GONE
+            status.text = ""
+            return
+        }
         if (list.isEmpty()) {
             // The centred overlay carries the friendly message; the tiny status line
             // stands down so two empty-state lines never stack up.

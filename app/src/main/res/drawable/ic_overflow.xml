@@ -1,0 +1,10 @@
+<!-- Row options: three dots — the same gesture the row's long-press performs. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,4.9 a1.7,1.7 0 1,1 0,3.4 a1.7,1.7 0 1,1 0,-3.4 Z M12,10.3 a1.7,1.7 0 1,1 0,3.4 a1.7,1.7 0 1,1 0,-3.4 Z M12,15.7 a1.7,1.7 0 1,1 0,3.4 a1.7,1.7 0 1,1 0,-3.4 Z" />
+</vector>

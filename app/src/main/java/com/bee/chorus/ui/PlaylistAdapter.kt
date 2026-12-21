@@ -61,11 +61,15 @@ class PlaylistAdapter(
         private val coverView: ImageView = view.findViewById(R.id.cover)
 
         init {
-            // Why code, not a drawable resource: the badge is a tinted circle behind a
-            // text glyph, so a programmatic shape keeps the APK free of another asset
-            // and costs one tiny drawable per recycled holder — never on the bind path.
-            val badge: TextView = view.findViewById(R.id.glyph)
+            // The badge is a tinted circle behind a drawn note (ic_note) rather than a
+            // font glyph: a text ♫ renders differently per font, and the hand-drawn
+            // vector cannot drift. The tint is read off the theme here rather than in
+            // the layout so cycle mode's palette is followed (see Theming).
+            val badge: ImageView = view.findViewById(R.id.glyph)
             badge.background = badgeFill(view.context)
+            badge.imageTintList = ColorStateList.valueOf(
+                Theming.color(view.context, R.attr.chorusTextSecondary)
+            )
 
             // The cover reuses that shape as its clip, so a mosaic is rounded exactly like
             // an album's art and there is no second radius to keep in step.

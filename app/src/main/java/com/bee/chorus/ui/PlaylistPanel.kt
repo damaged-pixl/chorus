@@ -71,11 +71,12 @@ class PlaylistPanel @JvmOverloads constructor(
     private var ignoreClicksUntil = 0L
 
     /**
-     * Host hook for the Favourites export button (the only export the panel itself shows —
-     * a saved playlist exports through its long-press in the Lists tab, and the SAF picker
-     * belongs to the Activity, not to a view).
+     * Host hook for the Export button (the panel shows it for Favourites and any saved
+     * playlist — a view we don't own, like the album mode, has nothing to export). The
+     * SAF picker belongs to the Activity, not to a view, so the panel hands over the
+     * playlist's id and name.
      */
-    var onExportFavourites: (() -> Unit)? = null
+    var onExport: ((Long, String) -> Unit)? = null
 
     init {
         orientation = LinearLayout.VERTICAL
@@ -130,7 +131,7 @@ class PlaylistPanel @JvmOverloads constructor(
             }
         }
 
-        exportButton.setOnClickListener { onExportFavourites?.invoke() }
+        exportButton.setOnClickListener { onExport?.invoke(playlistId, playlistName) }
 
         refresh()
     }
@@ -371,9 +372,9 @@ class PlaylistPanel @JvmOverloads constructor(
         shuffleAllButton.isEnabled = enabled
         playAllButton.alpha = if (enabled) 1f else DISABLED_ALPHA
         shuffleAllButton.alpha = if (enabled) 1f else DISABLED_ALPHA
-        // Export belongs to Favourites alone: a saved playlist already has Export in its
-        // long-press menu, and there is nothing to export in an empty list.
-        val exportVisible = playlistId == FAVOURITES && enabled
+        // Export belongs to Favourites and saved playlists: album/smart-list modes are
+        // views over data we don't own, and there is nothing to export in an empty list.
+        val exportVisible = (playlistId == FAVOURITES || playlistId > 0) && enabled
         exportButton.visibility = if (exportVisible) View.VISIBLE else View.GONE
         exportButton.isEnabled = exportVisible
     }

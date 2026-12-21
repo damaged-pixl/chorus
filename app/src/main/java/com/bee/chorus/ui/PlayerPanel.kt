@@ -778,15 +778,17 @@ class PlayerPanel @JvmOverloads constructor(
     private fun renderSpeed(speed: Float) {
         val label = speedLabel(speed)
         if (speedButton.text != label) speedButton.text = label
-        speedButton.setTextColor(if (speed == 1f) mutedText else accent)
-        speedButton.contentDescription =
-            "Playback speed, ${label.removeSuffix("×")} times, tap to change"
+        // accentText, not accent: the raw accent is 3.04:1 on the light background at
+        // 12sp — below AA for text — while every other "on" label here uses accentText.
+        speedButton.setTextColor(if (speed == 1f) mutedText else accentText)
+        speedButton.contentDescription = "Playback speed, $label, tap to change, long-press for normal"
     }
 
     /**
      * Tap: step *up* to the next speed and wrap to 0.5× after 2×. Stepping up rather than
      * through keeps the common moves (1 → 1.25 → 1.5) short, and a stored value outside
      * the list (a future edit) lands on the next step above it instead of being lost.
+     * Long-press: straight back to 1× — from 2× that is three taps otherwise.
      */
     private fun cycleSpeed() {
         val current = PlayerHolder.speed()
@@ -971,6 +973,7 @@ class PlayerPanel @JvmOverloads constructor(
 
         shuffleButton.setOnClickListener { PlayerHolder.toggleShuffle() }
         speedButton.setOnClickListener { cycleSpeed() }
+        speedButton.setOnLongClickListener { PlayerHolder.setSpeed(1f); true }
 
         repeatButton.setOnClickListener { PlayerHolder.cycleRepeat() }
 
@@ -985,9 +988,14 @@ class PlayerPanel @JvmOverloads constructor(
 
         lyricsButton.setOnClickListener { setLyricsOpen(!lyricsOpen) }
 
-        // Long-press the title for the file's details. The title, and not a button: every
-        // control on this screen has a job already, and track info is a look, not a
-        // control — the one place left that is about the *track* rather than playback.
+        // Tap or long-press the title for the file's details. The title, and not a
+        // button: every control on this screen has a job already, and track info is a
+        // look, not a control — the one place left that is about the *track* rather
+        // than playback. Tap and long-press do the same thing; the long-press stays so
+        // the gesture long-time users learned keeps working.
+        titleView.setOnClickListener {
+            currentMediaId?.let { id -> onTrackInfo?.invoke(id) }
+        }
         titleView.setOnLongClickListener {
             currentMediaId?.let { id -> onTrackInfo?.invoke(id) }
             true
