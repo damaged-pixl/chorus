@@ -252,4 +252,20 @@ Chorus zelf is vrije software onder de GNU General Public License v3. Je kunt de
     <string name="main_backup_saved">Back-up opgeslagen</string>
     <string name="main_backup_read_failed">Kan dat back-upbestand niet lezen</string>
     <string name="main_restore_done">%1$d afspeellijsten hersteld — herstart Chorus om instellingen toe te passen</string>
+
+    <string name="main_accent_title">Accentkleur</string>
+    <string name="main_accent_amber">Amber</string>
+    <string name="main_accent_brass">Messing</string>
+    <string name="main_accent_copper">Koper</string>
+    <string name="main_accent_oxblood">Bloedrood</string>
+    <string name="main_accent_green">Groen</string>
+    <string name="main_accent_steel">Staal</string>
+    <string name="main_theme_title">Thema</string>
+    <string name="main_theme_system">Systeeminstelling</string>
+    <string name="main_theme_light">Altijd licht</string>
+    <string name="main_theme_dark">Altijd donker</string>
+    <string name="main_album_layout_title">Albumweergave</string>
+    <string name="main_album_grid">Raster</string>
+    <string name="main_album_rows">Rijen</string>
+    <string name="layout_settings_section_appearance">Weergave</string>
 </resources>

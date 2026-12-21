@@ -55,4 +55,5 @@
     <!-- Search panel -->
     <string name="layout_search_hint">Search tracks, artists, albums</string>
     <string name="layout_search_zero_results">0 results</string>
+    <string name="layout_settings_section_appearance">Appearance</string>
 </resources>

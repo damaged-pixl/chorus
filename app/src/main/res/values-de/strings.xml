@@ -298,4 +298,20 @@ Chorus selbst ist freie Software unter der GNU General Public License v3. Du kan
     <string name="main_backup_saved">Sicherung gespeichert</string>
     <string name="main_backup_read_failed">Sicherungsdatei konnte nicht gelesen werden</string>
     <string name="main_restore_done">%1$d Playlists wiederhergestellt — Chorus neu starten, um Einstellungen anzuwenden</string>
+
+    <string name="main_accent_title">Akzentfarbe</string>
+    <string name="main_accent_amber">Bernstein</string>
+    <string name="main_accent_brass">Messing</string>
+    <string name="main_accent_copper">Kupfer</string>
+    <string name="main_accent_oxblood">Blutrot</string>
+    <string name="main_accent_green">Grün</string>
+    <string name="main_accent_steel">Stahl</string>
+    <string name="main_theme_title">Design</string>
+    <string name="main_theme_system">Systemeinstellung folgen</string>
+    <string name="main_theme_light">Immer hell</string>
+    <string name="main_theme_dark">Immer dunkel</string>
+    <string name="main_album_layout_title">Albumansicht</string>
+    <string name="main_album_grid">Raster</string>
+    <string name="main_album_rows">Zeilen</string>
+    <string name="layout_settings_section_appearance">Erscheinungsbild</string>
 </resources>

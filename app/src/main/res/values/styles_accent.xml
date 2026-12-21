@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Accent overlays, LIGHT values (values-night/styles_accent.xml carries the dark twins
+  under the same style names). Applied by ui/Appearance.apply as a theme overlay after
+  CycleMode.applyTheme has picked the base theme, so they only need to override what an
+  accent legitimately changes. The light player's strong pill is ink-coloured by design,
+  so only the accent, the ink on it, and the tinted on-pill follow the choice here.
+-->
+<resources>
+    <style name="Accent_Brass">
+        <item name="chorusAccent">#FFA16207</item>
+        <item name="chorusAccentText">#FF854D0E</item>
+        <item name="chorusPlayerPillOn">#66A16207</item>
+        <item name="chorusPlayerOnPillText">#FF854D0E</item>
+    </style>
+
+    <style name="Accent_Copper">
+        <item name="chorusAccent">#FFC2410C</item>
+        <item name="chorusAccentText">#FF9A3412</item>
+        <item name="chorusPlayerPillOn">#66C2410C</item>
+        <item name="chorusPlayerOnPillText">#FF9A3412</item>
+    </style>
+
+    <style name="Accent_Oxblood">
+        <item name="chorusAccent">#FF9F1239</item>
+        <item name="chorusAccentText">#FF881337</item>
+        <item name="chorusPlayerPillOn">#669F1239</item>
+        <item name="chorusPlayerOnPillText">#FF881337</item>
+    </style>
+
+    <style name="Accent_Green">
+        <item name="chorusAccent">#FF166534</item>
+        <item name="chorusAccentText">#FF14532A</item>
+        <item name="chorusPlayerPillOn">#66166534</item>
+        <item name="chorusPlayerOnPillText">#FF14532A</item>
+    </style>
+
+    <style name="Accent_Steel">
+        <item name="chorusAccent">#FF0369A1</item>
+        <item name="chorusAccentText">#FF075985</item>
+        <item name="chorusPlayerPillOn">#660369A1</item>
+        <item name="chorusPlayerOnPillText">#FF075985</item>
+    </style>
+</resources>

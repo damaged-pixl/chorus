@@ -341,4 +341,20 @@ Sam Chorus to wolne oprogramowanie na licencji GNU General Public License v3. Li
     <string name="main_backup_saved">Kopia zapasowa zapisana</string>
     <string name="main_backup_read_failed">Nie można odczytać tego pliku kopii zapasowej</string>
     <string name="main_restore_done">Przywrócono playlist: %1$d — uruchom ponownie Chorus, aby zastosować ustawienia</string>
+
+    <string name="main_accent_title">Kolor akcentu</string>
+    <string name="main_accent_amber">Bursztyn</string>
+    <string name="main_accent_brass">Mosiądz</string>
+    <string name="main_accent_copper">Miedź</string>
+    <string name="main_accent_oxblood">Krwista czerwień</string>
+    <string name="main_accent_green">Zielony</string>
+    <string name="main_accent_steel">Stal</string>
+    <string name="main_theme_title">Motyw</string>
+    <string name="main_theme_system">Zgodnie z systemem</string>
+    <string name="main_theme_light">Zawsze jasny</string>
+    <string name="main_theme_dark">Zawsze ciemny</string>
+    <string name="main_album_layout_title">Widok albumów</string>
+    <string name="main_album_grid">Siatka</string>
+    <string name="main_album_rows">Wiersze</string>
+    <string name="layout_settings_section_appearance">Wygląd</string>
 </resources>

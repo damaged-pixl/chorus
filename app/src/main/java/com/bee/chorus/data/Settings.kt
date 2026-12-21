@@ -257,6 +257,34 @@ object Settings {
         prefs(ctx).edit().putInt(KEY_ALBUM_SORT, mode).apply()
     }
 
+    // ------------------------------------------------------------------ appearance
+
+    /** The chosen accent (index into ui/Appearance's overlay styles; 0 = the palettes' own amber). */
+    private const val KEY_ACCENT = "accent"
+    private const val KEY_THEME_MODE = "theme_mode"
+
+    /** 0 follow system, 1 always light, 2 always dark (ui/Appearance maps these). */
+    private const val KEY_ALBUM_GRID = "album_grid"
+
+    fun accent(ctx: Context): Int = prefs(ctx).getInt(KEY_ACCENT, 0).coerceIn(0, 5)
+
+    fun setAccent(ctx: Context, index: Int) {
+        prefs(ctx).edit().putInt(KEY_ACCENT, index).apply()
+    }
+
+    fun themeMode(ctx: Context): Int = prefs(ctx).getInt(KEY_THEME_MODE, 0).coerceIn(0, 2)
+
+    fun setThemeMode(ctx: Context, mode: Int) {
+        prefs(ctx).edit().putInt(KEY_THEME_MODE, mode).apply()
+    }
+
+    /** The Albums tab's shape: true = the 2-column grid (default), false = old-style rows. */
+    fun albumGrid(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_ALBUM_GRID, true)
+
+    fun setAlbumGrid(ctx: Context, on: Boolean) {
+        prefs(ctx).edit().putBoolean(KEY_ALBUM_GRID, on).apply()
+    }
+
     // ------------------------------------------------------------------ default shuffle
 
     /** True when every session starts with shuffle on. */

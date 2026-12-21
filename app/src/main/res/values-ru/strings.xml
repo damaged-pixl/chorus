@@ -347,4 +347,20 @@ Chorus воспроизводит только музыку, хранящуюс�
     <string name="main_backup_saved">Резервная копия сохранена</string>
     <string name="main_backup_read_failed">Не удалось прочитать этот файл резервной копии</string>
     <string name="main_restore_done">Восстановлено плейлистов: %1$d — перезапустите Chorus, чтобы применить настройки</string>
+
+    <string name="main_accent_title">Цвет акцента</string>
+    <string name="main_accent_amber">Янтарь</string>
+    <string name="main_accent_brass">Латунь</string>
+    <string name="main_accent_copper">Медь</string>
+    <string name="main_accent_oxblood">Тёмно-красный</string>
+    <string name="main_accent_green">Зелёный</string>
+    <string name="main_accent_steel">Сталь</string>
+    <string name="main_theme_title">Тема</string>
+    <string name="main_theme_system">Как в системе</string>
+    <string name="main_theme_light">Всегда светлый</string>
+    <string name="main_theme_dark">Всегда тёмный</string>
+    <string name="main_album_layout_title">Вид альбомов</string>
+    <string name="main_album_grid">Плитка</string>
+    <string name="main_album_rows">Список</string>
+    <string name="layout_settings_section_appearance">Оформление</string>
 </resources>

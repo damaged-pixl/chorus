@@ -322,4 +322,20 @@ Chorus lui-même est un logiciel libre sous licence GNU General Public License v
     <string name="main_backup_saved">Sauvegarde enregistrée</string>
     <string name="main_backup_read_failed">Impossible de lire ce fichier de sauvegarde</string>
     <string name="main_restore_done">%1$d playlists restaurées — redémarrez Chorus pour appliquer les réglages</string>
+
+    <string name="main_accent_title">Couleur d\'accent</string>
+    <string name="main_accent_amber">Ambre</string>
+    <string name="main_accent_brass">Laiton</string>
+    <string name="main_accent_copper">Cuivre</string>
+    <string name="main_accent_oxblood">Sang</string>
+    <string name="main_accent_green">Vert</string>
+    <string name="main_accent_steel">Acier</string>
+    <string name="main_theme_title">Thème</string>
+    <string name="main_theme_system">Suivre le système</string>
+    <string name="main_theme_light">Toujours clair</string>
+    <string name="main_theme_dark">Toujours sombre</string>
+    <string name="main_album_layout_title">Affichage des albums</string>
+    <string name="main_album_grid">Grille</string>
+    <string name="main_album_rows">Lignes</string>
+    <string name="layout_settings_section_appearance">Apparence</string>
 </resources>

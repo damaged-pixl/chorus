@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Accent overlays, DARK values — the twins of values/styles_accent.xml under the same
+  style names, so one applyStyle call resolves per configuration. In the dark mode the
+  strong pill is an accent *fill* with dark ink (the light one is ink-coloured), so these
+  also override the strong-pill pair.
+-->
+<resources>
+    <style name="Accent_Brass">
+        <item name="chorusAccent">#FFEAB308</item>
+        <item name="chorusAccentText">#FFFDE047</item>
+        <item name="chorusPlayerPillOn">#66EAB308</item>
+        <item name="chorusPlayerOnPillText">#FFFDE047</item>
+        <item name="chorusPlayerPillStrong">#FFEAB308</item>
+        <item name="chorusPlayerOnStrongPillText">#FF120E09</item>
+    </style>
+
+    <style name="Accent_Copper">
+        <item name="chorusAccent">#FFFB923C</item>
+        <item name="chorusAccentText">#FFFDBA74</item>
+        <item name="chorusPlayerPillOn">#66FB923C</item>
+        <item name="chorusPlayerOnPillText">#FFFDBA74</item>
+        <item name="chorusPlayerPillStrong">#FFFB923C</item>
+        <item name="chorusPlayerOnStrongPillText">#FF120E09</item>
+    </style>
+
+    <style name="Accent_Oxblood">
+        <item name="chorusAccent">#FFE11D48</item>
+        <item name="chorusAccentText">#FFFDA4AF</item>
+        <item name="chorusPlayerPillOn">#66E11D48</item>
+        <item name="chorusPlayerOnPillText">#FFFDA4AF</item>
+        <item name="chorusPlayerPillStrong">#FFE11D48</item>
+        <item name="chorusPlayerOnStrongPillText">#FF120E09</item>
+    </style>
+
+    <style name="Accent_Green">
+        <item name="chorusAccent">#FF22C55E</item>
+        <item name="chorusAccentText">#FF4ADE80</item>
+        <item name="chorusPlayerPillOn">#6622C55E</item>
+        <item name="chorusPlayerOnPillText">#FF4ADE80</item>
+        <item name="chorusPlayerPillStrong">#FF22C55E</item>
+        <item name="chorusPlayerOnStrongPillText">#FF120E09</item>
+    </style>
+
+    <style name="Accent_Steel">
+        <item name="chorusAccent">#FF38BDF8</item>
+        <item name="chorusAccentText">#FF7DD3FC</item>
+        <item name="chorusPlayerPillOn">#6638BDF8</item>
+        <item name="chorusPlayerOnPillText">#FF7DD3FC</item>
+        <item name="chorusPlayerPillStrong">#FF38BDF8</item>
+        <item name="chorusPlayerOnStrongPillText">#FF120E09</item>
+    </style>
+</resources>

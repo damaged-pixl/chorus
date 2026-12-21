@@ -27,6 +27,7 @@ import com.bee.chorus.data.LibraryReader
 import com.bee.chorus.data.Settings
 import com.bee.chorus.playback.PlayerHolder
 import com.bee.chorus.ui.CycleMode
+import com.bee.chorus.ui.Appearance
 import com.bee.chorus.ui.Dialogs
 import com.bee.chorus.ui.PlayerPanel
 import com.bee.chorus.ui.chorusShow
@@ -108,6 +109,7 @@ class PlayerActivity : AppCompatActivity() {
         // inflates — before super.onCreate(), certainly before setContentView().
         cycle = Settings.isCycleMode(this)
         CycleMode.applyTheme(this, cycle)
+        Appearance.apply(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_player)
 

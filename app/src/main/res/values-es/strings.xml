@@ -300,4 +300,20 @@ Chorus es software libre bajo la Licencia Pública General de GNU v3. Puedes lee
     <string name="main_backup_saved">Copia guardada</string>
     <string name="main_backup_read_failed">No se pudo leer ese archivo de copia</string>
     <string name="main_restore_done">%1$d listas restauradas — reinicia Chorus para aplicar los ajustes</string>
+
+    <string name="main_accent_title">Color de acento</string>
+    <string name="main_accent_amber">Ámbar</string>
+    <string name="main_accent_brass">Latón</string>
+    <string name="main_accent_copper">Cobre</string>
+    <string name="main_accent_oxblood">Rojo sangre</string>
+    <string name="main_accent_green">Verde</string>
+    <string name="main_accent_steel">Acero</string>
+    <string name="main_theme_title">Tema</string>
+    <string name="main_theme_system">Según el sistema</string>
+    <string name="main_theme_light">Siempre claro</string>
+    <string name="main_theme_dark">Siempre oscuro</string>
+    <string name="main_album_layout_title">Vista de álbumes</string>
+    <string name="main_album_grid">Cuadrícula</string>
+    <string name="main_album_rows">Filas</string>
+    <string name="layout_settings_section_appearance">Apariencia</string>
 </resources>

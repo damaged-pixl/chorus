@@ -67,4 +67,20 @@
     <string name="main_backup_saved">Backup saved</string>
     <string name="main_backup_read_failed">Couldn\'t read that backup file</string>
     <string name="main_restore_done">Restored %1$d playlists — restart Chorus to apply settings</string>
+
+    <!-- Appearance settings rows (values shown on the right, choices in the dialogs). -->
+    <string name="main_accent_title">Accent colour</string>
+    <string name="main_accent_amber">Amber</string>
+    <string name="main_accent_brass">Brass</string>
+    <string name="main_accent_copper">Copper</string>
+    <string name="main_accent_oxblood">Oxblood</string>
+    <string name="main_accent_green">Green</string>
+    <string name="main_accent_steel">Steel</string>
+    <string name="main_theme_title">Theme</string>
+    <string name="main_theme_system">Follow system</string>
+    <string name="main_theme_light">Always light</string>
+    <string name="main_theme_dark">Always dark</string>
+    <string name="main_album_layout_title">Album layout</string>
+    <string name="main_album_grid">Grid</string>
+    <string name="main_album_rows">Rows</string>
 </resources>

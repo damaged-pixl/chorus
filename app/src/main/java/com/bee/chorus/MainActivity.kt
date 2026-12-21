@@ -52,6 +52,7 @@ import com.bee.chorus.ui.ArtistPanel
 import com.bee.chorus.ui.GenrePanel
 import com.bee.chorus.ui.AzScroller
 import com.bee.chorus.ui.CycleMode
+import com.bee.chorus.ui.Appearance
 import com.bee.chorus.ui.CycleToggle
 import com.bee.chorus.ui.Dialogs
 import com.bee.chorus.ui.FolderPanel
@@ -204,6 +205,7 @@ class MainActivity : AppCompatActivity() {
         // Cycle mode changes the theme, so it must be applied before any inflation.
         cycle = Settings.isCycleMode(this)
         CycleMode.applyTheme(this, cycle)
+        Appearance.apply(this)
         // Both sort bars highlight from these before the first submit, so read the
         // persisted choices here — a field initialiser has no Context to read with.
         sortMode = Settings.trackSort(this)
@@ -627,11 +629,14 @@ class MainActivity : AppCompatActivity() {
         findViewById<RecyclerView>(R.id.album_list).apply {
             setRecycledViewPool(sharedViewPool)
             setHasFixedSize(true)
-            // Mainstream album grid: two columns of large square art, titles beneath.
+            // Mainstream album grid, or old-style rows — the user's pick (Setup tab).
             // The artist panel keeps its own row-shaped list (own adapter instance).
-            layoutManager = GridLayoutManager(this@MainActivity, 2)
+            val grid = Settings.albumGrid(this@MainActivity)
+            albumAdapter.gridMode = grid
+            layoutManager =
+                if (grid) GridLayoutManager(this@MainActivity, 2)
+                else LinearLayoutManager(this@MainActivity)
             adapter = albumAdapter
-            albumAdapter.gridMode = true
             Ui.fastItemAnimator(this)
             albumAdapter.onLongClick = { album -> albumOptionsDialog(album) }
         }
@@ -1720,6 +1725,69 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.settings_rescan).setOnClickListener {
             loadLibrary()
             Toast.makeText(this, R.string.main_rescanning, Toast.LENGTH_SHORT).show()
+        }
+
+        // Appearance: accent, day/night override, album shape — each a radio choice,
+        // each applied by recreate() so the theme-time decision (Appearance.apply) re-runs.
+        val accentValue = findViewById<TextView>(R.id.settings_accent_value)
+        val accentNames = arrayOf(
+            getString(R.string.main_accent_amber), getString(R.string.main_accent_brass),
+            getString(R.string.main_accent_copper), getString(R.string.main_accent_oxblood),
+            getString(R.string.main_accent_green), getString(R.string.main_accent_steel),
+        )
+        fun showAccent() { accentValue.text = accentNames[Settings.accent(this)] }
+        showAccent()
+        findViewById<View>(R.id.settings_accent).setOnClickListener {
+            Dialogs.builder(this)
+                .setTitle(R.string.main_accent_title)
+                .setSingleChoiceItems(accentNames, Settings.accent(this)) { d, which ->
+                    Settings.setAccent(this, which)
+                    d.dismiss()
+                    recreate()
+                }
+                .setNegativeButton(R.string.action_cancel, null)
+                .chorusShow()
+        }
+
+        val themeValue = findViewById<TextView>(R.id.settings_theme_value)
+        val themeNames = arrayOf(
+            getString(R.string.main_theme_system), getString(R.string.main_theme_light),
+            getString(R.string.main_theme_dark),
+        )
+        fun showTheme() { themeValue.text = themeNames[Settings.themeMode(this)] }
+        showTheme()
+        findViewById<View>(R.id.settings_theme).setOnClickListener {
+            Dialogs.builder(this)
+                .setTitle(R.string.main_theme_title)
+                .setSingleChoiceItems(themeNames, Settings.themeMode(this)) { d, which ->
+                    Settings.setThemeMode(this, which)
+                    d.dismiss()
+                    recreate()
+                }
+                .setNegativeButton(R.string.action_cancel, null)
+                .chorusShow()
+        }
+
+        val layoutValue = findViewById<TextView>(R.id.settings_album_layout_value)
+        val layoutNames = arrayOf(
+            getString(R.string.main_album_grid), getString(R.string.main_album_rows),
+        )
+        fun showLayout() {
+            layoutValue.text = layoutNames[if (Settings.albumGrid(this)) 0 else 1]
+        }
+        showLayout()
+        findViewById<View>(R.id.settings_album_layout).setOnClickListener {
+            Dialogs.builder(this)
+                .setTitle(R.string.main_album_layout_title)
+                .setSingleChoiceItems(
+                    layoutNames, if (Settings.albumGrid(this)) 0 else 1
+                ) { d, which ->
+                    Settings.setAlbumGrid(this, which == 0)
+                    d.dismiss()
+                    recreate()
+                }
+                .setNegativeButton(R.string.action_cancel, null)
+                .chorusShow()
         }
 
         // Backup and restore: one JSON file the user picks, holding settings, playlists
