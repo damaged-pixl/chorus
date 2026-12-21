@@ -111,7 +111,8 @@ class Crossfade(
         if (duration == C.TIME_UNSET || duration <= 0L) return
         val fade = seconds * 1000L
         if (duration <= fade * 2L) return
-        if (player.currentPosition < duration - fade) return
+        val armPos = player.currentPosition
+        if (armPos < duration - fade) return
         val nextIndex = player.nextMediaItemIndex
         if (nextIndex == C.INDEX_UNSET) return
         val next: MediaItem = player.getMediaItemAt(nextIndex)
@@ -146,30 +147,34 @@ class Crossfade(
         shadow = sp
         shadowGain = ownGain
         fading = true
+        // The ramp's length is the time actually left, not the configured fade: the
+        // arm ticker can wake up to half a second after the fade point, and a ramp
+        // sized for the full window would then be truncated at the natural
+        // transition — outgoing track chopped mid-fade, incoming jumped from mid
+        // volume to full. Starting from the real remaining time is what lands the
+        // handover exactly on the boundary whatever the arm latency.
+        fadeMs = (duration - armPos).coerceAtLeast(1L)
         elapsedMs = 0L
-        fadeMs = fade
 
-        // Volume ramp: ~24 steps over the window keeps the fade smooth without a
-        // dedicated animation clock. Each step is one volume write per player.
-        // Equal-power (cos/sin), not linear: perceived loudness follows the sum of
-        // powers, and a linear ramp dips to -3 dB mid-fade — audible as "quiet, then
-        // the next song gets louder". cos²+sin² = 1 keeps the level flat; it also
-        // means a late arm (≤1 ticker period) still hands over within ~2% of unity,
-        // so the takeover's volume=1 is not a jump.
-        val steps = 24
-        val stepMs = fade / steps
-        var i = 0
+        // Volume ramp, driven by the host's own playback clock: every tick re-reads
+        // the position, so the ramp always lands exactly on the natural transition
+        // however late the arm was (the old step-count ramp assumed it had started
+        // at the fade point and was truncated when it hadn't). Equal-power (cos/sin),
+        // not linear: perceived loudness follows the sum of powers, and a linear
+        // ramp dips to −3 dB mid-fade — audible as "quiet, then the next song gets
+        // louder". cos²+sin² = 1 keeps the level flat, so the takeover's volume=1
+        // is not a jump.
+        val stepMs = (fadeMs / 24).coerceAtLeast(10L)
         val loop = object : Runnable {
             override fun run() {
                 if (!fading) return
-                i++
-                elapsedMs = (i * stepMs).coerceAtMost(fadeMs)
+                elapsedMs = (host.currentPosition - armPos).coerceIn(0L, fadeMs)
                 val t = elapsedMs.toFloat() / fadeMs
                 val angle = t * (Math.PI.toFloat() / 2f)
                 hostVolume = kotlin.math.cos(angle)
                 host.volume = hostVolume
                 shadow?.volume = kotlin.math.sin(angle)
-                if (i < steps) handler.postDelayed(this, stepMs)
+                if (elapsedMs < fadeMs) handler.postDelayed(this, stepMs)
             }
         }
         tick = loop
