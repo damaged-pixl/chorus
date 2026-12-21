@@ -1,0 +1,4 @@
+- Crossfade: equal-power fade — no more mid-fade dip where the outgoing
+  track went quiet before the next one rose
+- Albums tab: two-column grid of large album art with titles beneath
+- Version code fixed for updaters

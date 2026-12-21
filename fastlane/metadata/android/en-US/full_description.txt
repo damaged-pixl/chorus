@@ -1,0 +1,16 @@
+Chorus is a tiny, fully local music player. It plays the audio already on
+your phone: nothing streams, nothing phones home, and the app carries no
+INTERNET permission at all.
+
+Highlights:
+- Crossfade between tracks (equal-power fade, adjustable window)
+- ReplayGain: track and album loudness tags, parsed on the device
+- Ten-band equaliser with presets and a custom band editor
+- Lyrics: synced .lrc sidecars and embedded USLT/SYLT tags
+- Playlists with M3U import and export, favourites, play counts
+- Sleep timer (countdown or end of track), playback speed control
+- Queue that survives a reboot, home-screen mini-player widget
+- Tag editing for MP3 (ID3v2.3/2.4) via the system consent dialog
+- Hand-drawn vector icons, no trackers, no ads, ~1.7 MB APK
+
+Source is GPLv3 and the licence text ships inside the app.
