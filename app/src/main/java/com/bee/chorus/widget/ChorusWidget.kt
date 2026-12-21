@@ -14,7 +14,9 @@ import androidx.media3.common.Player
 import com.bee.chorus.MainActivity
 import com.bee.chorus.R
 import com.bee.chorus.playback.PlayerHolder
+import com.bee.chorus.ui.Appearance
 import com.bee.chorus.ui.Art
+import com.bee.chorus.ui.Theming
 
 /**
  * Home-screen mini player: current track, previous / play-pause / next.
@@ -143,6 +145,23 @@ class ChorusWidget : AppWidgetProvider() {
             val views = RemoteViews(context.packageName, R.layout.widget_player)
             val metadata = player?.currentMediaItem?.mediaMetadata
 
+            // The launcher inflates this layout with no Chorus theme in scope, so the
+            // palette is resolved here from a themed context: light/dark from the app's
+            // override (else the system), accent from the user's pick. The layout's fixed
+            // dark colours are only the pre-first-render fallback.
+            val dark = Appearance.isDark(context)
+            val themed = Appearance.themed(context, dark)
+            val text = Theming.color(themed, android.R.attr.textColorPrimary)
+            val textDim = Theming.color(themed, android.R.attr.textColorSecondary)
+            val accent = Theming.color(themed, R.attr.chorusAccent)
+            views.setInt(
+                R.id.widget_root,
+                "setBackgroundResource",
+                if (dark) R.drawable.widget_bg else R.drawable.widget_bg_light
+            )
+            views.setTextColor(R.id.widget_title, text)
+            views.setTextColor(R.id.widget_artist, textDim)
+
             val title = metadata?.title?.toString()?.takeIf { it.isNotBlank() }
             val artist = metadata?.artist?.toString()?.takeIf { it.isNotBlank() }
             views.setTextViewText(R.id.widget_title, title ?: context.getString(R.string.app_name))
@@ -161,6 +180,11 @@ class ChorusWidget : AppWidgetProvider() {
                 R.id.widget_play,
                 context.getString(if (playing) R.string.desc_pause else R.string.desc_play)
             )
+            // Transport ink: the accent on the primary (play) button, ordinary text ink
+            // on prev/next — the one material touch that costs nothing.
+            views.setInt(R.id.widget_play, "setColorFilter", accent)
+            views.setInt(R.id.widget_prev, "setColorFilter", text)
+            views.setInt(R.id.widget_next, "setColorFilter", text)
             views.setFloat(
                 R.id.widget_play,
                 "setAlpha",

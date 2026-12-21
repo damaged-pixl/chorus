@@ -1,5 +1,8 @@
 package com.bee.chorus.ui
 
+import android.content.Context
+import android.content.res.Configuration
+import android.view.ContextThemeWrapper
 import androidx.appcompat.app.AppCompatActivity
 import com.bee.chorus.R
 import com.bee.chorus.data.Settings
@@ -62,4 +65,35 @@ object Appearance {
         val style = STYLES[Settings.accent(activity)]
         if (style != 0) activity.theme.applyStyle(style, true)
     }
+
+    /** Effective dark for hosts with no Activity theme (widget, service): the override
+     *  wins, else the system night mode. */
+    fun isDark(context: Context): Boolean = when (Settings.themeMode(context)) {
+        1 -> false
+        2 -> true
+        else -> (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+    }
+
+    /**
+     * A context carrying the full Chorus theme plus the accent overlay, with the night
+     * config forced to [dark]'s answer so values-night styles (the accent overlays) resolve
+     * consistently even when the override disagrees with the system. For non-Activity hosts
+     * — the launcher inflates the widget with no theme in scope, and the service has only
+     * the default application theme.
+     */
+    fun themed(context: Context, dark: Boolean): Context {
+        val wrapper = ContextThemeWrapper(context, R.style.Theme_Chorus)
+        val config = Configuration(context.resources.configuration)
+        config.uiMode = (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
+            if (dark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
+        wrapper.applyOverrideConfiguration(config)
+        val style = STYLES[Settings.accent(context)]
+        if (style != 0) wrapper.theme.applyStyle(style, true)
+        return wrapper
+    }
+
+    /** The accent colour for non-Activity hosts (widget, notification). */
+    fun accentColor(context: Context): Int =
+        Theming.color(themed(context, isDark(context)), R.attr.chorusAccent)
 }

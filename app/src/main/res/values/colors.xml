@@ -156,4 +156,10 @@
     <color name="chorus_widget_text">#FFFFFFFF</color>
     <color name="chorus_widget_text_dim">#B8FFFFFF</color>
     <color name="chorus_widget_divider">#22FFFFFF</color>
+    <!-- The light twins: set from code (ChorusWidget) so the widget follows the app's
+         light/dark override and accent, since the launcher inflates it themeless. -->
+    <color name="chorus_widget_bg_light">#FFFCF8EF</color>
+    <color name="chorus_widget_text_light">#FF262016</color>
+    <color name="chorus_widget_text_dim_light">#B8262016</color>
+    <color name="chorus_widget_divider_light">#1F262016</color>
 </resources>

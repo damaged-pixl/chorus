@@ -65,7 +65,8 @@
     </LinearLayout>
 
     <!-- Drawn icons, not glyphs. The widget has no Chorus theme in scope (the launcher
-         inflates it), so the tint is the widget's own fixed colour. -->
+         inflates it), so ChorusWidget re-tints these from a themed context each render;
+         the tint here is only the pre-first-render fallback. -->
     <ImageView
         android:id="@+id/widget_prev"
         android:layout_width="48dp"

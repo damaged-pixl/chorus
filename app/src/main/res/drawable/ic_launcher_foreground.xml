@@ -7,8 +7,10 @@
     <!-- Chorus launcher mark.
          The seek bar rendered as a vinyl record: the player's own most recognisable
          element, drawn from the app's palette instead of a generic music note.
-         Green #22C55E is chorusAccent; the label grey is #2A2A31 (one step off the
-         #101014 launcher background).
+         The disc is the dark palette's amber (#FFD97706, chorusAccent in values-night);
+         the label is the dark palette's ink cream (#FFF3EADB) and the spindle hole is
+         punched to the launcher background colour (#FF171209). The same shapes serve as
+         the Android 13+ monochrome/themed layer: alpha only, tint comes from the launcher.
          Adaptive-icon safe zone: a circular mask keeps roughly the inner 66dp of this
          108dp canvas, so the mark's diameter is 56dp (26..82) — inside the safe zone.
          The seek track deliberately runs wider than the record (8..100) so it reads as
@@ -29,24 +31,24 @@
 
     <!-- Seek thumb, at rest: the record itself. -->
     <path
-        android:fillColor="#FF22C55E"
+        android:fillColor="#FFD97706"
         android:pathData="M54,54 m-28,0 a28,28 0 1 1 56,0 a28,28 0 1 1 -56,0" />
 
     <!-- One record groove. A single thin ring concentric with the spindle: enough to
          say "vinyl" without turning the disc into a target at launcher sizes — more
          rings read as a dartboard once the launcher scales this down. -->
     <path
-        android:strokeColor="#3A101014"
+        android:strokeColor="#4D120E09"
         android:strokeWidth="2.25"
         android:pathData="M54,54 m-18.5,0 a18.5,18.5 0 1 1 37,0 a18.5,18.5 0 1 1 -37,0" />
 
     <!-- Centre label. -->
     <path
-        android:fillColor="#FF2A2A31"
+        android:fillColor="#FFF3EADB"
         android:pathData="M54,54 m-10,0 a10,10 0 1 1 20,0 a10,10 0 1 1 -20,0" />
 
     <!-- Spindle hole, punched to the background so it reads at any size. -->
     <path
-        android:fillColor="#FF101014"
+        android:fillColor="#FF171209"
         android:pathData="M54,54 m-2.75,0 a2.75,2.75 0 1 1 5.5,0 a2.75,2.75 0 1 1 -5.5,0" />
 </vector>

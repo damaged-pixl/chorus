@@ -6,6 +6,7 @@ import android.content.Intent
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
+import androidx.core.app.NotificationCompat
 import androidx.core.app.TaskStackBuilder
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -13,14 +14,18 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.common.util.Util
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.session.CommandButton
+import androidx.media3.session.DefaultMediaNotificationProvider
 import androidx.media3.session.LibraryResult
 import androidx.media3.session.MediaLibraryService
+import androidx.media3.session.MediaNotification
 import androidx.media3.session.MediaSession
 import com.bee.chorus.PlayerActivity
 import com.bee.chorus.data.Library
 import com.bee.chorus.data.PlaylistStore
 import com.bee.chorus.data.Settings
 import com.bee.chorus.data.Track
+import com.bee.chorus.ui.Appearance
 import com.bee.chorus.widget.ChorusWidget
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.ListenableFuture
@@ -322,6 +327,22 @@ class PlaybackService : MediaLibraryService() {
         mediaSession = MediaLibrarySession.Builder(this, player, libraryCallback)
             .setSessionActivity(sessionActivityIntent())
             .build()
+
+        // The stock Media3 notification, tinted the app's accent. The provider has no
+        // colour API, but the builder it hands to addNotificationActions does — setColor
+        // is only a hint (the system still colourises MediaStyle from the artwork), yet
+        // some system surfaces take it, and it costs nothing.
+        setMediaNotificationProvider(object : DefaultMediaNotificationProvider(this) {
+            override fun addNotificationActions(
+                mediaSession: MediaSession,
+                mediaButtonList: ImmutableList<CommandButton>,
+                builder: NotificationCompat.Builder,
+                actionFactory: MediaNotification.ActionFactory
+            ): IntArray {
+                builder.setColor(Appearance.accentColor(this@PlaybackService))
+                return super.addNotificationActions(mediaSession, mediaButtonList, builder, actionFactory)
+            }
+        })
 
         // A ReplayGain mode change is applied to the current track straight away.
         Settings.addReplayGainListener(gainModeListener)
