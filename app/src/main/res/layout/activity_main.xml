@@ -227,9 +227,16 @@
             android:layout_height="match_parent"
             android:orientation="vertical">
 
+            <!-- Bar can overflow a 360dp screen once translated, so it scrolls sideways
+                 instead of clipping (pattern from the folder crumbs). -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
             <LinearLayout
                 android:id="@+id/track_sort_bar"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="start|center_vertical"
                 android:orientation="horizontal"
@@ -241,7 +248,7 @@
                 <TextView
                     android:id="@+id/sort_title"
                     android:layout_width="wrap_content"
-                    android:minHeight="44dp"
+                    android:minHeight="48dp"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:background="?android:attr/selectableItemBackground"
@@ -258,7 +265,7 @@
                 <TextView
                     android:id="@+id/sort_plays"
                     android:layout_width="wrap_content"
-    android:minHeight="44dp"                    android:layout_height="wrap_content"
+    android:minHeight="48dp"                    android:layout_height="wrap_content"
     android:gravity="center_vertical"
                     android:layout_marginStart="8dp"
                     android:background="?android:attr/selectableItemBackground"
@@ -275,7 +282,7 @@
                 <TextView
                     android:id="@+id/sort_recent"
                     android:layout_width="wrap_content"
-    android:minHeight="44dp"                    android:layout_height="wrap_content"
+    android:minHeight="48dp"                    android:layout_height="wrap_content"
     android:gravity="center_vertical"
                     android:layout_marginStart="8dp"
                     android:background="?android:attr/selectableItemBackground"
@@ -292,7 +299,7 @@
                 <TextView
                     android:id="@+id/sort_added"
                     android:layout_width="wrap_content"
-    android:minHeight="44dp"                    android:layout_height="wrap_content"
+    android:minHeight="48dp"                    android:layout_height="wrap_content"
     android:gravity="center_vertical"
                     android:layout_marginStart="8dp"
                     android:background="?android:attr/selectableItemBackground"
@@ -306,15 +313,38 @@
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
             </LinearLayout>
+            </HorizontalScrollView>
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/track_list"
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="1"
-                android:clipToPadding="false"
-                android:paddingBottom="8dp"
-                android:scrollbars="vertical" />
+                android:layout_weight="1">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/track_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingBottom="8dp"
+                    android:scrollbars="vertical" />
+
+                <!-- Empty-library state, centred over the (empty) list. -->
+                <TextView
+                    android:id="@+id/track_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:lineSpacingExtra="4dp"
+                    android:paddingStart="32dp"
+                    android:paddingTop="40dp"
+                    android:paddingEnd="32dp"
+                    android:paddingBottom="40dp"
+                    android:text="No music on this phone yet"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+            </FrameLayout>
         </LinearLayout>
 
         <!-- Albums screen: sort bar over the list, the same shape as the Tracks tab's,
@@ -326,9 +356,14 @@
             android:orientation="vertical"
             android:visibility="gone">
 
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
             <LinearLayout
                 android:id="@+id/album_sort_bar"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="start|center_vertical"
                 android:orientation="horizontal"
@@ -343,7 +378,7 @@
                 <TextView
                     android:id="@+id/album_artists"
                     android:layout_width="wrap_content"
-    android:minHeight="44dp"
+    android:minHeight="48dp"
                     android:layout_height="wrap_content"
                     android:background="?android:attr/selectableItemBackground"
                     android:clickable="true"
@@ -356,9 +391,19 @@
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
 
+                <!-- Hairline divider: the Artists door reads as a different kind of
+                     control than the sort chips that follow (colour set in code). -->
+                <View
+                    android:id="@+id/artists_divider"
+                    android:layout_width="1dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="2dp"
+                    android:background="?android:attr/textColorSecondary" />
+
                 <TextView
                     android:id="@+id/album_sort_title"
-                    android:minHeight="44dp"
+                    android:minHeight="48dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="?android:attr/selectableItemBackground"
@@ -373,7 +418,7 @@
                     android:textSize="12sp" />
                 <TextView
                     android:id="@+id/album_sort_artist"
-                    android:minHeight="44dp"
+                    android:minHeight="48dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
@@ -388,7 +433,7 @@
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
                 <TextView
-                    android:minHeight="44dp"
+                    android:minHeight="48dp"
                     android:id="@+id/album_sort_year"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -404,7 +449,7 @@
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
                 <TextView
-                    android:minHeight="44dp"
+                    android:minHeight="48dp"
                     android:id="@+id/album_sort_added"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -420,17 +465,40 @@
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
             </LinearLayout>
+            </HorizontalScrollView>
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/album_list"
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="1"
-                android:clipToPadding="false"
-                android:paddingStart="7dp"
-                android:paddingEnd="7dp"
-                android:paddingBottom="8dp"
-                android:scrollbars="vertical" />
+                android:layout_weight="1">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/album_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingStart="7dp"
+                    android:paddingEnd="7dp"
+                    android:paddingBottom="8dp"
+                    android:scrollbars="vertical" />
+
+                <!-- Empty-library state, centred over the (empty) grid. -->
+                <TextView
+                    android:id="@+id/album_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:lineSpacingExtra="4dp"
+                    android:paddingStart="32dp"
+                    android:paddingTop="40dp"
+                    android:paddingEnd="32dp"
+                    android:paddingBottom="40dp"
+                    android:text="No music on this phone yet"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+            </FrameLayout>
         </LinearLayout>
 
         <!-- Artist browse, opened from the Albums tab's Artists door. A peer screen to
@@ -470,6 +538,7 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
                 android:drawableStart="@drawable/ic_star_filled"
+                android:drawableEnd="@drawable/ic_chevron"
                 android:drawablePadding="10dp"
                 android:drawableTint="?android:attr/textColorPrimary"
                 android:text="Favourites"
@@ -491,6 +560,7 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
                 android:drawableStart="@drawable/ic_most_played"
+                android:drawableEnd="@drawable/ic_chevron"
                 android:drawablePadding="10dp"
                 android:drawableTint="?android:attr/textColorPrimary"
                 android:text="Most played"
@@ -510,12 +580,24 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
                 android:drawableStart="@drawable/ic_recently_added"
+                android:drawableEnd="@drawable/ic_chevron"
                 android:drawablePadding="10dp"
                 android:drawableTint="?android:attr/textColorPrimary"
                 android:text="Recently added"
                 android:textAllCaps="false"
                 android:textColor="?android:attr/textColorPrimary"
                 android:textSize="16sp" />
+
+            <!-- Hairline between destinations (above) and actions (below), so the two
+                 kinds of row don't read as one list (colour set in code). -->
+            <View
+                android:id="@+id/playlist_actions_divider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp" />
 
             <Button
                 android:id="@+id/new_playlist"
@@ -620,7 +702,7 @@
              never swallow a tap meant for another screen. -->
         <com.bee.chorus.ui.AzScroller
             android:id="@+id/az_scroller"
-            android:layout_width="34dp"
+            android:layout_width="48dp"
             android:layout_height="match_parent"
             android:layout_gravity="end|center_vertical"
             android:contentDescription="Jump to letter"

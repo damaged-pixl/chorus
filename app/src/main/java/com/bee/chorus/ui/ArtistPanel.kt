@@ -2,6 +2,8 @@ package com.bee.chorus.ui
 
 import android.content.Context
 import android.util.AttributeSet
+import android.util.TypedValue
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
@@ -150,9 +152,25 @@ class ArtistPanel @JvmOverloads constructor(
                         if (last) R.attr.chorusTextPrimary else R.attr.chorusTextSecondary
                     )
                 )
-                setPadding(0, 8, 0, 8)
+                gravity = Gravity.CENTER_VERTICAL
+                // Crumb-sized touch target (48dp tall) with press feedback, matching
+                // FolderPanel's crumbs.
+                minimumHeight = Ui.dp(context, 48f).toInt()
+                setPadding(0, 12, 0, 12)
                 // The last level is where you already are; only earlier ones are tappable.
-                if (!last) setOnClickListener { goUp() }
+                if (!last) {
+                    val press = TypedValue()
+                    if (context.theme.resolveAttribute(
+                            android.R.attr.selectableItemBackground, press, true
+                        ) && press.resourceId != 0
+                    ) {
+                        setBackgroundResource(press.resourceId)
+                    }
+                    isClickable = true
+                    isFocusable = true
+                    contentDescription = "Go to $level"
+                    setOnClickListener { goUp() }
+                }
             }
             crumbBar.addView(tv)
             if (!last) {
@@ -161,6 +179,8 @@ class ArtistPanel @JvmOverloads constructor(
                     textSize = 13f
                     setTextColor(Theming.color(context, R.attr.chorusTextSecondary))
                     setPadding(0, 8, 0, 8)
+                    // Punctuation, not a control: keep TalkBack away from it.
+                    importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
                 }
                 crumbBar.addView(sep)
             }

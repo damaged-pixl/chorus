@@ -7,8 +7,14 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <LinearLayout
+    <!-- Row can overflow a 360dp screen once translated, so it scrolls sideways. -->
+    <HorizontalScrollView
         android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="start|center_vertical"
         android:orientation="horizontal"
@@ -23,7 +29,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minWidth="0dp"
-            android:minHeight="44dp"
+            android:minHeight="48dp"
             android:paddingStart="14dp"
             android:paddingEnd="14dp"
             android:text="Shuffle"
@@ -37,7 +43,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:minWidth="0dp"
-            android:minHeight="44dp"
+            android:minHeight="48dp"
             android:paddingStart="14dp"
             android:paddingEnd="14dp"
             android:text="Repeat"
@@ -53,7 +59,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:minWidth="0dp"
-            android:minHeight="44dp"
+            android:minHeight="48dp"
             android:paddingStart="14dp"
             android:paddingEnd="14dp"
             android:text="Clear all"
@@ -70,7 +76,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:minWidth="0dp"
-            android:minHeight="44dp"
+            android:minHeight="48dp"
             android:paddingStart="14dp"
             android:paddingEnd="14dp"
             android:text="Save"
@@ -78,6 +84,7 @@
             android:textSize="13sp"
             android:visibility="gone" />
     </LinearLayout>
+    </HorizontalScrollView>
 
     <TextView
         android:id="@+id/queue_now_playing"

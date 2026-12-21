@@ -180,8 +180,12 @@
                 android:textSize="15sp" />
         </LinearLayout>
 
-        <!-- Resume position: a switch. -->
+        <!-- Resume position: a switch. The whole row is tappable (listener comes from
+             the switch's parent in MainActivity); ripple rides the row background. -->
         <LinearLayout
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
@@ -193,9 +197,6 @@
             android:paddingBottom="8dp">
 
             <LinearLayout
-            android:background="?android:attr/selectableItemBackground"
-            android:clickable="true"
-            android:focusable="true"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -225,8 +226,11 @@
                 android:contentDescription="Resume where you left off" />
         </LinearLayout>
 
-        <!-- Default shuffle: a switch. -->
+        <!-- Default shuffle: a switch. Whole row tappable, ripple on the row. -->
         <LinearLayout
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
@@ -238,9 +242,6 @@
             android:paddingBottom="8dp">
 
             <LinearLayout
-            android:background="?android:attr/selectableItemBackground"
-            android:clickable="true"
-            android:focusable="true"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -317,8 +318,11 @@
                 android:textSize="15sp" />
         </LinearLayout>
 
-        <!-- Play on connect: a switch. -->
+        <!-- Play on connect: a switch. Whole row tappable, ripple on the row. -->
         <LinearLayout
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
@@ -330,9 +334,6 @@
             android:paddingBottom="8dp">
 
             <LinearLayout
-            android:background="?android:attr/selectableItemBackground"
-            android:clickable="true"
-            android:focusable="true"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -362,8 +363,11 @@
                 android:contentDescription="Play on connect" />
         </LinearLayout>
 
-        <!-- Restore the queue after a reboot: a switch. -->
+        <!-- Restore the queue after a reboot: a switch. Whole row tappable. -->
         <LinearLayout
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
@@ -375,9 +379,6 @@
             android:paddingBottom="8dp">
 
             <LinearLayout
-            android:background="?android:attr/selectableItemBackground"
-            android:clickable="true"
-            android:focusable="true"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"

@@ -433,6 +433,14 @@ class MainActivity : AppCompatActivity() {
         albumAdapter.submit(sorted)
     }
 
+    /** Show the tab's empty state when its list is empty (e.g. no music at all). */
+    private fun syncEmpties() {
+        findViewById<View>(R.id.track_empty).visibility =
+            if (trackAdapter.itemCount == 0) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.album_empty).visibility =
+            if (albumAdapter.itemCount == 0) View.VISIBLE else View.GONE
+    }
+
     private fun setSort(mode: Int) {
         if (mode == sortMode) return
         sortMode = mode
@@ -573,8 +581,7 @@ class MainActivity : AppCompatActivity() {
     private fun wireLists() {
         // Named onClick: keeps the trailing-lambda-from-hell from ever rebinding to
         // onLongClick (both are trailing-parameter candidates). onLongClick is set below.
-        trackAdapter = TrackAdapter(onClick = { index, list -> PlayerHolder.play(list, index) })
-        // Named onClick here too: AlbumAdapter gained an onLongClick parameter, so a bare
+        trackAdapter = TrackAdapter(onClick = { index, list -> PlayerHolder.play(list, index) })        // Named onClick here too: AlbumAdapter gained an onLongClick parameter, so a bare
         // trailing lambda would bind to onLongClick instead of onClick.
         // A tile's tap opens the album's detail (Play all / Shuffle all at the top) rather
         // than replacing the whole queue unannounced; the long-press keeps the options
@@ -605,6 +612,15 @@ class MainActivity : AppCompatActivity() {
             Ui.fastItemAnimator(this)
             albumAdapter.onLongClick = { album -> albumOptionsDialog(album) }
         }
+
+        // Empty states: the adapters drive visibility, so every submit path is covered.
+        val empties = object : RecyclerView.AdapterDataObserver() {
+            override fun onChanged() = syncEmpties()
+            override fun onItemRangeInserted(p0: Int, p1: Int) = syncEmpties()
+            override fun onItemRangeRemoved(p0: Int, p1: Int) = syncEmpties()
+        }
+        trackAdapter.registerAdapterDataObserver(empties)
+        albumAdapter.registerAdapterDataObserver(empties)
         findViewById<RecyclerView>(R.id.playlist_list).apply {
             setRecycledViewPool(sharedViewPool)
             setHasFixedSize(true)
@@ -1266,6 +1282,16 @@ class MainActivity : AppCompatActivity() {
 
         // Hairline between the strip and the content: tinted from the theme, not a literal.
         findViewById<View>(R.id.tab_divider).setBackgroundColor(
+            Ui.faintColor(this, android.R.attr.textColorSecondary, HAIRLINE_ALPHA)
+        )
+
+        // Same hairline treatment for the Artists-door divider on the Albums tab.
+        findViewById<View>(R.id.artists_divider).setBackgroundColor(
+            Ui.faintColor(this, android.R.attr.textColorSecondary, HAIRLINE_ALPHA)
+        )
+
+        // And for the destinations/actions divider on the Lists tab.
+        findViewById<View>(R.id.playlist_actions_divider).setBackgroundColor(
             Ui.faintColor(this, android.R.attr.textColorSecondary, HAIRLINE_ALPHA)
         )
 

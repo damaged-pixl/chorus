@@ -55,6 +55,9 @@ class AzScroller @JvmOverloads constructor(
 
     private val labelColor = Theming.color(ctx, R.attr.chorusTextMuted)
 
+    /** Colour of the letter under the finger, so dragging gives visible feedback. */
+    private val activeColor = Theming.color(ctx, R.attr.chorusAccent)
+
     /** Replace the rail's contents; an empty list is how the host hides it. */
     fun setIndex(next: List<Entry>) {
         entries = next
@@ -77,6 +80,9 @@ class AzScroller @JvmOverloads constructor(
         val slot = slotPx()
         val baseline = insetPx + slot / 2f - (labelPaint.descent() + labelPaint.ascent()) / 2f
         entries.forEachIndexed { i, entry ->
+            // The letter under the finger lights up in the accent colour while pressed.
+            if (entry.letter == lastJumped) labelPaint.color = activeColor
+            else labelPaint.color = labelColor
             canvas.drawText(entry.letter.toString(), width / 2f, baseline + slot * i, labelPaint)
         }
     }
@@ -89,11 +95,13 @@ class AzScroller @JvmOverloads constructor(
                 if (entries[index].letter != lastJumped) {
                     lastJumped = entries[index].letter
                     onJump?.invoke(entries[index].position)
+                    invalidate()
                 }
                 return true
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 lastJumped = ' '
+                invalidate()
                 performClick()
                 return true
             }
