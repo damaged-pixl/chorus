@@ -666,6 +666,16 @@ class MainActivity : AppCompatActivity() {
 
         // Favourites: pseudo-playlist detail, same panel as a real playlist.
         findViewById<Button>(R.id.fav_playlist).setOnClickListener { openFavourites() }
+        findViewById<Button>(R.id.most_played_playlist).setOnClickListener {
+            playlistBackTarget = R.id.playlist_home
+            playlistPanel.openMostPlayed()
+            show(R.id.playlist_panel)
+        }
+        findViewById<Button>(R.id.recently_added_playlist).setOnClickListener {
+            playlistBackTarget = R.id.playlist_home
+            playlistPanel.openRecentlyAdded()
+            show(R.id.playlist_panel)
+        }
 
         // Playlists: create.
         findViewById<Button>(R.id.new_playlist).setOnClickListener {

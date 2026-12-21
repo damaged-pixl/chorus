@@ -176,7 +176,7 @@ class PlaylistPanel @JvmOverloads constructor(
     }
 
     /**
-     * Show an *album*'s tracks in this panel: the third virtual mode after Favourites —
+     * Show an *album*'s tracks in this panel: a virtual mode after Favourites —
      * a view over a list the host already resolved (album detail, from the Albums tab's
      * long-press). Play/Shuffle/tap all work because they only ever read [tracks]; there
      * is no playlist row, so moving/removing is offered nowhere and Export stays hidden.
@@ -185,6 +185,24 @@ class PlaylistPanel @JvmOverloads constructor(
         playlistId = ALBUM
         playlistName = name
         albumTracks = tracks
+        refresh()
+    }
+
+    /**
+     * Show the library's most-played tracks: everything with at least one play in
+     * play_stats, plays descending, ties A–Z. A view over the stats, never a playlist
+     * row — nothing here can be reordered, removed or exported.
+     */
+    fun openMostPlayed() {
+        playlistId = MOST_PLAYED
+        playlistName = MOST_PLAYED_NAME
+        refresh()
+    }
+
+    /** Show the library newest-first (MediaStore dateAdded, ties A–Z). */
+    fun openRecentlyAdded() {
+        playlistId = RECENTLY_ADDED
+        playlistName = RECENTLY_ADDED_NAME
         refresh()
     }
 
@@ -216,12 +234,25 @@ class PlaylistPanel @JvmOverloads constructor(
             // Album rows were handed in whole; resolving against the library again could
             // only drop rows (album id vs track id), so submit them untouched.
             playlistId == ALBUM -> albumTracks
+            playlistId == MOST_PLAYED -> {
+                val stats = s?.playStats() ?: emptyMap()
+                library.values
+                    .filter { (stats[it.id]?.plays ?: 0) > 0 }
+                    .sortedWith(
+                        compareByDescending<Track> { stats[it.id]?.plays ?: 0 }
+                            .thenBy(String.CASE_INSENSITIVE_ORDER) { it.title }
+                    )
+            }
+            playlistId == RECENTLY_ADDED -> library.values.sortedWith(
+                compareByDescending<Track> { it.dateAdded }
+                    .thenBy(String.CASE_INSENSITIVE_ORDER) { it.title }
+            )
             s == null -> emptyList()
             else -> s.trackIdsIn(playlistId).mapNotNull { library[it] }
         }
-        // Positions ride along for the reorder path; Favourites is a set and albums are
-        // not ours, so neither has any.
-        positions = if (playlistId == FAVOURITES || playlistId == ALBUM || s == null) {
+        // Positions ride along for the reorder path; every virtual mode is either a set
+        // or a view we don't own, so none has any.
+        positions = if (playlistId < 0 || s == null) {
             List(tracks.size) { -1 }
         } else {
             s.trackRowsIn(playlistId).mapNotNull { (id, pos) ->
@@ -284,9 +315,10 @@ class PlaylistPanel @JvmOverloads constructor(
             removeAt(position)
             return
         }
-        if (playlistId == ALBUM) {
-            // Nothing here is reorderable or removable — the album is MediaStore's, not
-            // ours. Hand the row to the host (add to playlist), same as every list screen.
+        if (playlistId == ALBUM || playlistId == MOST_PLAYED || playlistId == RECENTLY_ADDED) {
+            // Nothing here is reorderable or removable — the list is MediaStore's or the
+            // stats', not ours. Hand the row to the host (add to playlist), same as
+            // every list screen.
             onAlbumRowLongPress?.invoke(track)
             return
         }
@@ -312,7 +344,7 @@ class PlaylistPanel @JvmOverloads constructor(
     private fun moveAt(position: Int, delta: Int) {
         val s = store ?: return
         val target = position + delta
-        if (playlistId == FAVOURITES || target !in tracks.indices) return
+        if (playlistId < 0 || target !in tracks.indices) return
         s.swapPositions(playlistId, positions[position], positions[target])
         refresh()
     }
@@ -352,7 +384,7 @@ class PlaylistPanel @JvmOverloads constructor(
 
         /**
          * Synthetic id for album mode. Real ids come from AUTOINCREMENT (positive) and
-         * Favourites takes -2, so -3 cannot collide.
+         * the other virtual modes take -2, -4 and -5, so -3 cannot collide.
          */
         const val ALBUM = -3L
 
@@ -362,7 +394,13 @@ class PlaylistPanel @JvmOverloads constructor(
          */
         const val FAVOURITES = -2L
 
+        /** Synthetic ids for the two smart lists (views over play_stats / dateAdded). */
+        const val MOST_PLAYED = -4L
+        const val RECENTLY_ADDED = -5L
+
         private const val FAVOURITES_NAME = "Favourites"
+        private const val MOST_PLAYED_NAME = "Most played"
+        private const val RECENTLY_ADDED_NAME = "Recently added"
         private const val CLICK_SUPPRESS_MS = 700L
         private const val DISABLED_ALPHA = 0.4f
         private const val UNTITLED_PLAYLIST = "Playlist"

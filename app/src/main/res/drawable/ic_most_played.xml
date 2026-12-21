@@ -1,0 +1,10 @@
+<!-- Most played: a little bar chart, tallest bar first — play counts as three bars. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M4,13 h3.4 v7 L4,20 Z M10.3,8 h3.4 v12 h-3.4 Z M16.6,3 h3.4 v17 h-3.4 Z" />
+</vector>
