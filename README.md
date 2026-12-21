@@ -122,6 +122,16 @@ browse: every artist with their album count (art from their first record), and o
 artist's albums underneath behind a tappable breadcrumb. Back steps out one level at a
 time, exactly like the Folders tree.
 
+**Genres and languages** — the Albums tab also has a **Genres** door beside Artists:
+every MediaStore genre with its track count, then that genre's tracks behind a
+breadcrumb. And the whole interface is translated into German, French, Spanish,
+Brazilian Portuguese, Italian, Russian, Polish and Dutch.
+
+**Backup and restore** — the Setup tab's **Back up and restore** action writes settings,
+playlists and favourites to one JSON file through the system file picker, and reads one
+back: playlists merge by name (same name replaces the tracks), settings apply on the
+next restart.
+
 **Keep and rearrange** — the queue's header gets **Save**, which turns the current queue
 into a real playlist (name it, it appears in the Lists tab; the queue itself keeps
 playing). A long-press on a playlist row now offers **Move up / Move down / Remove**
