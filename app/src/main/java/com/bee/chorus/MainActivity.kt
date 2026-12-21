@@ -203,9 +203,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Cycle mode changes the theme, so it must be applied before any inflation.
+        // Theme-time decision: cycle mode, then the light/dark override, then the accent
+        // overlay — all in one place, before anything inflates.
         cycle = Settings.isCycleMode(this)
-        CycleMode.applyTheme(this, cycle)
-        Appearance.apply(this)
+        Appearance.applyTheme(this, cycle)
         // Both sort bars highlight from these before the first submit, so read the
         // persisted choices here — a field initialiser has no Context to read with.
         sortMode = Settings.trackSort(this)

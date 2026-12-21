@@ -74,6 +74,111 @@
     <style name="Theme.Chorus" parent="Theme.Chorus.Base" />
 
     <!--
+      The in-app light/dark override (Appearance), built the same way cycle mode is:
+      explicit, config-INDEPENDENT themes. Both palettes are literal hexes in the
+      unqualified colors.xml, so pointing every item straight at them makes these styles
+      resolve identically in day and night configuration — no dependency on which theme
+      file the -night qualifier picks, and no AppCompatDelegate day-night machinery.
+
+      Defined ONLY here (values/), never in values-night/: a name absent from the -night
+      set resolves from this file under night configuration too. Light's parent is the
+      config-independent appcompat Light theme, Dark's parent is the dark appcompat
+      theme, so the framework/control colours take the right side as well.
+    -->
+    <style name="Theme.Chorus.Light" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:colorBackground">@color/chorus_light_bg</item>
+        <item name="android:windowBackground">@color/chorus_light_bg</item>
+        <item name="android:statusBarColor">@color/chorus_light_status_bar</item>
+        <item name="android:navigationBarColor">@color/chorus_light_nav_bar</item>
+        <item name="android:textColorPrimary">@color/chorus_light_text_primary</item>
+        <item name="android:textColorSecondary">@color/chorus_light_text_secondary</item>
+        <item name="chorusBg">@color/chorus_light_bg</item>
+        <item name="chorusSurface">@color/chorus_light_surface</item>
+        <item name="chorusSurfaceElevated">@color/chorus_light_surface_elevated</item>
+        <item name="chorusTextPrimary">@color/chorus_light_text_primary</item>
+        <item name="chorusTextSecondary">@color/chorus_light_text_secondary</item>
+        <item name="chorusTextMuted">@color/chorus_light_text_muted</item>
+        <item name="chorusDivider">@color/chorus_light_divider</item>
+        <item name="chorusAccent">@color/chorus_light_accent</item>
+        <item name="chorusAccentText">@color/chorus_light_accent_text</item>
+        <item name="chorusStatusBar">@color/chorus_light_status_bar</item>
+        <item name="chorusNavBar">@color/chorus_light_nav_bar</item>
+        <item name="chorusPlayerBg">@color/chorus_light_player_bg</item>
+        <item name="chorusPlayerText">@color/chorus_light_player_text</item>
+        <item name="chorusPlayerTextSecondary">@color/chorus_light_player_text_secondary</item>
+        <item name="chorusPlayerTextMuted">@color/chorus_light_player_text_muted</item>
+        <item name="chorusPlayerTextShadow">@color/chorus_light_player_text_shadow</item>
+        <item name="chorusPlayerArtCard">@color/chorus_light_player_art_card</item>
+        <item name="chorusPlayerScrimMid">@color/chorus_light_player_scrim_mid</item>
+        <item name="chorusPlayerScrimLow">@color/chorus_light_player_scrim_low</item>
+        <item name="chorusPlayerScrimEnd">@color/chorus_light_player_scrim_end</item>
+        <item name="chorusPlayerSurface">@color/chorus_light_player_surface</item>
+        <item name="chorusPlayerOnSurface">@color/chorus_light_player_on_surface</item>
+        <item name="chorusPlayerPill">@color/chorus_light_player_pill</item>
+        <item name="chorusPlayerPillBorder">@color/chorus_light_player_pill_border</item>
+        <item name="chorusPlayerPillOn">@color/chorus_light_player_pill_on</item>
+        <item name="chorusPlayerOnPillText">@color/chorus_light_player_on_pill_text</item>
+        <item name="chorusPlayerPillStrong">@color/chorus_light_player_pill_strong</item>
+        <item name="chorusPlayerOnStrongPillText">@color/chorus_light_player_on_strong_pill_text</item>
+        <item name="chorusPlayerRipple">@color/chorus_light_player_ripple</item>
+        <item name="chorusPlayerSeekTrack">@color/chorus_light_player_seek_track</item>
+        <item name="chorusPlayerSeekThumb">@color/chorus_light_player_seek_thumb</item>
+        <item name="chorusPlayerSeekHalo">@color/chorus_light_player_seek_halo</item>
+        <item name="colorAccent">@color/chorus_light_accent</item>
+        <item name="colorControlActivated">@color/chorus_light_accent</item>
+        <item name="colorControlNormal">@color/chorus_light_text_secondary</item>
+        <item name="android:colorControlActivated">@color/chorus_light_accent</item>
+        <item name="alertDialogTheme">@style/Theme.Chorus.Dialog</item>
+    </style>
+
+    <style name="Theme.Chorus.Dark" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:colorBackground">@color/chorus_dark_bg</item>
+        <item name="android:windowBackground">@color/chorus_dark_bg</item>
+        <item name="android:statusBarColor">@color/chorus_dark_status_bar</item>
+        <item name="android:navigationBarColor">@color/chorus_dark_nav_bar</item>
+        <item name="android:textColorPrimary">@color/chorus_dark_text_primary</item>
+        <item name="android:textColorSecondary">@color/chorus_dark_text_secondary</item>
+        <item name="chorusBg">@color/chorus_dark_bg</item>
+        <item name="chorusSurface">@color/chorus_dark_surface</item>
+        <item name="chorusSurfaceElevated">@color/chorus_dark_surface_elevated</item>
+        <item name="chorusTextPrimary">@color/chorus_dark_text_primary</item>
+        <item name="chorusTextSecondary">@color/chorus_dark_text_secondary</item>
+        <item name="chorusTextMuted">@color/chorus_dark_text_muted</item>
+        <item name="chorusDivider">@color/chorus_dark_divider</item>
+        <item name="chorusAccent">@color/chorus_dark_accent</item>
+        <item name="chorusAccentText">@color/chorus_dark_accent_text</item>
+        <item name="chorusStatusBar">@color/chorus_dark_status_bar</item>
+        <item name="chorusNavBar">@color/chorus_dark_nav_bar</item>
+        <item name="chorusPlayerBg">@color/chorus_dark_player_bg</item>
+        <item name="chorusPlayerText">@color/chorus_dark_player_text</item>
+        <item name="chorusPlayerTextSecondary">@color/chorus_dark_player_text_secondary</item>
+        <item name="chorusPlayerTextMuted">@color/chorus_dark_player_text_muted</item>
+        <item name="chorusPlayerTextShadow">@color/chorus_dark_player_text_shadow</item>
+        <item name="chorusPlayerArtCard">@color/chorus_dark_player_art_card</item>
+        <item name="chorusPlayerScrimMid">@color/chorus_dark_player_scrim_mid</item>
+        <item name="chorusPlayerScrimLow">@color/chorus_dark_player_scrim_low</item>
+        <item name="chorusPlayerScrimEnd">@color/chorus_dark_player_scrim_end</item>
+        <item name="chorusPlayerSurface">@color/chorus_dark_player_surface</item>
+        <item name="chorusPlayerOnSurface">@color/chorus_dark_player_on_surface</item>
+        <item name="chorusPlayerPill">@color/chorus_dark_player_pill</item>
+        <item name="chorusPlayerPillBorder">@color/chorus_dark_player_pill_border</item>
+        <item name="chorusPlayerPillOn">@color/chorus_dark_player_pill_on</item>
+        <item name="chorusPlayerOnPillText">@color/chorus_dark_player_on_pill_text</item>
+        <item name="chorusPlayerPillStrong">@color/chorus_dark_player_pill_strong</item>
+        <item name="chorusPlayerOnStrongPillText">@color/chorus_dark_player_on_strong_pill_text</item>
+        <item name="chorusPlayerRipple">@color/chorus_dark_player_ripple</item>
+        <item name="chorusPlayerSeekTrack">@color/chorus_dark_player_seek_track</item>
+        <item name="chorusPlayerSeekThumb">@color/chorus_dark_player_seek_thumb</item>
+        <item name="chorusPlayerSeekHalo">@color/chorus_dark_player_seek_halo</item>
+        <item name="colorAccent">@color/chorus_dark_accent</item>
+        <item name="colorControlActivated">@color/chorus_dark_accent</item>
+        <item name="colorControlNormal">@color/chorus_dark_text_secondary</item>
+        <item name="android:colorControlActivated">@color/chorus_dark_accent</item>
+        <item name="android:colorControlNormal">@color/chorus_dark_text_secondary</item>
+        <item name="alertDialogTheme">@style/Theme.Chorus.Dialog</item>
+    </style>
+
+    <!--
       Share trampoline (ShareActivity): the same tokens as its parent — Dialogs reads
       the accent out of the activity's theme for the dialog's ink — but a transparent
       window, so only the choice dialog is on screen, floating over whatever app shared

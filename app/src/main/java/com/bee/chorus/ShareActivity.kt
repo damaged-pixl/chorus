@@ -21,6 +21,7 @@ import com.bee.chorus.data.LibraryReader
 import com.bee.chorus.data.Settings
 import com.bee.chorus.data.Track
 import com.bee.chorus.playback.PlayerHolder
+import com.bee.chorus.ui.Appearance
 import com.bee.chorus.ui.Dialogs
 import com.bee.chorus.ui.chorusShow
 import java.io.File
@@ -72,6 +73,7 @@ class ShareActivity : AppCompatActivity() {
             }
         )
         super.onCreate(savedInstanceState)
+        Appearance.applyAccent(this)
         if (savedInstanceState != null || claimed) {
             finish()
             return

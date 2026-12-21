@@ -108,8 +108,7 @@ class PlayerActivity : AppCompatActivity() {
         // Cycle mode swaps the Activity theme, so it has to be chosen before anything
         // inflates — before super.onCreate(), certainly before setContentView().
         cycle = Settings.isCycleMode(this)
-        CycleMode.applyTheme(this, cycle)
-        Appearance.apply(this)
+        Appearance.applyTheme(this, cycle)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_player)
 
