@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Layout-only strings. Shared strings live in strings.xml — never redefine those here. -->
+
+    <!-- Queue panel -->
+    <string name="layout_queue_empty_hint">Nothing queued yet — tap a track to start playing</string>
+
+    <!-- Player -->
+    <string name="layout_player_zero_time">0:00</string>
+    <string name="layout_player_speed_default">1×</string>
+    <string name="layout_player_lyrics_hidden_desc">Lyrics hidden, tap to show</string>
+    <string name="layout_player_queue_desc">Show the queue</string>
+    <string name="layout_player_shuffle_off_desc">Shuffle off, tap to turn on</string>
+    <string name="layout_player_repeat_off_desc">Repeat off, tap to repeat all</string>
+    <string name="layout_player_sleep_off_desc">Sleep timer off, tap to set</string>
+
+    <!-- Setup tab -->
+    <string name="layout_settings_section_playback">Playback</string>
+    <string name="layout_settings_replaygain_caption">Level the loudness of tagged tracks</string>
+    <string name="layout_settings_equaliser_caption">Shape the sound with the phone\'s own equaliser</string>
+    <string name="layout_settings_crossfade_caption">Blend the end of a track into the next one</string>
+    <string name="layout_settings_resume_title">Resume where you left off</string>
+    <string name="layout_settings_resume_caption">Reopen the app on the same track, at the same point</string>
+    <string name="layout_settings_shuffle_title">Start shuffled</string>
+    <string name="layout_settings_shuffle_caption">Shuffle on every time the app starts</string>
+    <string name="layout_settings_skip_caption">How far the skip buttons jump</string>
+    <string name="layout_settings_connect_title">Play on connect</string>
+    <string name="layout_settings_connect_caption">Start playback when headphones or Bluetooth connect</string>
+    <string name="layout_settings_boot_title">Restore queue after reboot</string>
+    <string name="layout_settings_boot_caption">Bring the queue back paused when the phone restarts</string>
+    <string name="layout_settings_section_library">Library</string>
+    <string name="layout_settings_rescan_title">Rescan music</string>
+    <string name="layout_settings_rescan_caption">Read the phone\'s music library again</string>
+    <string name="layout_settings_section_display">Display</string>
+    <string name="layout_settings_section_about">About</string>
+    <string name="layout_settings_about_title">Version and licences</string>
+    <string name="layout_settings_about_caption">What Chorus is, and what it is built on</string>
+    <string name="layout_settings_about_summary">Chorus plays music stored on this phone only. It has no internet permission, no analytics and no ads.</string>
+
+    <!-- Main screen -->
+    <string name="layout_az">A–Z</string>
+    <string name="layout_new_playlist_button">+ New playlist</string>
+    <string name="layout_import_playlist_button">Import playlist</string>
+    <string name="layout_playlist_empty_hint">No playlists yet — tap ‘+ New playlist’ to make one</string>
+    <string name="layout_jump_to_letter">Jump to letter</string>
+
+    <!-- Cycle toggle row -->
+    <string name="layout_cycle_mode_title">Cycle mode</string>
+    <string name="layout_cycle_mode_caption">Big buttons, high contrast</string>
+
+    <!-- Playlist detail -->
+    <string name="layout_playlist_title">Playlist</string>
+    <string name="layout_playlist_zero_tracks">0 tracks</string>
+
+    <!-- Search panel -->
+    <string name="layout_search_hint">Search tracks, artists, albums</string>
+    <string name="layout_search_zero_results">0 results</string>
+</resources>

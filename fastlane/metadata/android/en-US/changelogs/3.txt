@@ -1,0 +1,7 @@
+Android Auto: browse albums, artists and playlists and play from the car.
+
+Crossfade now follows the real track position, so late arming can no longer chop the blend (the "Bad Medicine" cut).
+
+New: Most played and Recently added smart lists, genre browsing, sort order remembered, sleep timer fades the volume out, tap the track length to see time remaining, import and export playlists.
+
+Lots of UI polish: bigger touch targets, row ripples, empty states, scrollable action rows, and the whole interface translated into German, French, Spanish, Brazilian Portuguese, Italian, Russian, Polish and Dutch.

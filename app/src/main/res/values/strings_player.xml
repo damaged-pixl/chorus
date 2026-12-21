@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Strings for the full-screen player (ui/PlayerPanel.kt, PlayerActivity.kt),
+         the share-to-Chorus dialog (ShareActivity.kt) and the launcher widget.
+         Shared actions/labels (Save, Cancel, Close, Play now, …) live in strings.xml. -->
+
+    <!-- ============ PlayerPanel: transport and mode content descriptions ============ -->
+    <string name="player_shuffle_on_desc">Shuffle on, tap to turn off</string>
+    <string name="player_shuffle_off_desc">Shuffle off, tap to turn on</string>
+    <string name="player_repeat_all_desc">Repeating all, tap to repeat one track</string>
+    <string name="player_repeat_one_desc">Repeating one track, tap to turn off</string>
+    <string name="player_repeat_off_desc">Repeat off, tap to repeat all</string>
+    <string name="player_no_favourite_desc">No track to favourite</string>
+
+    <!-- ============ PlayerPanel: sleep-timer pill, dialog and label ============ -->
+    <string name="player_sleep_off_desc">Sleep timer off, tap to set</string>
+    <string name="player_sleep_running_desc">Sleep timer running, tap to change or cancel</string>
+    <string name="player_sleep_end_desc">Sleeping at end of track, tap to change or cancel</string>
+    <!-- The dialog title when no countdown is running. -->
+    <string name="player_sleep_title">Sleep timer</string>
+    <!-- The dialog title while counting down. %1$s is the remaining time. -->
+    <string name="player_sleep_remaining">Sleep timer — %1$s left</string>
+    <string name="player_sleep_cancel">Cancel sleep timer</string>
+    <!-- The four timed presets. %1$d is the number of minutes. -->
+    <string name="player_sleep_minutes">%1$d minutes</string>
+    <!-- Also the pill's label while sleeping at the end of the track. -->
+    <string name="player_sleep_end_of_track">End of track</string>
+
+    <!-- ============ PlayerPanel: lyrics, time and speed controls ============ -->
+    <string name="player_lyrics_shown_desc">Lyrics shown, tap to hide</string>
+    <string name="player_lyrics_hidden_desc">Lyrics hidden, tap to show</string>
+    <string name="player_time_remaining_desc">Time remaining, tap to show track length</string>
+    <string name="player_track_length_desc">Track length, tap to show time remaining</string>
+    <!-- %1$s is the speed label ("1×", "1.25×"). -->
+    <string name="player_speed_desc">Playback speed, %1$s, tap to change, long-press for normal</string>
+    <!-- %1$s is the bare number; the × is the speed suffix. -->
+    <string name="player_speed_value">%1$s×</string>
+    <!-- The clock's zero position, shown before a duration is known. -->
+    <string name="player_zero_time">0:00</string>
+
+    <!-- ============ PlayerActivity: track-info sheet rows ============ -->
+    <string name="player_row_year">Year %1$d</string>
+    <string name="player_row_track">Track %1$d</string>
+    <!-- MediaStore packs the disc into the high digits; %1$d is the track, %2$d the disc. -->
+    <string name="player_row_track_disc">Track %1$d of disc %2$d</string>
+    <string name="player_row_length">Length %1$s</string>
+    <string name="player_row_bitrate">%1$d kbps</string>
+    <string name="player_row_format">Format %1$s</string>
+    <string name="player_row_size">Size %1$s</string>
+    <string name="player_row_added">Added %1$s</string>
+    <string name="player_row_changed">Changed %1$s</string>
+    <string name="player_unknown_location">Unknown location</string>
+
+    <!-- File sizes. %1$s is the number, already formatted with its decimal point. -->
+    <string name="player_size_gb">%1$s GB</string>
+    <string name="player_size_mb">%1$s MB</string>
+    <string name="player_size_kb">%1$s KB</string>
+    <!-- %1$d is a whole number of bytes. -->
+    <string name="player_size_bytes">%1$d bytes</string>
+
+    <!-- ============ PlayerActivity: tag editing ============ -->
+    <string name="player_edit_tags_title">Edit tags</string>
+    <string name="player_tag_cancelled">Tag edit cancelled</string>
+    <string name="player_tag_lost">Tag edit lost — please try again</string>
+    <string name="player_tag_mp3_only">Tag editing is supported for MP3 files only</string>
+    <string name="player_tags_updated">Tags updated</string>
+    <string name="player_tag_update_failed">Couldn\'t update the tags</string>
+    <string name="player_tag_too_long">New value too long to write in place</string>
+    <string name="player_file_missing">That file is no longer in the library</string>
+
+    <!-- ============ ShareActivity ============ -->
+    <string name="share_permission_needed">Storage permission is needed to save shared files</string>
+    <string name="share_adding">Adding to Chorus…</string>
+    <string name="share_import_failed">Couldn\'t import that file</string>
+    <!-- %1$d is how many of the shared files failed. -->
+    <string name="share_import_failed_count">%1$d of the shared files couldn\'t be imported</string>
+    <!-- %1$s is the track's title, in curly quotes. -->
+    <string name="share_added_one">Added “%1$s”</string>
+    <!-- %1$d is how many tracks arrived. -->
+    <string name="share_added_many">%1$d tracks added</string>
+    <!-- %1$s is the folder name (TARGET_DIR); the path itself is never translated. -->
+    <string name="share_saved_to">Saved to Music/%1$s</string>
+</resources>

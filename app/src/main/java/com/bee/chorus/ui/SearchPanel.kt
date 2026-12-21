@@ -175,13 +175,18 @@ class SearchPanel @JvmOverloads constructor(
         if (list.isEmpty()) {
             // The centred overlay carries the friendly message; the tiny status line
             // stands down so two empty-state lines never stack up.
-            emptyView.text =
-                if (allTracks.isEmpty()) EMPTY_LIBRARY else NO_MATCHES
+            emptyView.text = if (allTracks.isEmpty()) {
+                context.getString(R.string.state_empty_library)
+            } else {
+                context.getString(R.string.panel_no_matches)
+            }
             emptyView.visibility = View.VISIBLE
             status.text = ""
         } else {
             emptyView.visibility = View.GONE
-            status.text = "${list.size} ${if (list.size == 1) "result" else "results"}"
+            status.text = context.resources.getQuantityString(
+                R.plurals.panel_result_count, list.size, list.size
+            )
         }
     }
 
@@ -219,7 +224,5 @@ class SearchPanel @JvmOverloads constructor(
 
     private companion object {
         const val DEBOUNCE_MS = 150L
-        const val NO_MATCHES = "No matches — try another word"
-        const val EMPTY_LIBRARY = "No music on this phone yet"
     }
 }

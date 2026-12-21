@@ -275,12 +275,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun requestAudio() {
         Dialogs.builder(this)
-            .setTitle("Permission needed")
-            .setMessage("Chorus reads audio files already on this phone. It never uploads them anywhere.")
-            .setPositiveButton("Allow") { _, _ ->
+            .setTitle(R.string.main_permission_title)
+            .setMessage(R.string.main_permission_message)
+            .setPositiveButton(R.string.action_allow) { _, _ ->
                 requestPermissions(arrayOf(audioPermission()), 1)
             }
-            .setNegativeButton("Not now") { _, _ -> finish() }
+            .setNegativeButton(R.string.action_not_now) { _, _ -> finish() }
             .setCancelable(false)
             .chorusShow()
     }
@@ -692,11 +692,13 @@ class MainActivity : AppCompatActivity() {
 
         // Playlists: create.
         findViewById<Button>(R.id.new_playlist).setOnClickListener {
-            val input = EditText(this).apply { hint = "Playlist name" }
+            val input = EditText(this).apply {
+                hint = getString(R.string.main_playlist_name_hint)
+            }
             Dialogs.builder(this)
-                .setTitle("New playlist")
+                .setTitle(R.string.main_new_playlist_title)
                 .setView(input)
-                .setPositiveButton("Create") { _, _ ->
+                .setPositiveButton(R.string.action_create) { _, _ ->
                     val name = input.text.toString().trim()
                     if (name.isNotEmpty()) {
                         runIo {
@@ -705,7 +707,7 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
                 }
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.action_cancel, null)
                 .chorusShow()
         }
 
@@ -800,7 +802,13 @@ class MainActivity : AppCompatActivity() {
     private fun albumOptionsDialog(album: Album) {
         Dialogs.builder(this)
             .setTitle(album.title)
-            .setItems(arrayOf("Album detail", "Add to playlist", "Show in folder")) { _, which ->
+            .setItems(
+                arrayOf(
+                    getString(R.string.main_album_detail),
+                    getString(R.string.main_add_to_playlist),
+                    getString(R.string.action_show_in_folder)
+                )
+            ) { _, which ->
                 // Same ordering the click-to-play uses, so the playlist matches play order.
                 val tracks = library.filter { it.albumId == album.id }.sortedBy { it.trackNo }
                 when (which) {
@@ -815,13 +823,13 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.action_cancel, null)
             .chorusShow()
     }
 
     private fun addToPlaylistDialog(tracks: List<Track>) {
         if (tracks.isEmpty()) {
-            Toast.makeText(this, "No tracks to add", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.main_no_tracks, Toast.LENGTH_SHORT).show()
             return
         }
         runIo {
@@ -830,20 +838,22 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 // "0" is the synthetic new-playlist row; 1..n are the real playlists.
                 val labels = ArrayList<String>(existing.size + 1)
-                labels.add("+ New playlist")
+                labels.add(getString(R.string.main_new_playlist_option))
                 for ((id, name) in existing) {
                     // A tick on the playlists that already hold these tracks. That is the
                     // whole answer to "where does this track live?" — asked here, in the
                     // one dialog that is already about a track and its playlists, rather
                     // than as a second screen to hunt for.
                     val tick = if (id in containing) "\u2713 " else ""
-                    labels.add(tick + name.ifBlank { "Untitled playlist" })
+                    labels.add(
+                        tick + name.ifBlank { getString(R.string.state_untitled_playlist) }
+                    )
                 }
 
                 Dialogs.builder(this)
                     .setTitle(
-                        if (tracks.size == 1) "Add \"${tracks[0].title}\" to"
-                        else "Add ${tracks.size} tracks to"
+                        if (tracks.size == 1) getString(R.string.main_add_one_to, tracks[0].title)
+                        else getString(R.string.main_add_many_to, tracks.size)
                     )
                     .setItems(labels.toTypedArray()) { _, which ->
                         if (which == 0) createPlaylistThenAdd(tracks)
@@ -856,7 +866,7 @@ class MainActivity : AppCompatActivity() {
                             else addTracksTo(id, tracks)
                         }
                     }
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(R.string.action_cancel, null)
                     .chorusShow()
             }
         }
@@ -865,29 +875,39 @@ class MainActivity : AppCompatActivity() {
     /** The playlist picked already holds these tracks: open it, or append again. */
     private fun alreadyInDialog(id: Long, name: String, tracks: List<Track>) {
         Dialogs.builder(this)
-            .setTitle("Already in ${name.ifBlank { "Untitled playlist" }}")
-            .setItems(arrayOf("Open it", "Add it again")) { _, which ->
+            .setTitle(
+                getString(
+                    R.string.main_already_in,
+                    name.ifBlank { getString(R.string.state_untitled_playlist) }
+                )
+            )
+            .setItems(
+                arrayOf(
+                    getString(R.string.action_open_it),
+                    getString(R.string.action_add_again)
+                )
+            ) { _, which ->
                 when (which) {
                     0 -> openPlaylist(id, name)
                     1 -> addTracksTo(id, tracks)
                 }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.action_cancel, null)
             .chorusShow()
     }
 
     /** Name a new playlist, then add the waiting tracks to it. */
     private fun createPlaylistThenAdd(tracks: List<Track>) {
         val input = EditText(this).apply {
-            hint = "Playlist name"
+            hint = getString(R.string.main_playlist_name_hint)
             // Give the keyboard a stable field; the dialog below has no view of its own.
             isFocusable = true
             isFocusableInTouchMode = true
         }
         Dialogs.builder(this)
-            .setTitle("New playlist")
+            .setTitle(R.string.main_new_playlist_title)
             .setView(input)
-            .setPositiveButton("Create") { _, _ ->
+            .setPositiveButton(R.string.action_create) { _, _ ->
                 val name = input.text.toString().trim()
                 if (name.isNotEmpty()) {
                     runIo {
@@ -897,7 +917,7 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.action_cancel, null)
             .chorusShow()
     }
 
@@ -908,14 +928,14 @@ class MainActivity : AppCompatActivity() {
      */
     private fun saveQueueAsPlaylist(ids: List<Long>) {
         val input = EditText(this).apply {
-            hint = "Playlist name"
+            hint = getString(R.string.main_playlist_name_hint)
             isFocusable = true
             isFocusableInTouchMode = true
         }
         Dialogs.builder(this)
-            .setTitle("Save queue")
+            .setTitle(R.string.main_save_queue_title)
             .setView(input)
-            .setPositiveButton("Save") { _, _ ->
+            .setPositiveButton(R.string.action_save) { _, _ ->
                 val name = input.text.toString().trim()
                 if (name.isNotEmpty()) {
                     runIo {
@@ -924,13 +944,15 @@ class MainActivity : AppCompatActivity() {
                         runOnUiThread {
                             refreshPlaylists()
                             Toast.makeText(
-                                this, "Saved “$name”", Toast.LENGTH_SHORT
+                                this,
+                                getString(R.string.main_saved_playlist, name),
+                                Toast.LENGTH_SHORT
                             ).show()
                         }
                     }
                 }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.action_cancel, null)
             .chorusShow()
     }
 
@@ -940,8 +962,8 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 Toast.makeText(
                     this,
-                    if (tracks.size == 1) "Added to playlist"
-                    else "Added ${tracks.size} tracks",
+                    if (tracks.size == 1) getString(R.string.main_added_one)
+                    else getString(R.string.main_added_many, tracks.size),
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -953,8 +975,13 @@ class MainActivity : AppCompatActivity() {
      * or delete.
      */
     private fun playlistOptionsDialog(id: Long, name: String) {
-        val label = name.ifBlank { "Untitled playlist" }
-        val options = arrayOf("Rename", "Export", "Sort A\u2013Z", "Delete")
+        val label = name.ifBlank { getString(R.string.state_untitled_playlist) }
+        val options = arrayOf(
+            getString(R.string.action_rename),
+            getString(R.string.action_export),
+            getString(R.string.main_sort_az),
+            getString(R.string.action_delete)
+        )
         Dialogs.builder(this)
             .setTitle(label)
             .setItems(options) { _, which ->
@@ -965,7 +992,7 @@ class MainActivity : AppCompatActivity() {
                     3 -> confirmDeletePlaylist(id, label)
                 }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.action_cancel, null)
             .chorusShow()
     }
 
@@ -991,7 +1018,8 @@ class MainActivity : AppCompatActivity() {
             ).map { it.id } + gone
             store.replaceTracks(id, ordered)
             runOnUiThread {
-                Toast.makeText(this, "Sorted $label", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.main_sorted, label), Toast.LENGTH_SHORT)
+                    .show()
                 // If that playlist is on screen right now, its rows must follow the order.
                 if (playlistPanel.currentPlaylistId() == id) playlistPanel.refresh()
             }
@@ -1001,9 +1029,9 @@ class MainActivity : AppCompatActivity() {
     private fun renamePlaylistDialog(id: Long, current: String) {
         val input = EditText(this).apply { setText(current) }
         Dialogs.builder(this)
-            .setTitle("Rename playlist")
+            .setTitle(R.string.main_rename_playlist_title)
             .setView(input)
-            .setPositiveButton("Rename") { _, _ ->
+            .setPositiveButton(R.string.action_rename) { _, _ ->
                 val name = input.text.toString().trim()
                 if (name.isNotEmpty()) {
                     runIo {
@@ -1018,15 +1046,15 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.action_cancel, null)
             .chorusShow()
     }
 
     private fun confirmDeletePlaylist(id: Long, name: String) {
         Dialogs.builder(this)
-            .setTitle("Delete playlist")
-            .setMessage("\"$name\" will be removed. The music files stay on this phone.")
-            .setPositiveButton("Delete") { _, _ ->
+            .setTitle(R.string.main_delete_playlist_title)
+            .setMessage(getString(R.string.main_delete_playlist_message, name))
+            .setPositiveButton(R.string.action_delete) { _, _ ->
                 runIo {
                     store.deletePlaylist(id)
                     runOnUiThread {
@@ -1039,7 +1067,7 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.action_cancel, null)
             .chorusShow()
     }
 
@@ -1082,7 +1110,8 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 Toast.makeText(
                     this,
-                    if (ok) "Exported “$name”" else "Couldn't export “$name”",
+                    if (ok) getString(R.string.main_exported, name)
+                    else getString(R.string.main_export_failed, name),
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -1113,7 +1142,7 @@ class MainActivity : AppCompatActivity() {
             }
             if (text == null) {
                 runOnUiThread {
-                    Toast.makeText(this, "Couldn't read that playlist file", Toast.LENGTH_SHORT)
+                    Toast.makeText(this, R.string.main_playlist_read_failed, Toast.LENGTH_SHORT)
                         .show()
                 }
                 return@runIo
@@ -1138,7 +1167,7 @@ class MainActivity : AppCompatActivity() {
             if (matched.isEmpty()) {
                 runOnUiThread {
                     Toast.makeText(
-                        this, "No tracks from that playlist are on this phone", Toast.LENGTH_LONG
+                        this, R.string.main_playlist_no_tracks, Toast.LENGTH_LONG
                     ).show()
                 }
                 return@runIo
@@ -1156,9 +1185,16 @@ class MainActivity : AppCompatActivity() {
             }
 
             val summary = buildString {
-                append(if (matched.size == 1) "1 track" else "${matched.size} tracks")
-                append(if (existing != null) " updated" else " added")
-                if (missed > 0) append(", $missed not found on this phone")
+                append(
+                    if (matched.size == 1) getString(R.string.main_import_track_one)
+                    else getString(R.string.main_import_track_many, matched.size)
+                )
+                append(' ')
+                append(
+                    if (existing != null) getString(R.string.main_import_updated)
+                    else getString(R.string.main_import_added)
+                )
+                if (missed > 0) append(getString(R.string.main_import_missed, missed))
             }
             runOnUiThread {
                 refreshPlaylists()
@@ -1166,7 +1202,9 @@ class MainActivity : AppCompatActivity() {
                 if (existing != null && playlistPanel.currentPlaylistId() == existing) {
                     playlistPanel.refresh()
                 }
-                Toast.makeText(this, "“$name”: $summary", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this, getString(R.string.main_import_toast, name, summary), Toast.LENGTH_SHORT
+                ).show()
             }
         }
     }
@@ -1336,20 +1374,24 @@ class MainActivity : AppCompatActivity() {
         val replayGainValue = findViewById<TextView>(R.id.settings_replaygain_value)
         fun showReplayGain() {
             replayGainValue.text = when (Settings.replayGainMode(this)) {
-                Settings.ReplayGainMode.OFF -> "Off"
-                Settings.ReplayGainMode.TRACK -> "Track"
-                Settings.ReplayGainMode.ALBUM -> "Album"
+                Settings.ReplayGainMode.OFF -> getString(R.string.main_rg_off)
+                Settings.ReplayGainMode.TRACK -> getString(R.string.main_rg_track)
+                Settings.ReplayGainMode.ALBUM -> getString(R.string.main_rg_album)
             }
         }
         showReplayGain()
         findViewById<View>(R.id.settings_replaygain).setOnClickListener {
             val modes = Settings.ReplayGainMode.entries.toTypedArray()
-            val labels = arrayOf("Off", "Track gain", "Album gain")
+            val labels = arrayOf(
+                getString(R.string.main_rg_off),
+                getString(R.string.main_rg_track_gain),
+                getString(R.string.main_rg_album_gain)
+            )
             val current = modes.indexOf(Settings.replayGainMode(this))
             // A single-choice dialog does not close itself, so it is dismissed by hand.
             var dialog: AlertDialog? = null
             dialog = Dialogs.builder(this)
-                .setTitle("ReplayGain")
+                .setTitle(R.string.settings_replaygain_title)
                 .setSingleChoiceItems(labels, current) { _, which ->
                     // The service re-applies the mode to the track that is playing, so the
                     // change is audible at once.
@@ -1357,7 +1399,7 @@ class MainActivity : AppCompatActivity() {
                     showReplayGain()
                     dialog?.dismiss()
                 }
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.action_cancel, null)
                 .chorusShow()
         }
 
@@ -1365,22 +1407,31 @@ class MainActivity : AppCompatActivity() {
         val crossfadeValue = findViewById<TextView>(R.id.settings_crossfade_value)
         fun showCrossfade() {
             val s = Settings.crossfadeSeconds(this)
-            crossfadeValue.text = if (s == 0) "Off" else "$s s"
+            crossfadeValue.text =
+                if (s == 0) getString(R.string.action_off)
+                else getString(R.string.main_crossfade_seconds, s)
         }
         showCrossfade()
         findViewById<View>(R.id.settings_crossfade).setOnClickListener {
             val seconds = intArrayOf(0, 2, 4, 6, 8, 10)
-            val labels = arrayOf("Off", "2 seconds", "4 seconds", "6 seconds", "8 seconds", "10 seconds")
+            val labels = arrayOf(
+                getString(R.string.action_off),
+                getString(R.string.main_crossfade_2s),
+                getString(R.string.main_crossfade_4s),
+                getString(R.string.main_crossfade_6s),
+                getString(R.string.main_crossfade_8s),
+                getString(R.string.main_crossfade_10s)
+            )
             val current = seconds.indexOf(Settings.crossfadeSeconds(this)).coerceAtLeast(0)
             var dialog: AlertDialog? = null
             dialog = Dialogs.builder(this)
-                .setTitle("Crossfade")
+                .setTitle(R.string.settings_crossfade_title)
                 .setSingleChoiceItems(labels, current) { _, which ->
                     Settings.setCrossfadeSeconds(this, seconds[which])
                     showCrossfade()
                     dialog?.dismiss()
                 }
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.action_cancel, null)
                 .chorusShow()
         }
 
@@ -1390,11 +1441,11 @@ class MainActivity : AppCompatActivity() {
             val caps = eqCaps
             eqValue.text = when {
                 caps == null -> getString(R.string.settings_equaliser_unavailable)
-                !Settings.isEqualiserOn(this) -> "Off"
+                !Settings.isEqualiserOn(this) -> getString(R.string.action_off)
                 Settings.equaliserPreset(this) == Settings.EQ_CUSTOM ->
                     getString(R.string.settings_equaliser_custom)
                 else -> caps.presets.getOrElse(Settings.equaliserPreset(this)) {
-                    caps.presets.firstOrNull() ?: "Off"
+                    caps.presets.firstOrNull() ?: getString(R.string.action_off)
                 }
             }
         }
@@ -1418,7 +1469,7 @@ class MainActivity : AppCompatActivity() {
             }
             // One list, because it is one decision: off, a device preset, or the sliders.
             val labels = ArrayList<String>(caps.presets.size + 2)
-            labels += "Off"
+            labels += getString(R.string.action_off)
             labels += caps.presets
             labels += getString(R.string.settings_equaliser_custom) + "\u2026"
             val customRow = labels.size - 1
@@ -1446,7 +1497,7 @@ class MainActivity : AppCompatActivity() {
                     showEqualiser()
                     if (which != customRow) dialog?.dismiss()
                 }
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.action_cancel, null)
                 .chorusShow()
         }
 
@@ -1492,7 +1543,7 @@ class MainActivity : AppCompatActivity() {
                     showSkip()
                     dialog?.dismiss()
                 }
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.action_cancel, null)
                 .chorusShow()
         }
 
@@ -1517,7 +1568,7 @@ class MainActivity : AppCompatActivity() {
         // Rescan: read the phone's music library again, in case files have changed.
         findViewById<View>(R.id.settings_rescan).setOnClickListener {
             loadLibrary()
-            Toast.makeText(this, "Rescanning music library", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.main_rescanning, Toast.LENGTH_SHORT).show()
         }
 
         // About: what the app is, what it is built on, and the licence it ships under.
@@ -1577,7 +1628,7 @@ class MainActivity : AppCompatActivity() {
         Dialogs.builder(this)
             .setTitle(getString(R.string.settings_equaliser_custom))
             .setView(rows)
-            .setPositiveButton("Save") { _, _ ->
+            .setPositiveButton(R.string.action_save) { _, _ ->
                 val levels = IntArray(caps.bandCount) { i ->
                     sliderToLevel(bars[i].progress, caps)
                 }
@@ -1587,7 +1638,7 @@ class MainActivity : AppCompatActivity() {
                 findViewById<TextView>(R.id.settings_equaliser_value)
                     .setText(R.string.settings_equaliser_custom)
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.action_cancel, null)
             .chorusShow()
     }
 
@@ -1618,10 +1669,10 @@ class MainActivity : AppCompatActivity() {
         }
         val message = getString(R.string.about_text, version)
         Dialogs.builder(this)
-            .setTitle("Chorus")
+            .setTitle(R.string.app_name)
             .setMessage(message)
-            .setPositiveButton("Licence") { _, _ -> showLicence() }
-            .setNegativeButton("Close", null)
+            .setPositiveButton(R.string.main_licence) { _, _ -> showLicence() }
+            .setNegativeButton(R.string.action_close, null)
             .chorusShow()
     }
 
@@ -1633,9 +1684,9 @@ class MainActivity : AppCompatActivity() {
             getString(R.string.about_licence_missing)
         }
         Dialogs.builder(this)
-            .setTitle("GNU General Public License v3")
+            .setTitle(R.string.main_licence_title)
             .setMessage(text)
-            .setPositiveButton("Close", null)
+            .setPositiveButton(R.string.action_close, null)
             .chorusShow()
     }
 

@@ -36,4 +36,75 @@ Chorus itself is free software under the GNU General Public License v3. You can 
     <string name="browse_albums">Albums</string>
     <string name="browse_artists">Artists</string>
     <string name="browse_playlists">Playlists</string>
+
+    <!-- ================= Shared strings (used by more than one screen) =================
+         Every screen reuses these by name; never redefine them elsewhere. -->
+
+    <!-- Buttons and dialog actions -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_create">Create</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_close">Close</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_not_now">Not now</string>
+    <string name="action_off">Off</string>
+    <string name="action_export">Export</string>
+    <string name="action_play_all">Play all</string>
+    <string name="action_shuffle_all">Shuffle all</string>
+    <string name="action_shuffle">Shuffle</string>
+    <string name="action_repeat">Repeat</string>
+    <string name="action_clear_all">Clear all</string>
+    <string name="action_move_up">Move up</string>
+    <string name="action_move_down">Move down</string>
+    <string name="action_show_in_folder">Show in folder</string>
+    <string name="action_add_to_queue">Add to queue</string>
+    <string name="action_play_now">Play now</string>
+    <string name="action_edit_tags">Edit tags</string>
+    <string name="action_open_it">Open it</string>
+    <string name="action_add_again">Add it again</string>
+
+    <!-- Placeholder and empty states -->
+    <string name="state_nothing_playing">Nothing playing</string>
+    <string name="state_unknown_title">Unknown title</string>
+    <string name="state_unknown_artist">Unknown artist</string>
+    <string name="state_unknown_album">Unknown album</string>
+    <string name="state_empty_library">No music on this phone yet</string>
+    <string name="state_untitled_playlist">Untitled playlist</string>
+    <string name="state_favourite_tap_remove">Favourite, tap to remove</string>
+    <string name="state_not_favourite_tap_add">Not a favourite, tap to add</string>
+    <string name="state_not_a_favourite">Not a favourite</string>
+
+    <!-- Main tab names -->
+    <string name="tab_tracks">Tracks</string>
+    <string name="tab_albums">Albums</string>
+    <string name="tab_folders">Folders</string>
+    <string name="tab_lists">Lists</string>
+    <string name="tab_search">Search</string>
+    <string name="tab_setup">Setup</string>
+
+    <!-- Smart-list names -->
+    <string name="list_favourites">Favourites</string>
+    <string name="list_most_played">Most played</string>
+    <string name="list_recently_added">Recently added</string>
+    <string name="list_recently_played">Recently played</string>
+
+    <!-- Settings rows that also appear as dialog titles -->
+    <string name="settings_crossfade_title">Crossfade</string>
+    <string name="settings_replaygain_title">ReplayGain</string>
+
+    <!-- Short field labels (sort buttons, tag editor hints) -->
+    <string name="label_title">Title</string>
+    <string name="label_artist">Artist</string>
+    <string name="label_album">Album</string>
+    <string name="label_year">Year</string>
+
+    <!-- Player transport descriptions, shared with the launcher widget -->
+    <string name="desc_album_art">Album art</string>
+    <string name="desc_previous_track">Previous track</string>
+    <string name="desc_play_pause">Play or pause</string>
+    <string name="desc_next_track">Next track</string>
+    <string name="desc_play">Play</string>
+    <string name="desc_pause">Pause</string>
 </resources>

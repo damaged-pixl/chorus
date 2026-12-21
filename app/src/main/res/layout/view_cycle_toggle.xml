@@ -18,7 +18,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="48dp"
-            android:text="Cycle mode"
+            android:text="@string/layout_cycle_mode_title"
             android:textSize="16sp" />
 
         <TextView
@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_weight="1"
-            android:text="Big buttons, high contrast"
+            android:text="@string/layout_cycle_mode_caption"
             android:textColor="?android:attr/textColorSecondary"
             android:textSize="13sp" />
 

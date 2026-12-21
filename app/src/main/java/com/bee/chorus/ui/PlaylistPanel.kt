@@ -218,14 +218,14 @@ class PlaylistPanel @JvmOverloads constructor(
     fun refresh() {
         if (playlistId == NO_PLAYLIST) {
             tracks = emptyList()
-            nameView.text = NO_PLAYLIST_NAME
-            countView.text = "0 tracks"
+            nameView.text = context.getString(R.string.panel_no_playlist_selected)
+            countView.text = context.resources.getQuantityString(R.plurals.panel_track_count, 0, 0)
             adapter.submit(emptyList())
             updateButtons()
             return
         }
 
-        nameView.text = playlistName.ifBlank { UNTITLED_PLAYLIST }
+        nameView.text = playlistName.ifBlank { context.getString(R.string.panel_untitled_playlist) }
 
         val s = store
         tracks = when {
@@ -261,7 +261,9 @@ class PlaylistPanel @JvmOverloads constructor(
             }
         }
 
-        countView.text = if (tracks.size == 1) "1 track" else "${tracks.size} tracks"
+        countView.text = context.resources.getQuantityString(
+            R.plurals.panel_track_count, tracks.size, tracks.size
+        )
         adapter.submit(tracks)
         updateButtons()
     }
@@ -325,14 +327,20 @@ class PlaylistPanel @JvmOverloads constructor(
         }
         Dialogs.builder(context)
             .setTitle(track.title)
-            .setItems(arrayOf("Move up", "Move down", "Remove from playlist")) { _, which ->
+            .setItems(
+                arrayOf(
+                    context.getString(R.string.action_move_up),
+                    context.getString(R.string.action_move_down),
+                    context.getString(R.string.panel_remove_from_playlist)
+                )
+            ) { _, which ->
                 when (which) {
                     0 -> moveAt(position, -1)
                     1 -> moveAt(position, 1)
                     else -> removeAt(position)
                 }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(context.getString(R.string.action_cancel), null)
             .chorusShow()
     }
 
@@ -404,7 +412,5 @@ class PlaylistPanel @JvmOverloads constructor(
         private const val RECENTLY_ADDED_NAME = "Recently added"
         private const val CLICK_SUPPRESS_MS = 700L
         private const val DISABLED_ALPHA = 0.4f
-        private const val UNTITLED_PLAYLIST = "Playlist"
-        private const val NO_PLAYLIST_NAME = "No playlist selected"
     }
 }

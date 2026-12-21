@@ -32,7 +32,7 @@
             android:minHeight="48dp"
             android:paddingStart="14dp"
             android:paddingEnd="14dp"
-            android:text="Shuffle"
+            android:text="@string/action_shuffle"
             android:textAllCaps="false"
             android:textSize="13sp" />
 
@@ -46,7 +46,7 @@
             android:minHeight="48dp"
             android:paddingStart="14dp"
             android:paddingEnd="14dp"
-            android:text="Repeat"
+            android:text="@string/action_repeat"
             android:textAllCaps="false"
             android:textSize="13sp" />
 
@@ -62,7 +62,7 @@
             android:minHeight="48dp"
             android:paddingStart="14dp"
             android:paddingEnd="14dp"
-            android:text="Clear all"
+            android:text="@string/action_clear_all"
             android:textAllCaps="false"
             android:textSize="13sp"
             android:visibility="gone" />
@@ -79,7 +79,7 @@
             android:minHeight="48dp"
             android:paddingStart="14dp"
             android:paddingEnd="14dp"
-            android:text="Save"
+            android:text="@string/action_save"
             android:textAllCaps="false"
             android:textSize="13sp"
             android:visibility="gone" />
@@ -96,7 +96,7 @@
         android:layout_marginBottom="10dp"
         android:ellipsize="end"
         android:maxLines="2"
-        android:text="Nothing playing"
+        android:text="@string/state_nothing_playing"
         android:textColor="?android:attr/textColorSecondary"
         android:textSize="13sp" />
 
@@ -125,7 +125,7 @@
             android:paddingTop="40dp"
             android:paddingEnd="32dp"
             android:paddingBottom="40dp"
-            android:text="Nothing queued yet — tap a track to start playing"
+            android:text="@string/layout_queue_empty_hint"
             android:textColor="?android:attr/textColorSecondary"
             android:textSize="14sp"
             android:visibility="gone" />

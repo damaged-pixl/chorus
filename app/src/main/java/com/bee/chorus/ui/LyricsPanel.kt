@@ -78,7 +78,7 @@ class LyricsPanel @JvmOverloads constructor(
         activeIndex = -1
         column.removeAllViews()
         scroll.visibility = View.GONE
-        emptyView.text = LOADING
+        emptyView.text = context.getString(R.string.panel_looking_for_lyrics)
         emptyView.visibility = View.VISIBLE
     }
 
@@ -92,7 +92,7 @@ class LyricsPanel @JvmOverloads constructor(
         if (lyrics == null || lyrics.lines.isEmpty()) {
             synced = false
             scroll.visibility = View.GONE
-            emptyView.text = NONE
+            emptyView.text = context.getString(R.string.panel_no_lyrics)
             emptyView.visibility = View.VISIBLE
             return
         }
@@ -204,7 +204,5 @@ class LyricsPanel @JvmOverloads constructor(
         const val LINE_GAP_DP = 2f
         const val BODY_LINE_GAP_DP = 8f
         const val LINE_PADDING_DP = 6
-        const val NONE = "No lyrics for this track"
-        const val LOADING = "Looking for lyrics…"
     }
 }

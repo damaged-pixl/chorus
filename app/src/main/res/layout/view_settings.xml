@@ -31,7 +31,7 @@
             android:paddingTop="16dp"
             android:paddingEnd="16dp"
             android:paddingBottom="4dp"
-            android:text="Playback"
+            android:text="@string/layout_settings_section_playback"
             android:textAllCaps="true"
             android:textColor="?attr/chorusTextMuted"
             android:textSize="12sp"
@@ -62,7 +62,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="ReplayGain"
+                    android:text="@string/settings_replaygain_title"
                     android:textColor="?android:attr/textColorPrimary"
                     android:textSize="16sp" />
 
@@ -70,7 +70,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Level the loudness of tagged tracks"
+                    android:text="@string/layout_settings_replaygain_caption"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -110,7 +110,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Equaliser"
+                    android:text="@string/settings_equaliser_title"
                     android:textColor="?android:attr/textColorPrimary"
                     android:textSize="16sp" />
 
@@ -118,7 +118,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Shape the sound with the phone's own equaliser"
+                    android:text="@string/layout_settings_equaliser_caption"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -158,7 +158,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Crossfade"
+                    android:text="@string/settings_crossfade_title"
                     android:textColor="?android:attr/textColorPrimary"
                     android:textSize="16sp" />
 
@@ -166,7 +166,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Blend the end of a track into the next one"
+                    android:text="@string/layout_settings_crossfade_caption"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -205,7 +205,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Resume where you left off"
+                    android:text="@string/layout_settings_resume_title"
                     android:textColor="?android:attr/textColorPrimary"
                     android:textSize="16sp" />
 
@@ -213,7 +213,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Reopen the app on the same track, at the same point"
+                    android:text="@string/layout_settings_resume_caption"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -223,7 +223,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
-                android:contentDescription="Resume where you left off" />
+                android:contentDescription="@string/layout_settings_resume_title" />
         </LinearLayout>
 
         <!-- Default shuffle: a switch. Whole row tappable, ripple on the row. -->
@@ -250,7 +250,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Start shuffled"
+                    android:text="@string/layout_settings_shuffle_title"
                     android:textColor="?android:attr/textColorPrimary"
                     android:textSize="16sp" />
 
@@ -258,7 +258,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Shuffle on every time the app starts"
+                    android:text="@string/layout_settings_shuffle_caption"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -268,7 +268,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
-                android:contentDescription="Start shuffled" />
+                android:contentDescription="@string/layout_settings_shuffle_title" />
         </LinearLayout>
 
         <!-- Skip distance: a choice, so the row shows the jump on the right. -->
@@ -296,7 +296,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Skip distance"
+                    android:text="@string/settings_skip_title"
                     android:textColor="?android:attr/textColorPrimary"
                     android:textSize="16sp" />
 
@@ -304,7 +304,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="How far the skip buttons jump"
+                    android:text="@string/layout_settings_skip_caption"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -342,7 +342,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Play on connect"
+                    android:text="@string/layout_settings_connect_title"
                     android:textColor="?android:attr/textColorPrimary"
                     android:textSize="16sp" />
 
@@ -350,7 +350,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Start playback when headphones or Bluetooth connect"
+                    android:text="@string/layout_settings_connect_caption"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -360,7 +360,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
-                android:contentDescription="Play on connect" />
+                android:contentDescription="@string/layout_settings_connect_title" />
         </LinearLayout>
 
         <!-- Restore the queue after a reboot: a switch. Whole row tappable. -->
@@ -387,7 +387,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Restore queue after reboot"
+                    android:text="@string/layout_settings_boot_title"
                     android:textColor="?android:attr/textColorPrimary"
                     android:textSize="16sp" />
 
@@ -395,7 +395,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Bring the queue back paused when the phone restarts"
+                    android:text="@string/layout_settings_boot_caption"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -405,7 +405,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
-                android:contentDescription="Restore queue after reboot" />
+                android:contentDescription="@string/layout_settings_boot_title" />
         </LinearLayout>
 
         <!-- ============================ Library ============================ -->
@@ -417,7 +417,7 @@
             android:paddingTop="16dp"
             android:paddingEnd="16dp"
             android:paddingBottom="4dp"
-            android:text="Library"
+            android:text="@string/layout_settings_section_library"
             android:textAllCaps="true"
             android:textColor="?attr/chorusTextMuted"
             android:textSize="12sp"
@@ -452,7 +452,7 @@
                     android:drawableTint="?attr/chorusAccentText"
                     android:drawableStart="@drawable/ic_rescan"
                     android:gravity="center_vertical"
-                    android:text="Rescan music"
+                    android:text="@string/layout_settings_rescan_title"
                     android:textColor="?android:attr/textColorPrimary"
                     android:textSize="16sp" />
 
@@ -460,7 +460,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Read the phone's music library again"
+                    android:text="@string/layout_settings_rescan_caption"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -475,7 +475,7 @@
             android:paddingTop="16dp"
             android:paddingEnd="16dp"
             android:paddingBottom="4dp"
-            android:text="Display"
+            android:text="@string/layout_settings_section_display"
             android:textAllCaps="true"
             android:textColor="?attr/chorusTextMuted"
             android:textSize="12sp"
@@ -497,7 +497,7 @@
             android:paddingTop="16dp"
             android:paddingEnd="16dp"
             android:paddingBottom="4dp"
-            android:text="About"
+            android:text="@string/layout_settings_section_about"
             android:textAllCaps="true"
             android:textColor="?attr/chorusTextMuted"
             android:textSize="12sp"
@@ -527,7 +527,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Version and licences"
+                    android:text="@string/layout_settings_about_title"
                     android:textColor="?android:attr/textColorPrimary"
                     android:textSize="16sp" />
 
@@ -535,7 +535,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="What Chorus is, and what it is built on"
+                    android:text="@string/layout_settings_about_caption"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -549,7 +549,7 @@
             android:paddingTop="8dp"
             android:paddingEnd="16dp"
             android:lineSpacingExtra="3dp"
-            android:text="Chorus plays music stored on this phone only. It has no internet permission, no analytics and no ads."
+            android:text="@string/layout_settings_about_summary"
             android:textColor="?android:attr/textColorSecondary"
             android:textSize="13sp" />
     </LinearLayout>

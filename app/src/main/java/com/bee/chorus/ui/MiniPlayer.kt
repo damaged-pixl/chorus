@@ -132,7 +132,7 @@ class MiniPlayer @JvmOverloads constructor(
         val metadata = player.currentMediaItem?.mediaMetadata
 
         val title = metadata?.title?.toString().orEmpty()
-        titleView.text = title.ifEmpty { NOTHING_PLAYING }
+        titleView.text = title.ifEmpty { context.getString(R.string.state_nothing_playing) }
 
         // Second line under the title: the artist, falling back to the album, so the bar
         // says what it is playing without another row of controls.
@@ -155,7 +155,9 @@ class MiniPlayer @JvmOverloads constructor(
         playPauseButton.setImageResource(
             if (player.isPlaying) R.drawable.ic_pause else R.drawable.ic_play
         )
-        playPauseButton.contentDescription = if (player.isPlaying) "Pause" else "Play"
+        playPauseButton.contentDescription = context.getString(
+            if (player.isPlaying) R.string.desc_pause else R.string.desc_play
+        )
 
         val hasQueue = player.mediaItemCount > 0
         playPauseButton.isEnabled = hasQueue
@@ -213,7 +215,6 @@ class MiniPlayer @JvmOverloads constructor(
         const val ART_TARGET_PX = 128
         const val ART_CORNER_DP = 8f
         const val DISABLED_ALPHA = 0.35f
-        const val NOTHING_PLAYING = "Nothing playing"
         const val TICK_MS = 500L
     }
 }

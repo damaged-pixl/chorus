@@ -70,13 +70,13 @@ class PlayerActivity : AppCompatActivity() {
         val pending = pendingTagEdit
         pendingTagEdit = null
         if (result.resultCode != RESULT_OK) {
-            Toast.makeText(this, "Tag edit cancelled", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.player_tag_cancelled, Toast.LENGTH_SHORT).show()
             return@registerForActivityResult
         }
         if (pending == null) {
             // Rotation while the system consent sheet was up: this instance never saw
             // the edit. Fail loudly rather than silently doing nothing.
-            Toast.makeText(this, "Tag edit lost — please try again", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.player_tag_lost, Toast.LENGTH_SHORT).show()
             return@registerForActivityResult
         }
         applyTagEdit(pending)
@@ -211,43 +211,52 @@ class PlayerActivity : AppCompatActivity() {
             runOnUiThread {
                 if (facts == null) {
                     Toast.makeText(
-                        this, "That file is no longer in the library", Toast.LENGTH_SHORT
+                        this, R.string.player_file_missing, Toast.LENGTH_SHORT
                     ).show()
                     return@runOnUiThread
                 }
                 val rows = ArrayList<String>()
                 if (facts.artist.isNotBlank()) rows += facts.artist
                 if (facts.album.isNotBlank()) rows += facts.album
-                if (facts.year > 0) rows += "Year ${facts.year}"
+                if (facts.year > 0) rows += getString(R.string.player_row_year, facts.year)
                 // MediaStore packs the disc into the high digits — verified against a file's
                 // own tag: track 5 of disc 1 reads 1005 here, and a disc-5 album's track 20
                 // reads 5020. So over 999 is unpacked for display; a plain number is shown
                 // as it is (the column has been a bare track number on other releases).
                 when {
-                    facts.trackNo >= 1000 ->
-                        rows += "Track ${facts.trackNo % 1000} of disc ${facts.trackNo / 1000}"
-                    facts.trackNo > 0 -> rows += "Track ${facts.trackNo}"
+                    facts.trackNo >= 1000 -> rows += getString(
+                        R.string.player_row_track_disc,
+                        facts.trackNo % 1000,
+                        facts.trackNo / 1000
+                    )
+                    facts.trackNo > 0 -> rows += getString(R.string.player_row_track, facts.trackNo)
                 }
-                rows += "Length ${formatDuration(facts.durationMs)}"
-                if (facts.bitrate > 0) rows += "${facts.bitrate / 1000} kbps"
-                formatLine(facts.mime, facts.path)?.let { rows += "Format $it" }
-                if (facts.sizeBytes > 0) rows += "Size ${formatSize(facts.sizeBytes)}"
-                if (facts.dateAddedSec > 0) rows += "Added ${formatDate(facts.dateAddedSec)}"
+                rows += getString(R.string.player_row_length, formatDuration(facts.durationMs))
+                if (facts.bitrate > 0) rows += getString(R.string.player_row_bitrate, facts.bitrate / 1000)
+                formatLine(facts.mime, facts.path)?.let {
+                    rows += getString(R.string.player_row_format, it)
+                }
+                if (facts.sizeBytes > 0) {
+                    rows += getString(R.string.player_row_size, formatSize(facts.sizeBytes))
+                }
+                if (facts.dateAddedSec > 0) {
+                    rows += getString(R.string.player_row_added, formatDate(facts.dateAddedSec))
+                }
                 if (facts.dateModifiedSec > 0) {
-                    rows += "Changed ${formatDate(facts.dateModifiedSec)}"
+                    rows += getString(R.string.player_row_changed, formatDate(facts.dateModifiedSec))
                 }
                 // The path is the one thing here that can be long, so it goes on a line
                 // of its own where a wrapping TextView can show all of it.
                 rows += ""
-                rows += facts.path.ifEmpty { "Unknown location" }
+                rows += facts.path.ifEmpty { getString(R.string.player_unknown_location) }
 
                 Dialogs.builder(this)
                     .setTitle(facts.title.ifEmpty { getString(R.string.app_name) })
                     .setMessage(rows.joinToString("\n"))
-                    .setPositiveButton("Edit tags") { _, _ ->
+                    .setPositiveButton(getString(R.string.action_edit_tags)) { _, _ ->
                         openTagEditDialog(id, facts)
                     }
-                    .setNeutralButton("Show in folder") { _, _ ->
+                    .setNeutralButton(getString(R.string.action_show_in_folder)) { _, _ ->
                         // openPath takes a *directory* (the album row passes parentPath too,
                         // and a file path there lists an empty folder) — so the sheet's file
                         // path loses its last component before it travels.
@@ -264,7 +273,7 @@ class PlayerActivity : AppCompatActivity() {
                                 )
                         )
                     }
-                    .setNegativeButton("Close", null)
+                    .setNegativeButton(getString(R.string.action_close), null)
                     .chorusShow()
             }
         }
@@ -273,11 +282,11 @@ class PlayerActivity : AppCompatActivity() {
     private fun openTagEditDialog(mediaId: Long, facts: com.bee.chorus.data.TrackFacts) {
         val path = facts.path
         if (path.isBlank()) {
-            Toast.makeText(this, "Tag editing is supported for MP3 files only", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.player_tag_mp3_only, Toast.LENGTH_SHORT).show()
             return
         }
         if (!Id3Tags.isMp3(path)) {
-            Toast.makeText(this, "Tag editing is supported for MP3 files only", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.player_tag_mp3_only, Toast.LENGTH_SHORT).show()
             return
         }
         val parsed = Id3Tags.readTags(path)
@@ -287,19 +296,19 @@ class PlayerActivity : AppCompatActivity() {
             val pad = (16 * resources.displayMetrics.density).toInt()
             setPadding(pad, pad / 2, pad, pad / 2)
         }
-        val tTitle = EditText(ctx).apply { hint = "Title"; setText(parsed?.title?.ifEmpty { facts.title } ?: facts.title) }
-        val tArtist = EditText(ctx).apply { hint = "Artist"; setText(parsed?.artist?.ifEmpty { facts.artist } ?: facts.artist) }
-        val tAlbum = EditText(ctx).apply { hint = "Album"; setText(parsed?.album?.ifEmpty { facts.album } ?: facts.album) }
-        val tYear = EditText(ctx).apply { hint = "Year"; setText(parsed?.year?.ifEmpty { if (facts.year > 0) facts.year.toString() else "" } ?: if (facts.year > 0) facts.year.toString() else "") }
+        val tTitle = EditText(ctx).apply { hint = getString(R.string.label_title); setText(parsed?.title?.ifEmpty { facts.title } ?: facts.title) }
+        val tArtist = EditText(ctx).apply { hint = getString(R.string.label_artist); setText(parsed?.artist?.ifEmpty { facts.artist } ?: facts.artist) }
+        val tAlbum = EditText(ctx).apply { hint = getString(R.string.label_album); setText(parsed?.album?.ifEmpty { facts.album } ?: facts.album) }
+        val tYear = EditText(ctx).apply { hint = getString(R.string.label_year); setText(parsed?.year?.ifEmpty { if (facts.year > 0) facts.year.toString() else "" } ?: if (facts.year > 0) facts.year.toString() else "") }
         layout.addView(tTitle)
         layout.addView(tArtist)
         layout.addView(tAlbum)
         layout.addView(tYear)
 
         Dialogs.builder(this)
-            .setTitle("Edit tags")
+            .setTitle(getString(R.string.player_edit_tags_title))
             .setView(layout)
-            .setPositiveButton("Save") { _, _ ->
+            .setPositiveButton(getString(R.string.action_save)) { _, _ ->
                 val uri = android.content.ContentUris.withAppendedId(Library.TRACKS_URI, mediaId)
                 val pending = PendingTagEdit(
                     mediaId = mediaId,
@@ -326,10 +335,10 @@ class PlayerActivity : AppCompatActivity() {
                     }
                 } catch (e: Exception) {
                     pendingTagEdit = null
-                    Toast.makeText(this, "Tag edit cancelled", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, R.string.player_tag_cancelled, Toast.LENGTH_SHORT).show()
                 }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.action_cancel), null)
             .chorusShow()
     }
 
@@ -350,14 +359,14 @@ class PlayerActivity : AppCompatActivity() {
                 this, arrayOf(pending.path), arrayOf("audio/mpeg"), null
             )
             Library.dirty = true
-            Toast.makeText(this, "Tags updated", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.player_tags_updated, Toast.LENGTH_SHORT).show()
         } else {
             // All four refused at once means the file could not be opened for writing
             // (permission/parse) rather than one value overflowing its frame.
             Toast.makeText(
                 this,
-                if (refused.size == 4) "Couldn't update the tags"
-                else "New value too long to write in place",
+                if (refused.size == 4) R.string.player_tag_update_failed
+                else R.string.player_tag_too_long,
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -378,10 +387,19 @@ class PlayerActivity : AppCompatActivity() {
         // toDouble() on the division is load-bearing: Long / Long is an integer, and
         // "%.1f" with a Long argument throws IllegalFormatConversionException — which
         // took the process down on the main thread the first time this sheet was opened.
-        bytes >= 1L shl 30 -> String.format(Locale.US, "%.1f GB", bytes / (1L shl 30).toDouble())
-        bytes >= 1L shl 20 -> String.format(Locale.US, "%.1f MB", bytes / (1L shl 20).toDouble())
-        bytes >= 1L shl 10 -> String.format(Locale.US, "%.0f KB", bytes / (1L shl 10).toDouble())
-        else -> "$bytes bytes"
+        bytes >= 1L shl 30 -> getString(
+            R.string.player_size_gb,
+            String.format(Locale.US, "%.1f", bytes / (1L shl 30).toDouble())
+        )
+        bytes >= 1L shl 20 -> getString(
+            R.string.player_size_mb,
+            String.format(Locale.US, "%.1f", bytes / (1L shl 20).toDouble())
+        )
+        bytes >= 1L shl 10 -> getString(
+            R.string.player_size_kb,
+            String.format(Locale.US, "%.0f", bytes / (1L shl 10).toDouble())
+        )
+        else -> getString(R.string.player_size_bytes, bytes)
     }
 
     /**

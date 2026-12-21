@@ -100,7 +100,7 @@ class PlaylistAdapter(
         }
 
         fun bind(item: Pair<Long, String>) {
-            title.text = item.second.ifBlank { UNNAMED }
+            title.text = item.second.ifBlank { itemView.context.getString(R.string.state_untitled_playlist) }
             // The cover sits over the badge: showing it means the playlist has art, and
             // hiding it hands the row back to the badge, which is always drawn underneath.
             val cover = covers[item.first]
@@ -120,7 +120,6 @@ class PlaylistAdapter(
 
     private companion object {
         const val VIEW_TYPE = 3
-        const val UNNAMED = "Untitled playlist"
 
         /** Corner for the 44dp cover — the same shape as badgeFill, as a square. */
         const val COVER_CORNER_DP = 6f

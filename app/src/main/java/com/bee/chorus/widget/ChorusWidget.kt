@@ -157,7 +157,10 @@ class ChorusWidget : AppWidgetProvider() {
 
             val playing = player?.isPlaying == true
             views.setImageViewResource(R.id.widget_play, if (playing) R.drawable.ic_pause else R.drawable.ic_play)
-            views.setContentDescription(R.id.widget_play, if (playing) "Pause" else "Play")
+            views.setContentDescription(
+                R.id.widget_play,
+                context.getString(if (playing) R.string.desc_pause else R.string.desc_play)
+            )
             views.setFloat(
                 R.id.widget_play,
                 "setAlpha",

@@ -548,7 +548,7 @@ class PlayerPanel @JvmOverloads constructor(
         val metadata = item?.mediaMetadata
 
         val title = metadata?.title?.toString().orEmpty()
-        titleView.text = title.ifEmpty { NOTHING_PLAYING }
+        titleView.text = title.ifEmpty { context.getString(R.string.state_nothing_playing) }
 
         val subtitle = listOfNotNull(
             metadata?.artist?.toString()?.takeIf { it.isNotBlank() },
@@ -606,18 +606,21 @@ class PlayerPanel @JvmOverloads constructor(
             val total = if (showRemaining) {
                 "-" + formatTime((duration - player.currentPosition).coerceAtLeast(0L))
             } else formatTime(duration)
-            totalView.contentDescription =
-                if (showRemaining) "Time remaining, tap to show track length"
-                else "Track length, tap to show time remaining"
+            totalView.contentDescription = context.getString(
+                if (showRemaining) R.string.player_time_remaining_desc
+                else R.string.player_track_length_desc
+            )
             if (totalView.text != total) totalView.text = total
         } else {
             if (seekBar.max != 0) seekBar.max = 0
             if (seekBar.secondaryProgress != 0) seekBar.secondaryProgress = 0
             if (!scrubbing) {
                 seekBar.progress = 0
-                elapsedView.text = ZERO_TIME
+                elapsedView.text = context.getString(R.string.player_zero_time)
             }
-            if (totalView.text != ZERO_TIME) totalView.text = ZERO_TIME
+            if (totalView.text != context.getString(R.string.player_zero_time)) {
+                totalView.text = context.getString(R.string.player_zero_time)
+            }
         }
 
         // The lyrics sheet rides the same tick as the bar (see [tick]) — no second timer,
@@ -630,7 +633,8 @@ class PlayerPanel @JvmOverloads constructor(
         val playing = player.isPlaying
 
         playPauseButton.setImageResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play)
-        playPauseButton.contentDescription = if (playing) "Pause" else "Play"
+        playPauseButton.contentDescription =
+            context.getString(if (playing) R.string.desc_pause else R.string.desc_play)
 
         setEnabled(prevButton, hasQueue && player.currentMediaItemIndex > 0)
         setEnabled(nextButton, hasQueue && player.currentMediaItemIndex < player.mediaItemCount - 1)
@@ -657,8 +661,10 @@ class PlayerPanel @JvmOverloads constructor(
             // (amber on the normal themes, solid black in cycle mode — see the tokens).
             shuffleButton.setBackground(if (shuffleOn) shuffleOnBg else shuffleIdleBg)
             tint(shuffleButton, if (shuffleOn) accentText else mutedText)
-            shuffleButton.contentDescription =
-                if (shuffleOn) "Shuffle on, tap to turn off" else "Shuffle off, tap to turn on"
+            shuffleButton.contentDescription = context.getString(
+                if (shuffleOn) R.string.player_shuffle_on_desc
+                else R.string.player_shuffle_off_desc
+            )
         }
 
         val mode = player.repeatMode
@@ -669,20 +675,23 @@ class PlayerPanel @JvmOverloads constructor(
                     repeatButton.setImageResource(R.drawable.ic_repeat)
                     repeatButton.setBackground(repeatAllBg)
                     tint(repeatButton, accentText)
-                    repeatButton.contentDescription = "Repeating all, tap to repeat one track"
+                    repeatButton.contentDescription =
+                        context.getString(R.string.player_repeat_all_desc)
                 }
                 Player.REPEAT_MODE_ONE -> {
                     repeatButton.setImageResource(R.drawable.ic_repeat_one)
                     // Stronger than "all": one track repeating is the mode worth noticing.
                     repeatButton.setBackground(repeatOneBg)
                     tint(repeatButton, onStrongPillText)
-                    repeatButton.contentDescription = "Repeating one track, tap to turn off"
+                    repeatButton.contentDescription =
+                        context.getString(R.string.player_repeat_one_desc)
                 }
                 else -> {
                     repeatButton.setImageResource(R.drawable.ic_repeat)
                     repeatButton.setBackground(repeatIdleBg)
                     tint(repeatButton, mutedText)
-                    repeatButton.contentDescription = "Repeat off, tap to repeat all"
+                    repeatButton.contentDescription =
+                        context.getString(R.string.player_repeat_off_desc)
                 }
             }
         }
@@ -707,7 +716,8 @@ class PlayerPanel @JvmOverloads constructor(
                 starButton.setImageResource(R.drawable.ic_star)
                 starButton.setBackground(starIdleBg)
                 tint(starButton, mutedText)
-                starButton.contentDescription = "No track to favourite"
+                starButton.contentDescription =
+                    context.getString(R.string.player_no_favourite_desc)
             }
             return
         }
@@ -718,8 +728,10 @@ class PlayerPanel @JvmOverloads constructor(
             starButton.setImageResource(if (liked) R.drawable.ic_star_filled else R.drawable.ic_star)
             starButton.setBackground(if (liked) starOnBg else starIdleBg)
             tint(starButton, if (liked) accentText else mutedText)
-            starButton.contentDescription =
-                if (liked) "Favourite, tap to remove" else "Not a favourite, tap to add"
+            starButton.contentDescription = context.getString(
+                if (liked) R.string.state_favourite_tap_remove
+                else R.string.state_not_favourite_tap_add
+            )
         }
     }
 
@@ -736,13 +748,13 @@ class PlayerPanel @JvmOverloads constructor(
             lastSleepArmed = armed
             sleepButton.background = if (armed) sleepOnBg else sleepIdleBg
             tintSleepClock(if (armed) accentText else mutedText)
-            sleepButton.contentDescription = when (mode) {
-                SleepTimer.Mode.OFF -> "Sleep timer off, tap to set"
-                SleepTimer.Mode.COUNTDOWN ->
-                    "Sleep timer running, tap to change or cancel"
-                SleepTimer.Mode.END_OF_TRACK ->
-                    "Sleeping at end of track, tap to change or cancel"
-            }
+            sleepButton.contentDescription = context.getString(
+                when (mode) {
+                    SleepTimer.Mode.OFF -> R.string.player_sleep_off_desc
+                    SleepTimer.Mode.COUNTDOWN -> R.string.player_sleep_running_desc
+                    SleepTimer.Mode.END_OF_TRACK -> R.string.player_sleep_end_desc
+                }
+            )
         }
         // The countdown is rewritten every tick — only its state is worth guarding. An
         // empty label is hidden rather than blanked, because a zero-width label next to the
@@ -751,7 +763,7 @@ class PlayerPanel @JvmOverloads constructor(
         val label = when (mode) {
             SleepTimer.Mode.OFF -> null
             SleepTimer.Mode.COUNTDOWN -> formatTime(SleepTimer.remainingMs())
-            SleepTimer.Mode.END_OF_TRACK -> END_OF_TRACK_LABEL
+            SleepTimer.Mode.END_OF_TRACK -> context.getString(R.string.player_sleep_end_of_track)
         }
         if (sleepLabel.text != (label ?: "")) sleepLabel.text = label.orEmpty()
         sleepLabel.visibility = if (label == null) View.GONE else View.VISIBLE
@@ -767,8 +779,10 @@ class PlayerPanel @JvmOverloads constructor(
     private val speeds = floatArrayOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 2f)
 
     /** "1×", "1.25×" — whole numbers without a pointless ".0". */
-    private fun speedLabel(v: Float): String =
-        (if (v % 1f == 0f) v.toInt().toString() else v.toString()) + "×"
+    private fun speedLabel(v: Float): String = context.getString(
+        R.string.player_speed_value,
+        if (v % 1f == 0f) v.toInt().toString() else v.toString()
+    )
 
     /**
      * Paint the speed pill from [speed]: muted at 1× (the unremarkable default), accent
@@ -781,7 +795,8 @@ class PlayerPanel @JvmOverloads constructor(
         // accentText, not accent: the raw accent is 3.04:1 on the light background at
         // 12sp — below AA for text — while every other "on" label here uses accentText.
         speedButton.setTextColor(if (speed == 1f) mutedText else accentText)
-        speedButton.contentDescription = "Playback speed, $label, tap to change, long-press for normal"
+        speedButton.contentDescription =
+            context.getString(R.string.player_speed_desc, label)
     }
 
     /**
@@ -852,25 +867,27 @@ class PlayerPanel @JvmOverloads constructor(
         lastLyricsOn = lyricsOpen
         lyricsButton.setBackground(if (lyricsOpen) lyricsOnBg else lyricsIdleBg)
         tint(lyricsButton, if (lyricsOpen) accentText else mutedText)
-        lyricsButton.contentDescription =
-            if (lyricsOpen) "Lyrics shown, tap to hide" else "Lyrics hidden, tap to show"
+        lyricsButton.contentDescription = context.getString(
+            if (lyricsOpen) R.string.player_lyrics_shown_desc
+            else R.string.player_lyrics_hidden_desc
+        )
     }
 
     /** Options sheet: cancel when running, then the four timed presets and end-of-track. */
     private fun sleepDialog() {
         val running = SleepTimer.mode() != SleepTimer.Mode.OFF
         val options = ArrayList<String>(6)
-        if (running) options.add("Cancel sleep timer")
-        options.add("15 minutes")
-        options.add("30 minutes")
-        options.add("45 minutes")
-        options.add("60 minutes")
-        options.add("End of track")
+        if (running) options.add(context.getString(R.string.player_sleep_cancel))
+        options.add(context.getString(R.string.player_sleep_minutes, 15))
+        options.add(context.getString(R.string.player_sleep_minutes, 30))
+        options.add(context.getString(R.string.player_sleep_minutes, 45))
+        options.add(context.getString(R.string.player_sleep_minutes, 60))
+        options.add(context.getString(R.string.player_sleep_end_of_track))
 
         val title = if (SleepTimer.mode() == SleepTimer.Mode.COUNTDOWN) {
-            "Sleep timer — ${formatTime(SleepTimer.remainingMs())} left"
+            context.getString(R.string.player_sleep_remaining, formatTime(SleepTimer.remainingMs()))
         } else {
-            "Sleep timer"
+            context.getString(R.string.player_sleep_title)
         }
 
         Dialogs.builder(context)
@@ -886,7 +903,7 @@ class PlayerPanel @JvmOverloads constructor(
                     4 -> SleepTimer.startEndOfTrack()
                 }
             }
-            .setNegativeButton("Close", null)
+            .setNegativeButton(context.getString(R.string.action_close), null)
             .chorusShow()
     }
 
@@ -1094,7 +1111,7 @@ class PlayerPanel @JvmOverloads constructor(
     // ---------------------------------------------------------------- utils
 
     private fun formatTime(ms: Long): String {
-        if (ms <= 0L) return ZERO_TIME
+        if (ms <= 0L) return context.getString(R.string.player_zero_time)
         val totalSeconds = ms / 1000L
         val hours = totalSeconds / 3600L
         val minutes = (totalSeconds % 3600L) / 60L
@@ -1140,10 +1157,5 @@ class PlayerPanel @JvmOverloads constructor(
         const val TICK_MS = 500L
         const val FADE_MS = 180L
         const val DISABLED_ALPHA = 0.35f
-
-        const val END_OF_TRACK_LABEL = "End of track"
-
-        const val ZERO_TIME = "0:00"
-        const val NOTHING_PLAYING = "Nothing playing"
     }
 }

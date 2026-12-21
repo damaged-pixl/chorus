@@ -46,7 +46,7 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:singleLine="true"
-            android:text="Chorus"
+            android:text="@string/app_name"
             android:textColor="@color/chorus_widget_text"
             android:textSize="14sp"
             android:textStyle="bold" />
@@ -70,7 +70,7 @@
         android:id="@+id/widget_prev"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:contentDescription="Previous track"
+        android:contentDescription="@string/desc_previous_track"
         android:scaleType="center"
         android:src="@drawable/ic_prev"
         android:tint="@color/chorus_widget_text" />
@@ -79,7 +79,7 @@
         android:id="@+id/widget_play"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:contentDescription="Play or pause"
+        android:contentDescription="@string/desc_play_pause"
         android:scaleType="center"
         android:src="@drawable/ic_play"
         android:tint="@color/chorus_widget_text" />
@@ -88,7 +88,7 @@
         android:id="@+id/widget_next"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:contentDescription="Next track"
+        android:contentDescription="@string/desc_next_track"
         android:scaleType="center"
         android:src="@drawable/ic_next"
         android:tint="@color/chorus_widget_text" />

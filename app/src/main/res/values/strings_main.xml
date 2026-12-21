@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MainActivity: permission dialog -->
+    <string name="main_permission_title">Permission needed</string>
+    <string name="main_permission_message">Chorus reads audio files already on this phone. It never uploads them anywhere.</string>
+
+    <!-- MainActivity: playlist dialogs -->
+    <string name="main_new_playlist_title">New playlist</string>
+    <string name="main_playlist_name_hint">Playlist name</string>
+    <string name="main_save_queue_title">Save queue</string>
+    <string name="main_saved_playlist">Saved “%1$s”</string>
+    <string name="main_rename_playlist_title">Rename playlist</string>
+    <string name="main_delete_playlist_title">Delete playlist</string>
+    <string name="main_delete_playlist_message">\"%1$s\" will be removed. The music files stay on this phone.</string>
+
+    <!-- MainActivity: row options and add-to-playlist chooser -->
+    <string name="main_album_detail">Album detail</string>
+    <string name="main_add_to_playlist">Add to playlist</string>
+    <string name="main_new_playlist_option">+ New playlist</string>
+    <string name="main_sort_az">Sort A–Z</string>
+    <string name="main_add_one_to">Add “%1$s” to</string>
+    <string name="main_add_many_to">Add %1$d tracks to</string>
+    <string name="main_already_in">Already in %1$s</string>
+    <string name="main_no_tracks">No tracks to add</string>
+    <string name="main_added_one">Added to playlist</string>
+    <string name="main_added_many">Added %1$d tracks</string>
+    <string name="main_sorted">Sorted %1$s</string>
+
+    <!-- MainActivity: M3U export / import toasts -->
+    <string name="main_exported">Exported “%1$s”</string>
+    <string name="main_export_failed">Couldn\'t export “%1$s”</string>
+    <string name="main_playlist_read_failed">Couldn\'t read that playlist file</string>
+    <string name="main_playlist_no_tracks">No tracks from that playlist are on this phone</string>
+    <string name="main_import_track_one">1 track</string>
+    <string name="main_import_track_many">%1$d tracks</string>
+    <string name="main_import_updated">updated</string>
+    <string name="main_import_added">added</string>
+    <string name="main_import_missed">, %1$d not found on this phone</string>
+    <string name="main_import_toast">“%1$s”: %2$s</string>
+
+    <!-- MainActivity: ReplayGain row summary and dialog -->
+    <string name="main_rg_off">Off</string>
+    <string name="main_rg_track">Track</string>
+    <string name="main_rg_album">Album</string>
+    <string name="main_rg_track_gain">Track gain</string>
+    <string name="main_rg_album_gain">Album gain</string>
+
+    <!-- MainActivity: crossfade row value and dialog choices -->
+    <string name="main_crossfade_seconds">%1$d s</string>
+    <string name="main_crossfade_2s">2 seconds</string>
+    <string name="main_crossfade_4s">4 seconds</string>
+    <string name="main_crossfade_6s">6 seconds</string>
+    <string name="main_crossfade_8s">8 seconds</string>
+    <string name="main_crossfade_10s">10 seconds</string>
+
+    <!-- MainActivity: rescan toast, about and licence sheets -->
+    <string name="main_rescanning">Rescanning music library</string>
+    <string name="main_licence">Licence</string>
+    <string name="main_licence_title">GNU General Public License v3</string>
+</resources>

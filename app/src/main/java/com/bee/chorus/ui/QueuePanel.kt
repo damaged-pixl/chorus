@@ -99,9 +99,9 @@ class QueuePanel @JvmOverloads constructor(
 
         clearButton.setOnClickListener {
             Dialogs.builder(context)
-                .setTitle("Clear the queue?")
-                .setMessage("Every track in the queue will be removed.")
-                .setPositiveButton("Clear all") { _, _ ->
+                .setTitle(context.getString(R.string.panel_clear_queue_title))
+                .setMessage(context.getString(R.string.panel_clear_queue_message))
+                .setPositiveButton(context.getString(R.string.action_clear_all)) { _, _ ->
                     PlayerHolder.whenReady { c ->
                         // Re-check the count at confirm time: the queue can drain
                         // (auto-advance, a remove on the lock screen) while the dialog
@@ -112,7 +112,7 @@ class QueuePanel @JvmOverloads constructor(
                         }
                     }
                 }
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(context.getString(R.string.action_cancel), null)
                 .chorusShow()
         }
 
@@ -170,15 +170,17 @@ class QueuePanel @JvmOverloads constructor(
 
     private fun renderToggles(player: Player?) {
         val on = player?.shuffleModeEnabled == true
-        shuffleButton.text = if (on) SHUFFLE_ON else SHUFFLE_OFF
+        shuffleButton.text = context.getString(
+            if (on) R.string.panel_shuffle_on else R.string.action_shuffle
+        )
         shuffleButton.isSelected = on
         shuffleButton.alpha = if (on) ON_ALPHA else OFF_ALPHA
 
         val repeat = player?.repeatMode ?: Player.REPEAT_MODE_OFF
         val repeatLabel = when (repeat) {
-            Player.REPEAT_MODE_ONE -> REPEAT_ONE
-            Player.REPEAT_MODE_ALL -> REPEAT_ALL
-            else -> REPEAT_OFF
+            Player.REPEAT_MODE_ONE -> context.getString(R.string.panel_repeat_one)
+            Player.REPEAT_MODE_ALL -> context.getString(R.string.panel_repeat_all)
+            else -> context.getString(R.string.action_repeat)
         }
         repeatButton.text = repeatLabel
         repeatButton.isSelected = repeat != Player.REPEAT_MODE_OFF
@@ -188,12 +190,20 @@ class QueuePanel @JvmOverloads constructor(
     private fun renderNowPlaying(player: Player) {
         val metadata = player.currentMediaItem?.mediaMetadata
         if (metadata == null) {
-            nowPlaying.text = NOTHING_PLAYING
+            nowPlaying.text = context.getString(R.string.state_nothing_playing)
             return
         }
-        val title = metadata.title?.toString().orEmpty().ifBlank { UNKNOWN_TITLE }
-        val artist = metadata.artist?.toString().orEmpty().ifBlank { UNKNOWN_ARTIST }
-        nowPlaying.text = if (player.isPlaying) "$title  —  $artist" else "$title  —  $artist  (paused)"
+        val title = metadata.title?.toString().orEmpty().ifBlank {
+            context.getString(R.string.state_unknown_title)
+        }
+        val artist = metadata.artist?.toString().orEmpty().ifBlank {
+            context.getString(R.string.state_unknown_artist)
+        }
+        nowPlaying.text = if (player.isPlaying) {
+            "$title  —  $artist"
+        } else {
+            context.getString(R.string.panel_now_playing_paused, title, artist)
+        }
     }
 
     private fun syncQueue(player: Player) {
@@ -223,7 +233,9 @@ class QueuePanel @JvmOverloads constructor(
                 rows.add(
                     QueueRow(
                         mediaId = item.mediaId,
-                        title = metadata.title?.toString().orEmpty().ifBlank { UNKNOWN_TITLE },
+                        title = metadata.title?.toString().orEmpty().ifBlank {
+                            context.getString(R.string.state_unknown_title)
+                        },
                         artist = metadata.artist?.toString().orEmpty().ifBlank { UNKNOWN_ARTIST },
                         album = metadata.albumTitle?.toString().orEmpty(),
                         artworkUri = metadata.artworkUri
@@ -262,7 +274,11 @@ class QueuePanel @JvmOverloads constructor(
      * live controller, so the action always lands on the row that was long-pressed.
      */
     private fun showRowOptions(mediaId: String, title: String) {
-        val options = arrayOf("Move up", "Move down", "Remove from queue")
+        val options = arrayOf(
+            context.getString(R.string.action_move_up),
+            context.getString(R.string.action_move_down),
+            context.getString(R.string.panel_remove_from_queue)
+        )
         Dialogs.builder(context)
             .setTitle(title)
             .setItems(options) { _, which ->
@@ -275,7 +291,7 @@ class QueuePanel @JvmOverloads constructor(
                     }
                 }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(context.getString(R.string.action_cancel), null)
             .chorusShow()
     }
 
@@ -396,7 +412,9 @@ class QueuePanel @JvmOverloads constructor(
                 val detail = listOfNotNull(
                     row.artist.takeIf { it.isNotBlank() && it != UNKNOWN_ARTIST },
                     row.album.takeIf { it.isNotBlank() }
-                ).joinToString(" — ").ifBlank { UNKNOWN_ARTIST }
+                ).joinToString(" — ").ifBlank {
+                    itemView.context.getString(R.string.state_unknown_artist)
+                }
                 subtitle.text = detail
 
                 position.text = (bindingAdapterPosition + 1).toString()
@@ -417,7 +435,7 @@ class QueuePanel @JvmOverloads constructor(
                 options.visibility = View.VISIBLE
                 options.setImageResource(R.drawable.ic_overflow)
                 options.imageTintList = optionsTint
-                options.contentDescription = "Queue row options"
+                options.contentDescription = itemView.context.getString(R.string.panel_queue_row_options)
 
                 itemView.setOnClickListener {
                     val p = bindingAdapterPosition
@@ -441,13 +459,6 @@ class QueuePanel @JvmOverloads constructor(
     }
 
     private companion object {
-        const val SHUFFLE_OFF = "Shuffle"
-        const val SHUFFLE_ON = "Shuffle on"
-        const val REPEAT_OFF = "Repeat"
-        const val REPEAT_ALL = "Repeat all"
-        const val REPEAT_ONE = "Repeat one"
-        const val NOTHING_PLAYING = "Nothing playing"
-        const val UNKNOWN_TITLE = "Unknown title"
         const val UNKNOWN_ARTIST = "Unknown artist"
         const val ON_ALPHA = 1f
         const val OFF_ALPHA = 0.7f

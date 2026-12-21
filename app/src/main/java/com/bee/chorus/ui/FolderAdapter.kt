@@ -55,7 +55,9 @@ class FolderAdapter(
 
         fun bind(item: Pair<String, Int>) {
             title.text = item.first
-            count.text = if (item.second == 1) "1 track" else "${item.second} tracks"
+            count.text = itemView.context.resources.getQuantityString(
+                R.plurals.panel_track_count, item.second, item.second
+            )
         }
     }
 

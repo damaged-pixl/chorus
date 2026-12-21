@@ -3,7 +3,7 @@
 A deliberately tiny, fully local music player for Android. It plays audio already on
 the phone. Nothing else.
 
-**Release APK: ~1.7 MB** (1,732,783 bytes) (R8 full mode, English-only locales, resource shrinking). No
+**Release APK: ~1.7 MB** (R8 full mode, English-only locales, resource shrinking). No
 Compose, no Material, no DI framework, no analytics, no crash reporting, no ads,
 **no INTERNET permission** — the app cannot phone home even if it wanted to.
 
@@ -87,8 +87,25 @@ A–Z.
 
 **Sleep timer** — in the full player, in the mode row beside shuffle, repeat and the
 favourite star: 15/30/45/60 minutes or "end of track". Pauses playback when it fires, shows
-the time remaining while armed, cancels cleanly. In-memory only: it does not survive the
+the time remaining while armed, cancels cleanly. In the last ten seconds it glides the
+volume down to nothing before pausing. In-memory only: it does not survive the
 process being killed.
+
+**Crossfade** — the blend between tracks, off or 2–10 seconds (Setup tab). Equal-power
+cos/sin ramp: the outgoing track fades down exactly as the incoming one fades up, so the
+loudness stays flat across the seam (a linear ramp dips −3 dB mid-fade). Armed from the
+player's clock at the fade point, so the ramp always finishes even if the ticker wakes
+up late.
+
+**Android Auto** — the phone appears in the car's media apps: browse Albums, Artists and
+Playlists, pick a track, and it plays through the car. Handled by the same
+`PlaybackService` (a MediaLibraryService) serving the notification — no extra process,
+no extra permission, and the browse tree reads the same MediaStore the app browses.
+
+**Most played and Recently added** — the Lists tab has two smart lists above the saved
+playlists, built from the existing play counts and the library's date-added: your
+top tracks by plays, and the newest files first. Long-press a row to add it to a
+playlist like anywhere else.
 
 **Share to Chorus** — any app that can share an audio file can hand it straight to
 Chorus: the share sheet offers it for audio (and the `application/octet-stream` that
@@ -149,7 +166,8 @@ the player was opened straight from the media notification on a cold start. The 
 closes from the track list, the normal way.
 
 **Setup tab** — the settings that are actually settings: ReplayGain mode, an equaliser
-(off, one of the phone's own presets, or a slider per band), skip distance (5/10/15s),
+(off, one of the phone's own presets, or a slider per band), crossfade (off or 2–10
+seconds), skip distance (5/10/15s),
 resume where you left off, start shuffled, play on connect, restore the queue after a
 reboot, rescan the music library, cycle mode, and the version and licences. Light/dark
 is *not* among them: the app follows the phone.
@@ -254,9 +272,9 @@ mini player and the full player can never drift apart.
 
 ## Not done
 
-- No crossfade. Gapless playback is left at ExoPlayer's default (encoded gapless), which
-  is *unverified* on a device.
 - No "similar songs", no online anything — by design.
+- Gapless playback is left at ExoPlayer's default (encoded gapless); crossfade is the
+  deliberate blend mechanism on top of it.
 
 ## Licence
 

@@ -40,7 +40,7 @@
                 android:singleLine="true"
                 android:textAllCaps="false"
                 android:textSize="13sp"
-                android:text="Tracks" />
+                android:text="@string/tab_tracks" />
 
             <View
                 android:id="@+id/tab_indicator_tracks"
@@ -70,7 +70,7 @@
                 android:singleLine="true"
                 android:textAllCaps="false"
                 android:textSize="13sp"
-                android:text="Albums" />
+                android:text="@string/tab_albums" />
 
             <View
                 android:id="@+id/tab_indicator_albums"
@@ -100,7 +100,7 @@
                 android:singleLine="true"
                 android:textAllCaps="false"
                 android:textSize="13sp"
-                android:text="Folders" />
+                android:text="@string/tab_folders" />
 
             <View
                 android:id="@+id/tab_indicator_folders"
@@ -130,7 +130,7 @@
                 android:singleLine="true"
                 android:textAllCaps="false"
                 android:textSize="13sp"
-                android:text="Lists" />
+                android:text="@string/tab_lists" />
 
             <View
                 android:id="@+id/tab_indicator_playlists"
@@ -160,7 +160,7 @@
                 android:singleLine="true"
                 android:textAllCaps="false"
                 android:textSize="13sp"
-                android:text="Search" />
+                android:text="@string/tab_search" />
 
             <View
                 android:id="@+id/tab_indicator_search"
@@ -190,7 +190,7 @@
                 android:singleLine="true"
                 android:textAllCaps="false"
                 android:textSize="13sp"
-                android:text="Setup" />
+                android:text="@string/tab_setup" />
 
             <View
                 android:id="@+id/tab_indicator_settings"
@@ -258,7 +258,7 @@
                     android:paddingEnd="10dp"
                     android:paddingTop="6dp"
                     android:paddingBottom="6dp"
-                    android:text="A–Z"
+                    android:text="@string/layout_az"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
 
@@ -275,7 +275,7 @@
                     android:paddingEnd="10dp"
                     android:paddingTop="6dp"
                     android:paddingBottom="6dp"
-                    android:text="Most played"
+                    android:text="@string/list_most_played"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
 
@@ -292,7 +292,7 @@
                     android:paddingEnd="10dp"
                     android:paddingTop="6dp"
                     android:paddingBottom="6dp"
-                    android:text="Recently played"
+                    android:text="@string/list_recently_played"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
 
@@ -309,7 +309,7 @@
                     android:paddingEnd="10dp"
                     android:paddingTop="6dp"
                     android:paddingBottom="6dp"
-                    android:text="Recently added"
+                    android:text="@string/list_recently_added"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -340,7 +340,7 @@
                     android:paddingTop="40dp"
                     android:paddingEnd="32dp"
                     android:paddingBottom="40dp"
-                    android:text="No music on this phone yet"
+                    android:text="@string/state_empty_library"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="14sp"
                     android:visibility="gone" />
@@ -387,7 +387,7 @@
                     android:paddingEnd="10dp"
                     android:paddingTop="6dp"
                     android:paddingBottom="6dp"
-                    android:text="Artists"
+                    android:text="@string/browse_artists"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
 
@@ -413,7 +413,7 @@
                     android:paddingEnd="10dp"
                     android:paddingTop="6dp"
                     android:paddingBottom="6dp"
-                    android:text="A–Z"
+                    android:text="@string/layout_az"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
                 <TextView
@@ -429,7 +429,7 @@
                     android:paddingEnd="10dp"
                     android:paddingTop="6dp"
                     android:paddingBottom="6dp"
-                    android:text="Artist"
+                    android:text="@string/label_artist"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
                 <TextView
@@ -445,7 +445,7 @@
                     android:paddingEnd="10dp"
                     android:paddingTop="6dp"
                     android:paddingBottom="6dp"
-                    android:text="Year"
+                    android:text="@string/label_year"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
                 <TextView
@@ -461,7 +461,7 @@
                     android:paddingEnd="10dp"
                     android:paddingTop="6dp"
                     android:paddingBottom="6dp"
-                    android:text="Recently added"
+                    android:text="@string/list_recently_added"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -494,7 +494,7 @@
                     android:paddingTop="40dp"
                     android:paddingEnd="32dp"
                     android:paddingBottom="40dp"
-                    android:text="No music on this phone yet"
+                    android:text="@string/state_empty_library"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="14sp"
                     android:visibility="gone" />
@@ -541,7 +541,7 @@
                 android:drawableEnd="@drawable/ic_chevron"
                 android:drawablePadding="10dp"
                 android:drawableTint="?android:attr/textColorPrimary"
-                android:text="Favourites"
+                android:text="@string/list_favourites"
                 android:textAllCaps="false"
                 android:textColor="?android:attr/textColorPrimary"
                 android:textSize="16sp" />
@@ -563,7 +563,7 @@
                 android:drawableEnd="@drawable/ic_chevron"
                 android:drawablePadding="10dp"
                 android:drawableTint="?android:attr/textColorPrimary"
-                android:text="Most played"
+                android:text="@string/list_most_played"
                 android:textAllCaps="false"
                 android:textColor="?android:attr/textColorPrimary"
                 android:textSize="16sp" />
@@ -583,7 +583,7 @@
                 android:drawableEnd="@drawable/ic_chevron"
                 android:drawablePadding="10dp"
                 android:drawableTint="?android:attr/textColorPrimary"
-                android:text="Recently added"
+                android:text="@string/list_recently_added"
                 android:textAllCaps="false"
                 android:textColor="?android:attr/textColorPrimary"
                 android:textSize="16sp" />
@@ -610,7 +610,7 @@
                 android:gravity="start|center_vertical"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
-                android:text="+ New playlist"
+                android:text="@string/layout_new_playlist_button"
                 android:textAllCaps="false"
                 android:textColor="?android:attr/textColorPrimary"
                 android:textSize="16sp" />
@@ -626,7 +626,7 @@
                 android:gravity="start|center_vertical"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
-                android:text="Import playlist"
+                android:text="@string/layout_import_playlist_button"
                 android:textAllCaps="false"
                 android:textColor="?android:attr/textColorPrimary"
                 android:textSize="16sp" />
@@ -656,7 +656,7 @@
                     android:paddingTop="40dp"
                     android:paddingEnd="32dp"
                     android:paddingBottom="40dp"
-                    android:text="No playlists yet — tap ‘+ New playlist’ to make one"
+                    android:text="@string/layout_playlist_empty_hint"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="14sp"
                     android:visibility="gone" />
@@ -705,7 +705,7 @@
             android:layout_width="48dp"
             android:layout_height="match_parent"
             android:layout_gravity="end|center_vertical"
-            android:contentDescription="Jump to letter"
+            android:contentDescription="@string/layout_jump_to_letter"
             android:paddingTop="8dp"
             android:paddingBottom="8dp"
             android:visibility="gone" />

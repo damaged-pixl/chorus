@@ -174,7 +174,7 @@ class TrackAdapter(
         }
 
         fun bind(t: Track) {
-            title.text = t.title.ifBlank { UNKNOWN_TITLE }
+            title.text = t.title.ifBlank { itemView.context.getString(R.string.state_unknown_title) }
 
             // Now-playing cue: an accent bar down the leading edge over a faintly tinted
             // row. Both are fills — the accent is never used as text, which would be
@@ -204,8 +204,9 @@ class TrackAdapter(
             star.visibility = View.VISIBLE
             star.setImageResource(if (liked) R.drawable.ic_star_filled else R.drawable.ic_star)
             star.imageTintList = ColorStateList.valueOf(if (liked) starOnColor else starOffColor)
-            star.contentDescription =
-                if (liked) "Favourite, tap to remove" else "Not a favourite, tap to add"
+            star.contentDescription = itemView.context.getString(
+                if (liked) R.string.state_favourite_tap_remove else R.string.state_not_favourite_tap_add
+            )
         }
     }
 
@@ -222,7 +223,6 @@ class TrackAdapter(
         const val ART_PX = 128
         const val ART_CORNER_DP = 8f
         const val SEPARATOR = "  •  "
-        const val UNKNOWN_TITLE = "Unknown title"
         const val UNKNOWN_DURATION = "--:--"
 
 

@@ -169,7 +169,11 @@ class FolderPanel @JvmOverloads constructor(
         buildBreadcrumb()
 
         val empty = folders.isEmpty() && here.isEmpty()
-        emptyView.text = if (entries.isEmpty()) EMPTY_LIBRARY else EMPTY_FOLDER
+        emptyView.text = if (entries.isEmpty()) {
+            context.getString(R.string.state_empty_library)
+        } else {
+            context.getString(R.string.panel_empty_folder)
+        }
         emptyView.visibility = if (empty) View.VISIBLE else View.GONE
     }
 
@@ -243,14 +247,14 @@ class FolderPanel @JvmOverloads constructor(
                 }
                 isClickable = true
                 isFocusable = true
-                contentDescription = "Go to $label"
+                contentDescription = context.getString(R.string.panel_go_to, label)
                 setOnClickListener {
                     current = path
                     refresh()
                     listView.scrollToPosition(0)
                 }
             } else {
-                contentDescription = "$label, current folder"
+                contentDescription = context.getString(R.string.panel_current_folder, label)
             }
         }
 
@@ -284,7 +288,5 @@ class FolderPanel @JvmOverloads constructor(
 
     private companion object {
         const val CRUMB_TEXT_SP = 13f
-        const val EMPTY_LIBRARY = "No music on this phone yet"
-        const val EMPTY_FOLDER = "No music in this folder"
     }
 }

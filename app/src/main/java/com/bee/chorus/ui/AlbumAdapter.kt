@@ -135,11 +135,11 @@ class AlbumAdapter(
         }
 
         fun bind(a: Album) {
-            title.text = a.title.ifBlank { UNKNOWN_ALBUM }
+            title.text = a.title.ifBlank { itemView.context.getString(R.string.state_unknown_album) }
 
             // Only the parts that exist, so a year of 0 disappears instead of showing
             // "ABC • 0 • 20 tracks", and no separator is ever left dangling.
-            val detail = joinExisting(a.artist, yearText(a.year), trackCountText(a.trackCount))
+            val detail = joinExisting(a.artist, yearText(a.year), trackCountText(itemView.context, a.trackCount))
             subtitle.text = detail
             subtitle.visibility = if (detail.isEmpty()) View.GONE else View.VISIBLE
 
@@ -150,10 +150,9 @@ class AlbumAdapter(
          *  album's art as the stand-in. Same row shape as an album, by design. */
         fun bindArtist(row: ArtistRow) {
             title.text = row.name
-            subtitle.text = when (row.albumCount) {
-                1 -> "1 album"
-                else -> "${row.albumCount} albums"
-            }
+            subtitle.text = itemView.context.resources.getQuantityString(
+                R.plurals.panel_album_count, row.albumCount, row.albumCount
+            )
             subtitle.visibility = View.VISIBLE
             Art.load(itemView.context, art, row.artAlbum.artUri, artPx, lowMem = true)
         }
@@ -178,7 +177,6 @@ class AlbumAdapter(
         const val ART_CORNER_DP = 10f
         const val GRID_CORNER_DP = 14f
         const val SEPARATOR = "  •  "
-        const val UNKNOWN_ALBUM = "Unknown album"
 
         /**
          * Joins only the non-empty parts with [SEPARATOR], so a missing year never
@@ -203,10 +201,9 @@ class AlbumAdapter(
         /** MediaStore.Audio.Media.YEAR is 0 (or junk) for plenty of files — omit it then. */
         fun yearText(year: Int): String = if (year > 0) year.toString() else ""
 
-        fun trackCountText(count: Int): String = when {
+        fun trackCountText(ctx: Context, count: Int): String = when {
             count <= 0 -> ""
-            count == 1 -> "1 track"
-            else -> "$count tracks"
+            else -> ctx.resources.getQuantityString(R.plurals.panel_track_count, count, count)
         }
 
         /**

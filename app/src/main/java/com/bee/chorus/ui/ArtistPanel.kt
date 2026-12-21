@@ -121,14 +121,14 @@ class ArtistPanel @JvmOverloads constructor(
             }
         }
         adapter.submitArtists(rows)
-        crumbs("Artists")
-        updateEmpty(rows.isEmpty(), "No artists in the library")
+        crumbs(context.getString(R.string.browse_artists))
+        updateEmpty(rows.isEmpty(), context.getString(R.string.panel_no_artists))
     }
 
     private fun showArtist(name: String) {
         currentArtist = name
         adapter.submit(allAlbums.filter { it.artist.equals(name, ignoreCase = true) })
-        crumbs("Artists", name)
+        crumbs(context.getString(R.string.browse_artists), name)
         updateEmpty(false, "")
     }
 
@@ -168,7 +168,7 @@ class ArtistPanel @JvmOverloads constructor(
                     }
                     isClickable = true
                     isFocusable = true
-                    contentDescription = "Go to $level"
+                    contentDescription = context.getString(R.string.panel_go_to, level)
                     setOnClickListener { goUp() }
                 }
             }

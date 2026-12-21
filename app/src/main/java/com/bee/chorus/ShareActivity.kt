@@ -111,7 +111,7 @@ class ShareActivity : AppCompatActivity() {
         } else {
             Toast.makeText(
                 this,
-                "Storage permission is needed to save shared files",
+                R.string.share_permission_needed,
                 Toast.LENGTH_LONG
             ).show()
             finish()
@@ -151,7 +151,7 @@ class ShareActivity : AppCompatActivity() {
     // ---------------------------------------------------------------- import
 
     private fun startImport(uris: List<Uri>) {
-        Toast.makeText(this, "Adding to Chorus…", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, R.string.share_adding, Toast.LENGTH_SHORT).show()
         val app = applicationContext
         io.execute {
             val ok = ArrayList<Track>(uris.size)
@@ -308,8 +308,8 @@ class ShareActivity : AppCompatActivity() {
         if (failed > 0) {
             Toast.makeText(
                 this,
-                if (tracks.isEmpty()) "Couldn't import that file"
-                else "$failed of the shared files couldn't be imported",
+                if (tracks.isEmpty()) getString(R.string.share_import_failed)
+                else getString(R.string.share_import_failed_count, failed),
                 Toast.LENGTH_LONG
             ).show()
         }
@@ -319,11 +319,11 @@ class ShareActivity : AppCompatActivity() {
         }
         Dialogs.builder(this)
             .setTitle(
-                if (tracks.size == 1) "Added “${tracks[0].title}”"
-                else "${tracks.size} tracks added"
+                if (tracks.size == 1) getString(R.string.share_added_one, tracks[0].title)
+                else getString(R.string.share_added_many, tracks.size)
             )
-            .setMessage("Saved to Music/$TARGET_DIR")
-            .setPositiveButton("Play now") { _, _ ->
+            .setMessage(getString(R.string.share_saved_to, TARGET_DIR))
+            .setPositiveButton(getString(R.string.action_play_now)) { _, _ ->
                 // Cold process: bind first — whenReady queues the action behind the
                 // controller's own async connection, so play lands when it is ready.
                 // Only the *play* paths bind: a plain "Close" must not spin up the
@@ -332,12 +332,12 @@ class ShareActivity : AppCompatActivity() {
                 PlayerHolder.playNow(tracks)
                 finish()
             }
-            .setNeutralButton("Add to queue") { _, _ ->
+            .setNeutralButton(getString(R.string.action_add_to_queue)) { _, _ ->
                 PlayerHolder.bind(applicationContext)
                 PlayerHolder.enqueue(tracks)
                 finish()
             }
-            .setNegativeButton("Close") { _, _ -> finish() }
+            .setNegativeButton(getString(R.string.action_close)) { _, _ -> finish() }
             .setOnDismissListener { if (!isFinishing) finish() }
             .chorusShow()
     }

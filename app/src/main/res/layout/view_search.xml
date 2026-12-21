@@ -17,7 +17,7 @@
         android:layout_marginTop="14dp"
         android:layout_marginEnd="16dp"
         android:background="?android:attr/editTextBackground"
-        android:hint="Search tracks, artists, albums"
+        android:hint="@string/layout_search_hint"
         android:imeOptions="actionSearch"
         android:importantForAutofill="no"
         android:inputType="text"
@@ -39,7 +39,7 @@
         android:layout_marginBottom="10dp"
         android:maxLines="1"
         android:singleLine="true"
-        android:text="0 results"
+        android:text="@string/layout_search_zero_results"
         android:textColor="?android:attr/textColorSecondary"
         android:textSize="12sp" />
 
