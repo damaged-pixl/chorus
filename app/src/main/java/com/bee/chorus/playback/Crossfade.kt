@@ -151,19 +151,24 @@ class Crossfade(
 
         // Volume ramp: ~24 steps over the window keeps the fade smooth without a
         // dedicated animation clock. Each step is one volume write per player.
+        // Equal-power (cos/sin), not linear: perceived loudness follows the sum of
+        // powers, and a linear ramp dips to -3 dB mid-fade — audible as "quiet, then
+        // the next song gets louder". cos²+sin² = 1 keeps the level flat; it also
+        // means a late arm (≤1 ticker period) still hands over within ~2% of unity,
+        // so the takeover's volume=1 is not a jump.
         val steps = 24
         val stepMs = fade / steps
         var i = 0
-        val run = Runnable { /* replaced below */ }
         val loop = object : Runnable {
             override fun run() {
                 if (!fading) return
                 i++
                 elapsedMs = (i * stepMs).coerceAtMost(fadeMs)
                 val t = elapsedMs.toFloat() / fadeMs
-                hostVolume = 1f - t
+                val angle = t * (Math.PI.toFloat() / 2f)
+                hostVolume = kotlin.math.cos(angle)
                 host.volume = hostVolume
-                shadow?.volume = t
+                shadow?.volume = kotlin.math.sin(angle)
                 if (i < steps) handler.postDelayed(this, stepMs)
             }
         }
