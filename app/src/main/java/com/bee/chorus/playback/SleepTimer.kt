@@ -101,6 +101,7 @@ object SleepTimer {
             mode = Mode.COUNTDOWN
             endTimeMs = SystemClock.elapsedRealtime() + remaining
             main.postDelayed(expire, remaining)
+            scheduleFade()
             if (listeners.isNotEmpty()) ensureTick()
             notifyListeners()
             return
@@ -120,6 +121,7 @@ object SleepTimer {
         endTimeMs = SystemClock.elapsedRealtime() + minutes * 60_000L
         // The one callback that matters, watched or not: pause exactly at zero.
         main.postDelayed(expire, remainingMs())
+        scheduleFade()
         // The 1 Hz refresh only exists to redraw a visible countdown.
         if (listeners.isNotEmpty()) ensureTick()
         // Wall-clock, so the deadline still means something after process death.
@@ -173,7 +175,10 @@ object SleepTimer {
         main.removeCallbacks(tick)
         main.removeCallbacks(expire)
         main.removeCallbacks(fire)
+        main.removeCallbacks(fadeStarter)
+        main.removeCallbacks(fadeRamp)
         tickScheduled = false
+        stopFade()
         if (mode == Mode.END_OF_TRACK) PlayerHolder.removePlayerListener(playerListener)
         armedMediaId = null
         nextFireAt = 0L
@@ -252,6 +257,75 @@ object SleepTimer {
         mode = Mode.OFF
         clearPersisted()
         notifyListeners()
+    }
+
+    // ---- sleep fade-out ----
+
+    /**
+     * A countdown ends by gliding the volume down over its last seconds instead of
+     * cutting the music mid-note. Skipped entirely while a crossfade owns the player's
+     * volume ([Crossfade.anyFading]) — the deadline still pauses exactly on time, just
+     * without the glide — and aborted on any track change or seek-out, which fall back
+     * to the plain deadline pause. The fade is garnish; [expire] is the guarantee.
+     */
+    private const val FADE_MS = 10_000L
+    private const val FADE_STEP_MS = 250L
+    private var sleepFading = false
+
+    /** The item the glide started on; a different current item aborts it. */
+    private var fadeMediaId: String? = null
+
+    /** Post the glide's start for [FADE_MS] before the deadline. */
+    private fun scheduleFade() {
+        if (mode != Mode.COUNTDOWN) return
+        val left = remainingMs()
+        if (left <= FADE_MS) maybeStartFade()
+        else main.postDelayed(fadeStarter, left - FADE_MS)
+    }
+
+    private val fadeStarter = Runnable { maybeStartFade() }
+
+    private fun maybeStartFade() {
+        if (mode != Mode.COUNTDOWN) return
+        if (remainingMs() <= 0L) return          // expire is already due
+        if (Crossfade.anyFading) return          // a crossfade owns the volume; pause hard
+        val p = PlayerHolder.player ?: return
+        if (!p.isPlaying) return
+        sleepFading = true
+        fadeMediaId = p.currentMediaItem?.mediaId
+        main.postDelayed(fadeRamp, FADE_STEP_MS)
+    }
+
+    // Explicit Runnable type: the lambda re-posts itself, which Kotlin cannot infer.
+    private val fadeRamp = object : Runnable {
+        override fun run() {
+            if (!sleepFading) return
+            if (mode != Mode.COUNTDOWN) { stopFade(); return }
+            val p = PlayerHolder.player ?: run { stopFade(); return }
+            if (p.currentMediaItem?.mediaId != fadeMediaId) { stopFade(); return }
+            val left = remainingMs()
+            if (left > FADE_MS) {
+                // The deadline moved out from under us (a seek backwards): give up the
+                // glide and book a new start for the new deadline.
+                stopFade()
+                main.postDelayed(fadeStarter, (left - FADE_MS).coerceAtLeast(FADE_STEP_MS))
+                return
+            }
+            p.volume = (left.toFloat() / FADE_MS).coerceIn(0f, 1f)
+            if (left <= 0L) {
+                expireCountdown()   // pause first, so full volume is never heard again
+                p.volume = 1f
+                return
+            }
+            main.postDelayed(this, FADE_STEP_MS)
+        }
+    }
+
+    /** Abort the glide and put the player's volume back where others expect it. */
+    private fun stopFade() {
+        sleepFading = false
+        fadeMediaId = null
+        PlayerHolder.player?.takeIf { it.volume < 1f }?.volume = 1f
     }
 
     // ---- end of track ----

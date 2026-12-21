@@ -188,6 +188,10 @@ class MainActivity : AppCompatActivity() {
         // Cycle mode changes the theme, so it must be applied before any inflation.
         cycle = Settings.isCycleMode(this)
         CycleMode.applyTheme(this, cycle)
+        // Both sort bars highlight from these before the first submit, so read the
+        // persisted choices here — a field initialiser has no Context to read with.
+        sortMode = Settings.trackSort(this)
+        albumSort = Settings.albumSort(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
@@ -381,6 +385,7 @@ class MainActivity : AppCompatActivity() {
     private fun setAlbumSort(mode: Int) {
         if (mode == albumSort) return
         albumSort = mode
+        Settings.setAlbumSort(this, mode)
         applyAlbumSort()
     }
 
@@ -431,6 +436,7 @@ class MainActivity : AppCompatActivity() {
     private fun setSort(mode: Int) {
         if (mode == sortMode) return
         sortMode = mode
+        Settings.setTrackSort(this, mode)
         applySort()
     }
 

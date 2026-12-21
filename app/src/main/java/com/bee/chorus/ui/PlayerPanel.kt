@@ -143,6 +143,8 @@ class PlayerPanel @JvmOverloads constructor(
     private var lastLyricsOn: Boolean? = null
     private var lyricsOpen = false
     private var lyricsKey: String? = null
+    // Tap-toggle on the total label: false shows the track's length, true what is left.
+    private var showRemaining = false
     private var measuredSide = -1
 
     // Held as a property so the *same* instance can be handed back to removePlayerListener,
@@ -221,6 +223,11 @@ class PlayerPanel @JvmOverloads constructor(
         styleModes()
         wireSeekBar()
         wireButtons()
+        // Tap the total to flip it between the track's length and what is left of it.
+        totalView.setOnClickListener {
+            showRemaining = !showRemaining
+            lastPlayer?.let { renderProgress(it) }
+        }
         setMarquee(titleView)
         renderLyricsToggle()
         renderSpeed(PlayerHolder.speed())
@@ -595,7 +602,13 @@ class PlayerPanel @JvmOverloads constructor(
                 elapsedView.text = formatTime(player.currentPosition)
             }
             // The duration only changes on a track change; not every tick's business.
-            val total = formatTime(duration)
+            // The tap-toggle swaps the label to a countdown of what is left.
+            val total = if (showRemaining) {
+                "-" + formatTime((duration - player.currentPosition).coerceAtLeast(0L))
+            } else formatTime(duration)
+            totalView.contentDescription =
+                if (showRemaining) "Time remaining, tap to show track length"
+                else "Track length, tap to show time remaining"
             if (totalView.text != total) totalView.text = total
         } else {
             if (seekBar.max != 0) seekBar.max = 0

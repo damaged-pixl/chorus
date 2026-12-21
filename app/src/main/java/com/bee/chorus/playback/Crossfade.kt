@@ -147,6 +147,7 @@ class Crossfade(
         shadow = sp
         shadowGain = ownGain
         fading = true
+        anyFading = true
         // The ramp's length is the time actually left, not the configured fade: the
         // arm ticker can wake up to half a second after the fade point, and a ramp
         // sized for the full window would then be truncated at the natural
@@ -215,6 +216,7 @@ class Crossfade(
         tick?.let { handler.removeCallbacks(it) }
         tick = null
         fading = false
+        anyFading = false
     }
 
     private fun releaseShadow() {
@@ -230,6 +232,18 @@ class Crossfade(
         host = null
         releaseShadow()
         gainIo.shutdownNow()
+    }
+
+    companion object {
+        /**
+         * True while any fade window is open. The sleep timer's volume glide reads this
+         * so the two ramps never fight over the same player volume; a process has one
+         * service and so one Crossfade, but the flag lives on the class because the
+         * reader ([SleepTimer]) has no path to the instance.
+         */
+        @Volatile
+        var anyFading = false
+            private set
     }
 
     private object DaemonThreadFactory : ThreadFactory {

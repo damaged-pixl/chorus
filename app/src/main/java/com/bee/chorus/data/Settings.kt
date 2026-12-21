@@ -209,6 +209,28 @@ object Settings {
         prefs(ctx).edit().putBoolean(KEY_RESTORE_ON_BOOT, on).apply()
     }
 
+    // ------------------------------------------------------------------ library sort
+
+    // Which way the Tracks and Albums tabs sort. Stored as the same ints the Activity's
+    // constants use; a hand-edited value outside 0..3 falls back to the tab's default
+    // (title for tracks, artist for albums) rather than crashing the sort bar's lookup.
+    private const val KEY_TRACK_SORT = "track_sort"
+    private const val KEY_ALBUM_SORT = "album_sort"
+
+    /** The Tracks tab's persisted sort order (0 title, 1 plays, 2 recent, 3 added). */
+    fun trackSort(ctx: Context): Int = prefs(ctx).getInt(KEY_TRACK_SORT, 0).coerceIn(0, 3)
+
+    fun setTrackSort(ctx: Context, mode: Int) {
+        prefs(ctx).edit().putInt(KEY_TRACK_SORT, mode).apply()
+    }
+
+    /** The Albums tab's persisted sort order (0 title, 1 artist, 2 year, 3 added). */
+    fun albumSort(ctx: Context): Int = prefs(ctx).getInt(KEY_ALBUM_SORT, 1).coerceIn(0, 3)
+
+    fun setAlbumSort(ctx: Context, mode: Int) {
+        prefs(ctx).edit().putInt(KEY_ALBUM_SORT, mode).apply()
+    }
+
     // ------------------------------------------------------------------ default shuffle
 
     /** True when every session starts with shuffle on. */
