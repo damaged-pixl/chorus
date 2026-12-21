@@ -68,10 +68,25 @@ class AlbumAdapter(
         notifyDataSetChanged()
     }
 
+    /**
+     * Grid rendering for the Albums tab: album rows inflate [R.layout.item_album_grid]
+     * (large square art, title beneath) instead of the 64dp row. The artist list keeps
+     * the row shape, and rows remain the fallback whenever artist rows are showing.
+     * Set once before the first [submit]; MainActivity's instance is the only grid.
+     */
+    var gridMode: Boolean = false
+
     override fun getItemCount(): Int = if (artists.isNotEmpty()) artists.size else items.size
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH =
-        VH(LayoutInflater.from(parent.context).inflate(R.layout.item_album, parent, false))
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
+        val grid = viewType == VIEW_TYPE_GRID
+        return VH(
+            LayoutInflater.from(parent.context)
+                .inflate(if (grid) R.layout.item_album_grid else R.layout.item_album, parent, false),
+            artPx = if (grid) GRID_ART_PX else ART_PX,
+            cornerDp = if (grid) GRID_CORNER_DP else ART_CORNER_DP
+        )
+    }
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         // Two row shapes over one layout: an artist (when submitArtists was last used)
@@ -80,7 +95,7 @@ class AlbumAdapter(
         else items.getOrNull(position)?.let { holder.bind(it) }
     }
 
-    inner class VH(view: View) : RecyclerView.ViewHolder(view) {
+    inner class VH(view: View, private val artPx: Int, private val cornerDp: Float) : RecyclerView.ViewHolder(view) {
         private val art: ImageView = view.findViewById(R.id.art)
         private val title: TextView = view.findViewById(R.id.title)
         private val subtitle: TextView = view.findViewById(R.id.subtitle)
@@ -89,7 +104,7 @@ class AlbumAdapter(
             // Why in code, not a drawable resource: the row owns its own corner radius,
             // and a GradientDrawable is both the tinted placeholder and the outline
             // source that lets clipToOutline round the bitmap Art hands us.
-            art.background = roundedSurface(view.context, ART_CORNER_DP)
+            art.background = roundedSurface(view.context, cornerDp)
             art.clipToOutline = true
 
             // Set once: resolves its own position at click time, so no re-binding and
@@ -128,7 +143,7 @@ class AlbumAdapter(
             subtitle.text = detail
             subtitle.visibility = if (detail.isEmpty()) View.GONE else View.VISIBLE
 
-            Art.load(itemView.context, art, a.artUri, ART_PX, lowMem = true)
+            Art.load(itemView.context, art, a.artUri, artPx, lowMem = true)
         }
 
         /** Artist row: their name as the title, album count as the subtitle, first
@@ -140,20 +155,28 @@ class AlbumAdapter(
                 else -> "${row.albumCount} albums"
             }
             subtitle.visibility = View.VISIBLE
-            Art.load(itemView.context, art, row.artAlbum.artUri, ART_PX, lowMem = true)
+            Art.load(itemView.context, art, row.artAlbum.artUri, artPx, lowMem = true)
         }
     }
 
-    // Distinct view type: MainActivity shares one RecycledViewPool across the three
-    // main lists and the pool is keyed by view type only — see TrackAdapter.
-    override fun getItemViewType(position: Int) = VIEW_TYPE
+    // Distinct view types: MainActivity shares one RecyclerViewPool across the three
+    // main lists and the pool is keyed by view type only — see TrackAdapter. The grid
+    // cell gets its own type so the pool never recycles a grid tile into a row (or
+    // vice versa) with mismatched shapes.
+    override fun getItemViewType(position: Int): Int =
+        if (gridMode && artists.isEmpty()) VIEW_TYPE_GRID else VIEW_TYPE
 
     private companion object {
         const val VIEW_TYPE = 2
+        const val VIEW_TYPE_GRID = 5
         /** Decode target for the 64dp album thumbnail — enough for 3x screens without
          *  holding a near-full-resolution bitmap (the previous 256 was ~2x oversized). */
         const val ART_PX = 192
+        /** Decode target for the ~160dp grid tile: bounded like every list decode, big
+         *  enough to stay sharp on a 3x screen, never a full-size bitmap. */
+        const val GRID_ART_PX = 512
         const val ART_CORNER_DP = 10f
+        const val GRID_CORNER_DP = 14f
         const val SEPARATOR = "  •  "
         const val UNKNOWN_ALBUM = "Unknown album"
 

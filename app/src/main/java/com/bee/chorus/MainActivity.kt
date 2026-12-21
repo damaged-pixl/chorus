@@ -30,6 +30,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.media3.common.Player
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bee.chorus.data.Album
@@ -592,8 +593,11 @@ class MainActivity : AppCompatActivity() {
         findViewById<RecyclerView>(R.id.album_list).apply {
             setRecycledViewPool(sharedViewPool)
             setHasFixedSize(true)
-            layoutManager = LinearLayoutManager(this@MainActivity)
+            // Mainstream album grid: two columns of large square art, titles beneath.
+            // The artist panel keeps its own row-shaped list (own adapter instance).
+            layoutManager = GridLayoutManager(this@MainActivity, 2)
             adapter = albumAdapter
+            albumAdapter.gridMode = true
             Ui.fastItemAnimator(this)
             albumAdapter.onLongClick = { album -> albumOptionsDialog(album) }
         }

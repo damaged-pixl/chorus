@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Grid cell for one album on the Albums tab: large rounded art filling the column
+  (squared by SquareImageView), bold album title and the muted
+  "artist • year • N tracks" line beneath — the mainstream music-app look.
+
+  Same ids as item_album (@art/@title/@subtitle) so AlbumAdapter's one ViewHolder
+  binds both shapes; the artist list keeps the row layout. Rounding comes from
+  AlbumAdapter (shape + clipToOutline), as in the row. The missing-year rule is the
+  adapter's, never this layout's. Colours are theme attributes.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="?android:attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:paddingStart="7dp"
+    android:paddingEnd="7dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="10dp">
+
+    <com.bee.chorus.ui.SquareImageView
+        android:id="@+id/art"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scaleType="centerCrop"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:textColor="?android:attr/textColorPrimary" />
+
+    <TextView
+        android:id="@+id/subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:textSize="12sp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:textColor="?android:attr/textColorSecondary" />
+</LinearLayout>
