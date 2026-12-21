@@ -293,4 +293,11 @@ Chorus es software libre bajo la Licencia Pública General de GNU v3. Puedes lee
     <string name="main_licence_title">GNU General Public License v3</string>
     <string name="panel_genres">Géneros</string>
     <string name="panel_no_genres">No hay géneros en la biblioteca</string>
+    <string name="main_backup_title">Copia de seguridad y restauración</string>
+    <string name="main_backup_caption">Guarda o restaura tus ajustes y listas en un archivo</string>
+    <string name="main_backup_create">Guardar en un archivo</string>
+    <string name="main_backup_restore">Restaurar desde un archivo</string>
+    <string name="main_backup_saved">Copia guardada</string>
+    <string name="main_backup_read_failed">No se pudo leer ese archivo de copia</string>
+    <string name="main_restore_done">%1$d listas restauradas — reinicia Chorus para aplicar los ajustes</string>
 </resources>

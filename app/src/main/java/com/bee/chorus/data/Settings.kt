@@ -111,7 +111,33 @@ object Settings {
     }
 
     private fun prefs(ctx: Context): SharedPreferences =
+
         ctx.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+
+    // ------------------------------------------------------------------ backup
+
+    /** Every stored setting, as a JSON-friendly map for the backup file. */
+    fun exportAll(ctx: Context): Map<String, Any?> = prefs(ctx).all
+
+    /**
+     * Restore settings from a backup map. Keys the file has but this build does not are
+     * written anyway — they belong to the same SharedPreferences file, and a future
+     * version reads them back the same way this one writes them.
+     */
+    fun importAll(ctx: Context, values: Map<String, Any?>) {
+        val editor = prefs(ctx).edit()
+        for ((key, value) in values) {
+            when (value) {
+                is Boolean -> editor.putBoolean(key, value)
+                is Int -> editor.putInt(key, value)
+                is Long -> editor.putLong(key, value)
+                is Float -> editor.putFloat(key, value)
+                is String -> editor.putString(key, value)
+                is Set<*> -> editor.putStringSet(key, value.filterIsInstance<String>().toSet())
+            }
+        }
+        editor.apply()
+    }
 
     // ------------------------------------------------------------------ cycle mode
 

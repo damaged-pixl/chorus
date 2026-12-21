@@ -334,4 +334,11 @@ Sam Chorus to wolne oprogramowanie na licencji GNU General Public License v3. Li
     <string name="main_licence_title">GNU General Public License v3</string>
     <string name="panel_genres">Gatunki</string>
     <string name="panel_no_genres">Brak gatunków w bibliotece</string>
+    <string name="main_backup_title">Kopia zapasowa i przywracanie</string>
+    <string name="main_backup_caption">Zapisz lub przywróć swoje ustawienia i playlisty w pliku</string>
+    <string name="main_backup_create">Zapisz do pliku</string>
+    <string name="main_backup_restore">Przywróć z pliku</string>
+    <string name="main_backup_saved">Kopia zapasowa zapisana</string>
+    <string name="main_backup_read_failed">Nie można odczytać tego pliku kopii zapasowej</string>
+    <string name="main_restore_done">Przywrócono playlist: %1$d — uruchom ponownie Chorus, aby zastosować ustawienia</string>
 </resources>

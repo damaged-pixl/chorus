@@ -41,6 +41,8 @@ import com.bee.chorus.data.M3u
 import com.bee.chorus.data.PlaylistStore
 import com.bee.chorus.data.Settings
 import com.bee.chorus.data.Track
+import org.json.JSONArray
+import org.json.JSONObject
 import com.bee.chorus.playback.EqualiserCaps
 import com.bee.chorus.playback.PlayerHolder
 import android.graphics.Bitmap
@@ -93,6 +95,18 @@ class MainActivity : AppCompatActivity() {
     private val importLauncher =
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri != null) importPlaylist(uri)
+        }
+
+    // SAF pickers for the settings/playlists backup. Same discipline as the M3U
+    // pair above: the only file touched is the one the user picked or created.
+    private val backupLauncher =
+        registerForActivityResult(ActivityResultContracts.CreateDocument(JSON_MIME)) { uri ->
+            if (uri != null) writeBackup(uri)
+        }
+
+    private val restoreLauncher =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) readBackup(uri)
         }
 
     /** (playlist id, name) waiting while the export location picker is open. */
@@ -1138,8 +1152,125 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** Pick an .m3u/.m3u8 to import (ACTION_OPEN_DOCUMENT), then parse it. */
-    private fun startImport() {
+    // ---------------------------------------------------------------- backup
+
+    /** Offer the backup choice: write the file, or read one back. */
+    private fun backupDialog() {
+        val options = arrayOf(
+            getString(R.string.main_backup_create),
+            getString(R.string.main_backup_restore)
+        )
+        Dialogs.builder(this)
+            .setTitle(R.string.main_backup_title)
+            .setItems(options) { _, which ->
+                if (which == 0) {
+                    // Plain settings/preferences JSON, not a playlist document.
+                    backupLauncher.launch("chorus-backup.json")
+                } else {
+                    restoreLauncher.launch(arrayOf(JSON_MIME, "text/*", "*/*"))
+                }
+            }
+            .setNegativeButton(R.string.action_cancel, null)
+            .chorusShow()
+    }
+
+    /** Write the whole app state the user cares about to the document they created. */
+    private fun writeBackup(uri: Uri) {
+        runIo {
+            val settings = JSONObject()
+            for ((key, value) in Settings.exportAll(this)) settings.put(key, JSONObject.wrap(value))
+            val playlists = JSONArray()
+            for ((id, name) in store.listPlaylists()) {
+                playlists.put(
+                    JSONObject().put("name", name).put("tracks", JSONArray(store.trackIdsIn(id)))
+                )
+            }
+            val json = JSONObject()
+                .put("settings", settings)
+                .put("playlists", playlists)
+                .put("favourites", JSONArray(store.favouriteIds()))
+            val ok = try {
+                // "wt" truncates: re-backing-up over an existing file must not append.
+                contentResolver.openOutputStream(uri, "wt")?.use { out ->
+                    out.write(json.toString(2).toByteArray(Charsets.UTF_8))
+                } != null
+            } catch (e: Exception) {
+                false
+            }
+            runOnUiThread {
+                Toast.makeText(
+                    this,
+                    if (ok) R.string.main_backup_saved else R.string.main_playlist_read_failed,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }
+
+    /**
+     * Read a backup back: settings first (they apply on next start), then playlists —
+     * same-name playlists get their track lists replaced, new ones are created — then
+     * favourites. Track ids are MediaStore ids; anything not on this phone just does
+     * not resolve, the way an imported playlist behaves.
+     */
+    private fun readBackup(uri: Uri) {
+        runIo {
+            val root = try {
+                contentResolver.openInputStream(uri)?.use {
+                    JSONObject(it.readBytes().toString(Charsets.UTF_8))
+                }
+            } catch (e: Exception) {
+                null
+            }
+            if (root == null) {
+                runOnUiThread {
+                    Toast.makeText(this, R.string.main_backup_read_failed, Toast.LENGTH_SHORT)
+                        .show()
+                }
+                return@runIo
+            }
+
+            // Settings: every key the file carries, written straight through.
+            root.optJSONObject("settings")?.let { s ->
+                val values = HashMap<String, Any?>()
+                for (key in s.keys()) values[key] = s.opt(key)
+                Settings.importAll(this, values)
+            }
+
+            var restored = 0
+            val byName = store.listPlaylists().associate {
+                it.second.trim().lowercase() to it.first
+            }
+            val playlists = root.optJSONArray("playlists") ?: JSONArray()
+            for (i in 0 until playlists.length()) {
+                val p = playlists.optJSONObject(i) ?: continue
+                val name = p.optString("name").trim()
+                if (name.isEmpty()) continue
+                val ids = ArrayList<Long>()
+                val tracks = p.optJSONArray("tracks") ?: JSONArray()
+                for (j in 0 until tracks.length()) ids.add(tracks.optLong(j))
+                val existing = byName[name.lowercase()]
+                if (existing != null) {
+                    store.replaceTracks(existing, ids)
+                } else {
+                    store.createPlaylist(name)?.let { store.addTracks(it, ids) } ?: continue
+                }
+                restored++
+            }
+            val favourites = root.optJSONArray("favourites") ?: JSONArray()
+            for (i in 0 until favourites.length()) {
+                store.setFavourite(favourites.optLong(i), true)
+            }
+
+            runOnUiThread {
+                Toast.makeText(
+                    this, getString(R.string.main_restore_done, restored), Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }
+
+    /** Pick an .m3u/.m3u8 to import (ACTION_OPEN_DOCUMENT), then parse it. */    private fun startImport() {
         importLauncher.launch(IMPORT_MIME)
     }
 
@@ -1591,6 +1722,10 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, R.string.main_rescanning, Toast.LENGTH_SHORT).show()
         }
 
+        // Backup and restore: one JSON file the user picks, holding settings, playlists
+        // and favourites (see writeBackup/readBackup).
+        findViewById<View>(R.id.settings_backup).setOnClickListener { backupDialog() }
+
         // About: what the app is, what it is built on, and the licence it ships under.
         findViewById<View>(R.id.settings_about).setOnClickListener { showAbout() }
     }
@@ -1861,6 +1996,7 @@ class MainActivity : AppCompatActivity() {
 
         /** How Android classifies .m3u/.m3u8 — export document type and import filter. */
         const val M3U_MIME = "audio/x-mpegurl"
+        const val JSON_MIME = "application/json"
 
         /** Import picker filter: the m3u types plus what file managers actually report. */
         val IMPORT_MIME = arrayOf(

@@ -340,4 +340,11 @@ Chorus воспроизводит только музыку, хранящуюс�
     <string name="main_licence_title">GNU General Public License v3</string>
     <string name="panel_genres">Жанры</string>
     <string name="panel_no_genres">В библиотеке нет жанров</string>
+    <string name="main_backup_title">Резервная копия и восстановление</string>
+    <string name="main_backup_caption">Сохраните или восстановите настройки и плейлисты в файл</string>
+    <string name="main_backup_create">Сохранить в файл</string>
+    <string name="main_backup_restore">Восстановить из файла</string>
+    <string name="main_backup_saved">Резервная копия сохранена</string>
+    <string name="main_backup_read_failed">Не удалось прочитать этот файл резервной копии</string>
+    <string name="main_restore_done">Восстановлено плейлистов: %1$d — перезапустите Chorus, чтобы применить настройки</string>
 </resources>

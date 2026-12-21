@@ -57,4 +57,14 @@
     <string name="main_rescanning">Rescanning music library</string>
     <string name="main_licence">Licence</string>
     <string name="main_licence_title">GNU General Public License v3</string>
+
+    <!-- Backup and restore (Setup tab): one JSON file holding settings, playlists and
+         favourites, picked with the system file picker. -->
+    <string name="main_backup_title">Back up and restore</string>
+    <string name="main_backup_caption">Save or restore your settings and playlists in a file</string>
+    <string name="main_backup_create">Back up to a file</string>
+    <string name="main_backup_restore">Restore from a file</string>
+    <string name="main_backup_saved">Backup saved</string>
+    <string name="main_backup_read_failed">Couldn\'t read that backup file</string>
+    <string name="main_restore_done">Restored %1$d playlists — restart Chorus to apply settings</string>
 </resources>

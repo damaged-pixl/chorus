@@ -245,4 +245,11 @@ Chorus zelf is vrije software onder de GNU General Public License v3. Je kunt de
     <string name="main_licence_title">GNU General Public License v3</string>
     <string name="panel_genres">Genres</string>
     <string name="panel_no_genres">Geen genres in de bibliotheek</string>
+    <string name="main_backup_title">Back-up maken en herstellen</string>
+    <string name="main_backup_caption">Sla je instellingen en afspeellijsten op in een bestand of herstel ze</string>
+    <string name="main_backup_create">Back-up maken in een bestand</string>
+    <string name="main_backup_restore">Herstellen uit een bestand</string>
+    <string name="main_backup_saved">Back-up opgeslagen</string>
+    <string name="main_backup_read_failed">Kan dat back-upbestand niet lezen</string>
+    <string name="main_restore_done">%1$d afspeellijsten hersteld — herstart Chorus om instellingen toe te passen</string>
 </resources>

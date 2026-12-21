@@ -283,4 +283,11 @@ Chorus stessa è software libero sotto la GNU General Public License v3. Puoi le
     <string name="main_licence_title">GNU General Public License v3</string>
     <string name="panel_genres">Generi</string>
     <string name="panel_no_genres">Nessun genere nella libreria</string>
+    <string name="main_backup_title">Backup e ripristino</string>
+    <string name="main_backup_caption">Salva o ripristina le tue impostazioni e playlist in un file</string>
+    <string name="main_backup_create">Salva in un file</string>
+    <string name="main_backup_restore">Ripristina da un file</string>
+    <string name="main_backup_saved">Backup salvato</string>
+    <string name="main_backup_read_failed">Impossibile leggere quel file di backup</string>
+    <string name="main_restore_done">%1$d playlist ripristinate — riavvia Chorus per applicare le impostazioni</string>
 </resources>
