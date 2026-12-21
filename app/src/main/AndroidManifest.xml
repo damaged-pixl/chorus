@@ -77,10 +77,17 @@
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
                 <action android:name="androidx.media3.session.MediaSessionService" />
                 <action android:name="android.media.browse.MediaBrowserService" />
             </intent-filter>
         </service>
+
+        <!-- Android Auto: the descriptor tells the car this app offers media, and the
+             MediaLibraryService action above is what the car browses through. -->
+        <meta-data
+            android:name="com.google.android.gms.car.application"
+            android:resource="@xml/automotive_app_desc" />
 
         <!-- Home-screen mini player. Not exported: the launcher's widget host reaches it
              through the system, and its transport buttons are explicit intents to itself.

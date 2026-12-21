@@ -13,14 +13,18 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.common.util.Util
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.session.LibraryResult
+import androidx.media3.session.MediaLibraryService
 import androidx.media3.session.MediaSession
-import androidx.media3.session.MediaSessionService
 import com.bee.chorus.PlayerActivity
 import com.bee.chorus.data.Library
 import com.bee.chorus.data.PlaylistStore
 import com.bee.chorus.data.Settings
 import com.bee.chorus.data.Track
 import com.bee.chorus.widget.ChorusWidget
+import com.google.common.collect.ImmutableList
+import com.google.common.util.concurrent.ListenableFuture
+import com.google.common.util.concurrent.SettableFuture
 import java.util.concurrent.Executors
 import java.util.concurrent.ThreadFactory
 
@@ -43,8 +47,15 @@ import java.util.concurrent.ThreadFactory
  * that. Optional crossfade ([Crossfade]) also never swaps this player: a shadow player
  * carries the incoming track during the fade, and this player seeks into it at the
  * natural transition, so the session, the queue and every consumer stay coherent.
+ *
+ * Android Auto: the service is a [MediaLibraryService], so the car (and any
+ * MediaLibrarySession client) browses [BrowseTree] — Albums / Artists / Playlists —
+ * and tapping a track queues its whole container ([MediaLibrarySession.Callback]
+ * below), so Next, crossfade and queue persistence work from the car exactly as they
+ * do from the app. Browsing and queue expansion run on [browseIo], never the main
+ * looper; MediaStore queries must not block playback.
  */
-class PlaybackService : MediaSessionService() {
+class PlaybackService : MediaLibraryService() {
 
     private var mediaSession: MediaSession? = null
 
@@ -67,6 +78,122 @@ class PlaybackService : MediaSessionService() {
 
     /** Own store instance over the app context; the service outlives any Activity. */
     private val statsStore by lazy { PlaylistStore(applicationContext) }
+
+    /** Browse/queue-resolution work for [libraryCallback]; BrowseTree touches MediaStore. */
+    private val browseIo = Executors.newSingleThreadExecutor { r ->
+        Thread(r, "chorus-browse").apply { isDaemon = true }
+    }
+
+    /** Run [block] on [browseIo]; MediaStore queries must stay off the playback looper. */
+    private fun <T> browse(block: () -> T): ListenableFuture<T> {
+        val future = SettableFuture.create<T>()
+        browseIo.execute {
+            try {
+                future.set(block())
+            } catch (t: Throwable) {
+                future.setException(t)
+            }
+        }
+        return future
+    }
+
+    /**
+     * The library half of the session: what Android Auto browses, and how a car tap
+     * becomes a queue. All data work goes through [browse]; the callbacks themselves
+     * only wrap results. [onSetMediaItems] is the one piece of playback logic: when the
+     * tapped item is one of ours (see [BrowseTree.isOurs]) it expands to the tapped
+     * track's container — the whole album, artist, playlist or search result, starting
+     * at the tapped track — so the car gets Next and crossfade, not a one-track queue.
+     * Anything else (the app's own controller, voice requests with plain URIs) takes
+     * the session default untouched.
+     */
+    private val libraryCallback = object : MediaLibrarySession.Callback {
+
+        override fun onGetLibraryRoot(
+            session: MediaLibraryService.MediaLibrarySession,
+            browser: MediaSession.ControllerInfo,
+            params: MediaLibraryService.LibraryParams?,
+        ): ListenableFuture<LibraryResult<MediaItem>> = browse {
+            LibraryResult.ofItem(browseTree.rootNode(), params)
+        }
+
+        override fun onGetChildren(
+            session: MediaLibraryService.MediaLibrarySession,
+            browser: MediaSession.ControllerInfo,
+            parentId: String,
+            page: Int,
+            pageSize: Int,
+            params: MediaLibraryService.LibraryParams?,
+        ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> = browse {
+            LibraryResult.ofItemList(browseTree.children(parentId), params)
+        }
+
+        override fun onGetItem(
+            session: MediaLibraryService.MediaLibrarySession,
+            browser: MediaSession.ControllerInfo,
+            mediaId: String,
+        ): ListenableFuture<LibraryResult<MediaItem>> = browse {
+            val item = browseTree.itemFor(mediaId)
+                ?: return@browse LibraryResult.ofError<MediaItem>(LibraryResult.RESULT_ERROR_BAD_VALUE)
+            LibraryResult.ofItem(item, null)
+        }
+
+        override fun onSearch(
+            session: MediaLibraryService.MediaLibrarySession,
+            browser: MediaSession.ControllerInfo,
+            query: String,
+            params: MediaLibraryService.LibraryParams?,
+        ): ListenableFuture<LibraryResult<Void>> = browse {
+            // Results are delivered through onGetSearchResult; this only says "saw it".
+            LibraryResult.ofVoid(params)
+        }
+
+        override fun onGetSearchResult(
+            session: MediaLibraryService.MediaLibrarySession,
+            browser: MediaSession.ControllerInfo,
+            query: String,
+            page: Int,
+            pageSize: Int,
+            params: MediaLibraryService.LibraryParams?,
+        ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> = browse {
+            LibraryResult.ofItemList(browseTree.search(query), params)
+        }
+
+        override fun onSetMediaItems(
+            mediaSession: MediaSession,
+            controller: MediaSession.ControllerInfo,
+            mediaItems: MutableList<MediaItem>,
+            startIndex: Int,
+            startPositionMs: Long,
+        ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
+            val first = mediaItems.firstOrNull()
+            if (first == null || !browseTree.isOurs(first)) {
+                return super.onSetMediaItems(
+                    mediaSession, controller, mediaItems, startIndex, startPositionMs
+                )
+            }
+            return browse {
+                val queue = browseTree.queueFor(first)
+                when {
+                    queue != null -> {
+                        val (tracks, index) = queue
+                        MediaSession.MediaItemsWithStartPosition(
+                            tracks.map { it.asMediaItem() }, index, startPositionMs
+                        )
+                    }
+                    // A track we know by id but whose container emptied since it was
+                    // browsed (files deleted): play the tap itself when it still has a
+                    // URI, and only then give up.
+                    first.localConfiguration?.uri != null ->
+                        MediaSession.MediaItemsWithStartPosition(listOf(first), 0, startPositionMs)
+                    else -> throw IllegalArgumentException("Unresolvable item: ${first.mediaId}")
+                }
+            }
+        }
+    }
+
+    /** The browse tree; lazy because it shares [statsStore]'s SQLite handle. */
+    private val browseTree by lazy { BrowseTree(applicationContext, statsStore) }
 
     /**
      * ReplayGain factor handed to the audio sink's GainProcessor. Written from the IO
@@ -192,7 +319,7 @@ class PlaybackService : MediaSessionService() {
             }
         })
 
-        mediaSession = MediaSession.Builder(this, player)
+        mediaSession = MediaLibrarySession.Builder(this, player, libraryCallback)
             .setSessionActivity(sessionActivityIntent())
             .build()
 
@@ -439,8 +566,8 @@ class PlaybackService : MediaSessionService() {
             )!!
         }
 
-    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? =
-        mediaSession
+    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? =
+        mediaSession as MediaLibrarySession?
 
     override fun onTaskRemoved(rootIntent: android.content.Intent?) {
         // Stop the service if it isn't playing and the task was swiped away.
@@ -481,6 +608,7 @@ class PlaybackService : MediaSessionService() {
         // shutdownNow, not shutdown: a write already queued must not outlive the store
         // it is about to use.
         statsIo.shutdownNow()
+        browseIo.shutdownNow()
         // Only reachable from a service that recorded at least one play, but close() on a
         // never-opened SQLiteOpenHelper is a no-op, so this needs no guard.
         statsStore.close()

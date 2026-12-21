@@ -31,4 +31,9 @@ Chorus itself is free software under the GNU General Public License v3. You can 
 
     <!-- Shown if the licence text cannot be read from res/raw. -->
     <string name="about_licence_missing">The licence text could not be read from this build.</string>
+
+    <!-- The Android Auto browse tree's group nodes (BrowseTree.kt). -->
+    <string name="browse_albums">Albums</string>
+    <string name="browse_artists">Artists</string>
+    <string name="browse_playlists">Playlists</string>
 </resources>
