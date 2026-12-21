@@ -21,7 +21,11 @@ data class Track(
     // Absolute file path from MediaStore's DATA column. Playback still goes through the
     // content:// URI ([uri]); the path is kept only for the folder browser and M3U
     // import/export, which need to know (and match) where a file actually lives.
-    val path: String
+    val path: String,
+    // MediaStore's genre for the file, attached after the scan ([LibraryReader.applyGenres]
+    // reads the genres tables, which work on every supported release — the Media table
+    // only carries the GENRE column from API 30). Empty when the file has none.
+    var genre: String = ""
 ) : Parcelable {
     val uri: Uri get() = ContentUris.withAppendedId(Library.TRACKS_URI, id)
     val albumArtUri: Uri get() = ContentUris.withAppendedId(Library.ALBUM_ART_URI, albumId)

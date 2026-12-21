@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- strings.xml -->
+    <string name="app_name">Chorus</string>
+    <string name="widget_description">Brano attuale con precedente, riproduci o pausa, e successivo</string>
+    <string name="about_text">Versione %1$s
+
+Chorus riproduce solo la musica salvata su questo telefono. Non ha il permesso di internet, nessuna analisi e nessuna pubblicità — non può chiamare casa nemmeno se volesse.
+
+Basata su AndroidX (core, appcompat, RecyclerView) e Media3, tutti sotto la licenza Apache 2.0. Anche Gradle e la libreria standard di Kotlin sono Apache 2.0.
+
+Chorus stessa è software libero sotto la GNU General Public License v3. Puoi leggere la licenza qui sotto, e il codice sorgente completo è nel repository.</string>
+    <string name="skip_back_desc">Torna indietro di %1$d secondi</string>
+    <string name="skip_forward_desc">Avanti di %1$d secondi</string>
+    <string name="settings_equaliser_title">Equalizzatore</string>
+    <string name="settings_equaliser_custom">Personalizzato</string>
+    <string name="settings_equaliser_unavailable">Non disponibile</string>
+    <string name="settings_equaliser_missing">L\'equalizzatore non è disponibile su questo dispositivo</string>
+    <string name="settings_skip_title">Distanza di salto</string>
+    <string name="settings_skip_value">%1$ds</string>
+    <string name="about_licence_missing">Non è stato possibile leggere il testo della licenza da questa build.</string>
+    <string name="browse_albums">Album</string>
+    <string name="browse_artists">Artisti</string>
+    <string name="browse_playlists">Playlist</string>
+
+    <string name="action_cancel">Annulla</string>
+    <string name="action_create">Crea</string>
+    <string name="action_save">Salva</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_rename">Rinomina</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_allow">Consenti</string>
+    <string name="action_not_now">Non ora</string>
+    <string name="action_off">Spento</string>
+    <string name="action_export">Esporta</string>
+    <string name="action_play_all">Riproduci tutto</string>
+    <string name="action_shuffle_all">Riproduci tutto in casuale</string>
+    <string name="action_shuffle">Casuale</string>
+    <string name="action_repeat">Ripeti</string>
+    <string name="action_clear_all">Cancella tutto</string>
+    <string name="action_move_up">Sposta su</string>
+    <string name="action_move_down">Sposta giù</string>
+    <string name="action_show_in_folder">Mostra nella cartella</string>
+    <string name="action_add_to_queue">Aggiungi alla coda</string>
+    <string name="action_play_now">Riproduci ora</string>
+    <string name="action_edit_tags">Modifica tag</string>
+    <string name="action_open_it">Aprilo</string>
+    <string name="action_add_again">Aggiungilo di nuovo</string>
+
+    <string name="state_nothing_playing">Niente in riproduzione</string>
+    <string name="state_unknown_title">Titolo sconosciuto</string>
+    <string name="state_unknown_artist">Artista sconosciuto</string>
+    <string name="state_unknown_album">Album sconosciuto</string>
+    <string name="state_empty_library">Ancora nessuna musica su questo telefono</string>
+    <string name="state_untitled_playlist">Playlist senza titolo</string>
+    <string name="state_favourite_tap_remove">Preferito, tocca per rimuovere</string>
+    <string name="state_not_favourite_tap_add">Non è un preferito, tocca per aggiungere</string>
+    <string name="state_not_a_favourite">Non è un preferito</string>
+
+    <string name="tab_tracks">Brani</string>
+    <string name="tab_albums">Album</string>
+    <string name="tab_folders">Cartelle</string>
+    <string name="tab_lists">Liste</string>
+    <string name="tab_search">Cerca</string>
+    <string name="tab_setup">Impostazioni</string>
+
+    <string name="list_favourites">Preferiti</string>
+    <string name="list_most_played">Più riprodotti</string>
+    <string name="list_recently_added">Aggiunti di recente</string>
+    <string name="list_recently_played">Riprodotti di recente</string>
+
+    <string name="settings_crossfade_title">Crossfade</string>
+    <string name="settings_replaygain_title">ReplayGain</string>
+
+    <string name="label_title">Titolo</string>
+    <string name="label_artist">Artista</string>
+    <string name="label_album">Album</string>
+    <string name="label_year">Anno</string>
+
+    <string name="desc_album_art">Copertina</string>
+    <string name="desc_previous_track">Brano precedente</string>
+    <string name="desc_play_pause">Riproduci o pausa</string>
+    <string name="desc_next_track">Brano successivo</string>
+    <string name="desc_play">Riproduci</string>
+    <string name="desc_pause">Pausa</string>
+
+    <!-- strings_layout.xml -->
+    <string name="layout_queue_empty_hint">Ancora niente in coda — tocca un brano per iniziare a riprodurre</string>
+    <string name="layout_player_zero_time">0:00</string>
+    <string name="layout_player_speed_default">1×</string>
+    <string name="layout_player_lyrics_hidden_desc">Testi nascosti, tocca per mostrare</string>
+    <string name="layout_player_queue_desc">Mostra la coda</string>
+    <string name="layout_player_shuffle_off_desc">Casuale spento, tocca per attivare</string>
+    <string name="layout_player_repeat_off_desc">Ripetizione disattivata, tocca per ripetere tutto</string>
+    <string name="layout_player_sleep_off_desc">Timer di spegnimento spento, tocca per impostare</string>
+
+    <string name="layout_settings_section_playback">Riproduzione</string>
+    <string name="layout_settings_replaygain_caption">Uniforma il volume dei brani con i tag</string>
+    <string name="layout_settings_equaliser_caption">Modella il suono con l\'equalizzatore del telefono</string>
+    <string name="layout_settings_crossfade_caption">Sovrapponi la fine di un brano al successivo</string>
+    <string name="layout_settings_resume_title">Riprendi da dove eri rimasto</string>
+    <string name="layout_settings_resume_caption">Riapri l\'app sullo stesso brano, nello stesso punto</string>
+    <string name="layout_settings_shuffle_title">Avvia in casuale</string>
+    <string name="layout_settings_shuffle_caption">Casuale attivo ogni volta che l\'app si avvia</string>
+    <string name="layout_settings_skip_caption">Di quanto saltano i pulsanti di salto</string>
+    <string name="layout_settings_connect_title">Riproduci alla connessione</string>
+    <string name="layout_settings_connect_caption">Avvia la riproduzione quando si collegano cuffie o Bluetooth</string>
+    <string name="layout_settings_boot_title">Ripristina la coda dopo il riavvio</string>
+    <string name="layout_settings_boot_caption">Rimetti la coda in pausa quando il telefono si riavvia</string>
+    <string name="layout_settings_section_library">Libreria</string>
+    <string name="layout_settings_rescan_title">Riscansiona musica</string>
+    <string name="layout_settings_rescan_caption">Rileggi la libreria musicale del telefono</string>
+    <string name="layout_settings_section_display">Schermo</string>
+    <string name="layout_settings_section_about">Info</string>
+    <string name="layout_settings_about_title">Versione e licenze</string>
+    <string name="layout_settings_about_caption">Cos\'è Chorus e su cosa è costruita</string>
+    <string name="layout_settings_about_summary">Chorus riproduce solo la musica salvata su questo telefono. Non ha il permesso di internet, nessuna analisi e nessuna pubblicità.</string>
+
+    <string name="layout_az">A–Z</string>
+    <string name="layout_new_playlist_button">+ Nuova playlist</string>
+    <string name="layout_import_playlist_button">Importa playlist</string>
+    <string name="layout_playlist_empty_hint">Ancora nessuna playlist — tocca ‘+ Nuova playlist’ per crearne una</string>
+    <string name="layout_jump_to_letter">Vai alla lettera</string>
+
+    <string name="layout_cycle_mode_title">Modalità ciclo</string>
+    <string name="layout_cycle_mode_caption">Pulsanti grandi, contrasto elevato</string>
+
+    <string name="layout_playlist_title">Playlist</string>
+    <string name="layout_playlist_zero_tracks">0 brani</string>
+
+    <string name="layout_search_hint">Cerca brani, artisti, album</string>
+    <string name="layout_search_zero_results">0 risultati</string>
+
+    <!-- strings_panels.xml -->
+    <string name="panel_clear_queue_title">Svuotare la coda?</string>
+    <string name="panel_clear_queue_message">Tutti i brani nella coda verranno rimossi.</string>
+    <string name="panel_remove_from_queue">Rimuovi dalla coda</string>
+    <string name="panel_queue_row_options">Opzioni riga coda</string>
+    <string name="panel_shuffle_on">Casuale attivo</string>
+    <string name="panel_repeat_all">Ripeti tutto</string>
+    <string name="panel_repeat_one">Ripeti uno</string>
+    <string name="panel_now_playing_paused">%1$s  —  %2$s  (in pausa)</string>
+
+    <string name="panel_no_playlist_selected">Nessuna playlist selezionata</string>
+    <string name="panel_untitled_playlist">Playlist</string>
+    <string name="panel_remove_from_playlist">Rimuovi dalla playlist</string>
+
+    <string name="panel_empty_folder">Nessuna musica in questa cartella</string>
+    <string name="panel_go_to">Vai a %1$s</string>
+    <string name="panel_current_folder">%1$s, cartella attuale</string>
+
+    <string name="panel_no_artists">Nessun artista nella libreria</string>
+
+    <string name="panel_no_matches">Nessuna corrispondenza — prova un\'altra parola</string>
+
+    <string name="panel_no_lyrics">Nessun testo per questo brano</string>
+    <string name="panel_looking_for_lyrics">Ricerca dei testi…</string>
+
+    <plurals name="panel_track_count">
+        <item quantity="one">%1$d brano</item>
+        <item quantity="many">%1$d brani</item>
+        <item quantity="other">%1$d brani</item>
+    </plurals>
+    <plurals name="panel_result_count">
+        <item quantity="one">%1$d risultato</item>
+        <item quantity="many">%1$d risultati</item>
+        <item quantity="other">%1$d risultati</item>
+    </plurals>
+    <plurals name="panel_album_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="many">%1$d album</item>
+        <item quantity="other">%1$d album</item>
+    </plurals>
+
+    <!-- strings_player.xml -->
+    <string name="player_shuffle_on_desc">Casuale attivo, tocca per disattivare</string>
+    <string name="player_shuffle_off_desc">Casuale spento, tocca per attivare</string>
+    <string name="player_repeat_all_desc">Ripete tutto, tocca per ripetere un solo brano</string>
+    <string name="player_repeat_one_desc">Ripete un brano, tocca per disattivare</string>
+    <string name="player_repeat_off_desc">Ripetizione disattivata, tocca per ripetere tutto</string>
+    <string name="player_no_favourite_desc">Nessun brano da aggiungere ai preferiti</string>
+
+    <string name="player_sleep_off_desc">Timer di spegnimento spento, tocca per impostare</string>
+    <string name="player_sleep_running_desc">Timer di spegnimento attivo, tocca per modificare o annullare</string>
+    <string name="player_sleep_end_desc">Spegnimento a fine brano, tocca per modificare o annullare</string>
+    <string name="player_sleep_title">Timer di spegnimento</string>
+    <string name="player_sleep_remaining">Timer di spegnimento — %1$s rimanenti</string>
+    <string name="player_sleep_cancel">Annulla timer di spegnimento</string>
+    <string name="player_sleep_minutes">%1$d minuti</string>
+    <string name="player_sleep_end_of_track">Fine brano</string>
+
+    <string name="player_lyrics_shown_desc">Testi mostrati, tocca per nascondere</string>
+    <string name="player_lyrics_hidden_desc">Testi nascosti, tocca per mostrare</string>
+    <string name="player_time_remaining_desc">Tempo rimanente, tocca per mostrare la durata del brano</string>
+    <string name="player_track_length_desc">Durata del brano, tocca per mostrare il tempo rimanente</string>
+    <string name="player_speed_desc">Velocità di riproduzione, %1$s, tocca per cambiare, tieni premuto per quella normale</string>
+    <string name="player_speed_value">%1$s×</string>
+    <string name="player_zero_time">0:00</string>
+
+    <string name="player_row_year">Anno %1$d</string>
+    <string name="player_row_track">Brano %1$d</string>
+    <string name="player_row_track_disc">Brano %1$d del disco %2$d</string>
+    <string name="player_row_length">Durata %1$s</string>
+    <string name="player_row_bitrate">%1$d kbps</string>
+    <string name="player_row_format">Formato %1$s</string>
+    <string name="player_row_size">Dimensione %1$s</string>
+    <string name="player_row_added">Aggiunto %1$s</string>
+    <string name="player_row_changed">Modificato %1$s</string>
+    <string name="player_unknown_location">Posizione sconosciuta</string>
+
+    <string name="player_size_gb">%1$s GB</string>
+    <string name="player_size_mb">%1$s MB</string>
+    <string name="player_size_kb">%1$s KB</string>
+    <string name="player_size_bytes">%1$d byte</string>
+
+    <string name="player_edit_tags_title">Modifica tag</string>
+    <string name="player_tag_cancelled">Modifica dei tag annullata</string>
+    <string name="player_tag_lost">Modifica dei tag persa — riprova</string>
+    <string name="player_tag_mp3_only">La modifica dei tag è supportata solo per i file MP3</string>
+    <string name="player_tags_updated">Tag aggiornati</string>
+    <string name="player_tag_update_failed">Impossibile aggiornare i tag</string>
+    <string name="player_tag_too_long">Nuovo valore troppo lungo per la scrittura sul posto</string>
+    <string name="player_file_missing">Quel file non è più nella libreria</string>
+
+    <string name="share_permission_needed">Serve il permesso di archiviazione per salvare i file condivisi</string>
+    <string name="share_adding">Aggiunta a Chorus…</string>
+    <string name="share_import_failed">Impossibile importare quel file</string>
+    <string name="share_import_failed_count">Impossibile importare %1$d dei file condivisi</string>
+    <string name="share_added_one">Aggiunto “%1$s”</string>
+    <string name="share_added_many">%1$d brani aggiunti</string>
+    <string name="share_saved_to">Salvato in Music/%1$s</string>
+
+    <!-- strings_main.xml -->
+    <string name="main_permission_title">Permesso necessario</string>
+    <string name="main_permission_message">Chorus legge i file audio già presenti su questo telefono. Non li carica mai da nessuna parte.</string>
+
+    <string name="main_new_playlist_title">Nuova playlist</string>
+    <string name="main_playlist_name_hint">Nome della playlist</string>
+    <string name="main_save_queue_title">Salva coda</string>
+    <string name="main_saved_playlist">Salvata “%1$s”</string>
+    <string name="main_rename_playlist_title">Rinomina playlist</string>
+    <string name="main_delete_playlist_title">Elimina playlist</string>
+    <string name="main_delete_playlist_message">\"%1$s\" verrà rimossa. I file musicali restano su questo telefono.</string>
+
+    <string name="main_album_detail">Dettaglio album</string>
+    <string name="main_add_to_playlist">Aggiungi alla playlist</string>
+    <string name="main_new_playlist_option">+ Nuova playlist</string>
+    <string name="main_sort_az">Ordina A–Z</string>
+    <string name="main_add_one_to">Aggiungi “%1$s” a</string>
+    <string name="main_add_many_to">Aggiungi %1$d brani a</string>
+    <string name="main_already_in">Già in %1$s</string>
+    <string name="main_no_tracks">Nessun brano da aggiungere</string>
+    <string name="main_added_one">Aggiunto alla playlist</string>
+    <string name="main_added_many">Aggiunti %1$d brani</string>
+    <string name="main_sorted">Ordinati %1$s</string>
+
+    <string name="main_exported">Esportato “%1$s”</string>
+    <string name="main_export_failed">Impossibile esportare “%1$s”</string>
+    <string name="main_playlist_read_failed">Impossibile leggere il file della playlist</string>
+    <string name="main_playlist_no_tracks">Nessun brano di quella playlist è su questo telefono</string>
+    <string name="main_import_track_one">1 brano</string>
+    <string name="main_import_track_many">%1$d brani</string>
+    <string name="main_import_updated">aggiornati</string>
+    <string name="main_import_added">aggiunti</string>
+    <string name="main_import_missed">, %1$d non trovati su questo telefono</string>
+    <string name="main_import_toast">“%1$s”: %2$s</string>
+
+    <string name="main_rg_off">Spento</string>
+    <string name="main_rg_track">Brano</string>
+    <string name="main_rg_album">Album</string>
+    <string name="main_rg_track_gain">Guadagno brano</string>
+    <string name="main_rg_album_gain">Guadagno album</string>
+
+    <string name="main_crossfade_seconds">%1$d s</string>
+    <string name="main_crossfade_2s">2 secondi</string>
+    <string name="main_crossfade_4s">4 secondi</string>
+    <string name="main_crossfade_6s">6 secondi</string>
+    <string name="main_crossfade_8s">8 secondi</string>
+    <string name="main_crossfade_10s">10 secondi</string>
+
+    <string name="main_rescanning">Nuova scansione della libreria musicale</string>
+    <string name="main_licence">Licenza</string>
+    <string name="main_licence_title">GNU General Public License v3</string>
+    <string name="panel_genres">Generi</string>
+    <string name="panel_no_genres">Nessun genere nella libreria</string>
+</resources>

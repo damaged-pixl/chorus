@@ -30,6 +30,10 @@
     <string name="panel_no_lyrics">No lyrics for this track</string>
     <string name="panel_looking_for_lyrics">Looking for lyrics…</string>
 
+    <!-- Genre browse (GenrePanel): the Albums tab's second door and its empty state. -->
+    <string name="panel_genres">Genres</string>
+    <string name="panel_no_genres">No genres in the library</string>
+
     <!-- Counts shared by the panels and adapters -->
     <plurals name="panel_track_count">
         <item quantity="one">%1$d track</item>

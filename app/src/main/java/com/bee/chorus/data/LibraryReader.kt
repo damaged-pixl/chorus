@@ -1,6 +1,7 @@
 package com.bee.chorus.data
 
 import android.content.ContentResolver
+import android.content.ContentUris
 import android.content.Context
 import android.database.Cursor
 import android.net.Uri
@@ -104,7 +105,41 @@ class LibraryReader(private val context: Context) {
         context.contentResolver.query(
             Library.TRACKS_URI, PROJECTION, SELECTION, null, ORDER
         )?.use { c -> readTracks(c, out) }
+        applyGenres(out)
         return out
+    }
+
+    /**
+     * Attach MediaStore's genre names to scanned tracks. The genres tables (one row per
+     * genre, then a members query) exist on every supported release, unlike the Media
+     * table's GENRE column, which only arrived in API 30. A track in several genres keeps
+     * the first genre read; `<unknown>` and blank names are skipped, not listed.
+     */
+    private fun applyGenres(tracks: List<Track>) {
+        if (tracks.isEmpty()) return
+        val byTrackId = HashMap<Long, String>()
+        context.contentResolver.query(
+            MediaStore.Audio.Genres.EXTERNAL_CONTENT_URI,
+            arrayOf(MediaStore.Audio.Genres._ID, MediaStore.Audio.Genres.NAME), null, null, null
+        )?.use { g ->
+            val idC = g.getColumnIndexOrThrow(MediaStore.Audio.Genres._ID)
+            val nameC = g.getColumnIndexOrThrow(MediaStore.Audio.Genres.NAME)
+            while (g.moveToNext()) {
+                val name = g.getString(nameC)?.trim().orEmpty()
+                if (name.isEmpty() || name.equals("<unknown>", ignoreCase = true)) continue
+                val members = Uri.withAppendedPath(
+                    ContentUris.withAppendedId(MediaStore.Audio.Genres.EXTERNAL_CONTENT_URI, g.getLong(idC)),
+                    "members"
+                )
+                context.contentResolver.query(
+                    members, arrayOf(MediaStore.Audio.Media._ID), null, null, null
+                )?.use { m ->
+                    while (m.moveToNext()) byTrackId.putIfAbsent(m.getLong(0), name)
+                }
+            }
+        }
+        if (byTrackId.isEmpty()) return
+        for (t in tracks) t.genre = byTrackId[t.id] ?: t.genre
     }
 
     /**

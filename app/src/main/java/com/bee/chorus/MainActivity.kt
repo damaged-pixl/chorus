@@ -47,6 +47,7 @@ import android.graphics.Bitmap
 import com.bee.chorus.ui.AlbumAdapter
 import com.bee.chorus.ui.Art
 import com.bee.chorus.ui.ArtistPanel
+import com.bee.chorus.ui.GenrePanel
 import com.bee.chorus.ui.AzScroller
 import com.bee.chorus.ui.CycleMode
 import com.bee.chorus.ui.CycleToggle
@@ -76,6 +77,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var queuePanel: QueuePanel
     private lateinit var folderPanel: FolderPanel
     private lateinit var artistPanel: ArtistPanel
+    private lateinit var genrePanel: GenrePanel
     private lateinit var miniPlayer: MiniPlayer
     private lateinit var cycleToggle: CycleToggle
 
@@ -379,6 +381,13 @@ class MainActivity : AppCompatActivity() {
             findViewById<View>(R.id.album_screen).visibility = View.GONE
             artistPanel.visibility = View.VISIBLE
         }
+        // The Genres door: same overlay grammar, but over tracks rather than albums —
+        // the scan attaches each file's genre, and the panel groups from it.
+        findViewById<TextView>(R.id.album_genres).setOnClickListener {
+            genrePanel.setLibrary(library)
+            findViewById<View>(R.id.album_screen).visibility = View.GONE
+            genrePanel.visibility = View.VISIBLE
+        }
         updateAlbumSortBar()
     }
 
@@ -635,6 +644,7 @@ class MainActivity : AppCompatActivity() {
         queuePanel = findViewById(R.id.queue_panel)
         folderPanel = findViewById(R.id.folder_panel)
         artistPanel = findViewById(R.id.artist_panel)
+        genrePanel = findViewById(R.id.genre_panel)
         miniPlayer = findViewById(R.id.mini_player)
 
         // The artist panel plays an album exactly as the Albums tab does: the album's own
@@ -642,6 +652,16 @@ class MainActivity : AppCompatActivity() {
         artistPanel.onAlbumClick = { album ->
             val albumTracks = library.filter { it.albumId == album.id }.sortedBy { it.trackNo }
             if (albumTracks.isNotEmpty()) PlayerHolder.play(albumTracks, 0)
+        }
+
+        // The genre panel plays a track exactly as every other track list does: the
+        // genre's tracks in the current sort, starting at the tapped row. Long-press is
+        // the shared add-to-playlist chooser.
+        genrePanel.onTrackClick = { track, tracks ->
+            PlayerHolder.play(tracks, tracks.indexOfFirst { it.id == track.id })
+        }
+        genrePanel.onTrackLongClick = { track ->
+            addToPlaylistDialog(listOf(track))
         }
 
         // Exports through the panel's own button (Favourites and saved playlists). The
@@ -1698,7 +1718,8 @@ class MainActivity : AppCompatActivity() {
         // stepBack); there the system handles it and the app leaves the normal way.
         backStep.isEnabled = target != R.id.track_screen
         val panels = listOf(
-            R.id.track_screen, R.id.album_screen, R.id.artist_panel, R.id.folder_panel,
+            R.id.track_screen, R.id.album_screen, R.id.artist_panel, R.id.genre_panel,
+            R.id.folder_panel,
             R.id.playlist_home, R.id.playlist_panel, R.id.search_panel, R.id.queue_panel,
             R.id.settings_panel
         )
@@ -1755,6 +1776,13 @@ class MainActivity : AppCompatActivity() {
             show(R.id.album_screen)
             return
         }
+        // The genre panel overlays the Albums tab the same way: back steps up one genre
+        // level first, then out of the overlay.
+        if (activePanel == R.id.album_screen && genrePanel.visibility == View.VISIBLE) {
+            if (genrePanel.goUp()) return
+            show(R.id.album_screen)
+            return
+        }
         // Folders walk up a level, exactly like tapping the parent crumb.
         if (activePanel == R.id.folder_panel && folderPanel.goUp()) return
         // A playlist detail steps back to whichever tab opened it: Lists for a saved
@@ -1784,6 +1812,7 @@ class MainActivity : AppCompatActivity() {
         searchPanel.setCurrentTrackId(id)
         playlistPanel.setCurrentTrackId(id)
         folderPanel.setCurrentTrackId(id)
+        genrePanel.setCurrentTrackId(id)
     }
 
     override fun onDestroy() {

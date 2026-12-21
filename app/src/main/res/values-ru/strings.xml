@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Chorus</string>
+    <!-- Показывается в списке виджетов лаунчера (API 31+). -->
+    <string name="widget_description">Текущий трек с кнопками «Назад», «Играть или пауза» и «Вперёд»</string>
+
+    <!-- Раздел «О приложении» на вкладке настроек. %1$s — версия. -->
+    <string name="about_text">Версия %1$s
+
+Chorus воспроизводит только музыку, хранящуюся на этом телефоне. У него нет разрешения на интернет, аналитики и рекламы — он не может «позвонить домой», даже если бы захотел.
+
+Построен на AndroidX (core, appcompat, RecyclerView) и Media3, всё под лицензией Apache License 2.0. Gradle и стандартная библиотека Kotlin тоже распространяются по Apache 2.0.
+
+Сам Chorus — свободное ПО под лицензией GNU General Public License v3. Лицензию можно прочитать ниже, а полный исходный код находится в репозитории.</string>
+
+    <!-- Кнопки перемотки плеера для экранных дикторов. %1$d — шаг в секундах. -->
+    <string name="skip_back_desc">Перемотка назад на %1$d секунд</string>
+    <string name="skip_forward_desc">Перемотка вперёд на %1$d секунд</string>
+
+    <!-- Строка эквалайзера на вкладке настроек и его диалоги. -->
+    <string name="settings_equaliser_title">Эквалайзер</string>
+    <string name="settings_equaliser_custom">Свой</string>
+    <string name="settings_equaliser_unavailable">Недоступно</string>
+    <string name="settings_equaliser_missing">Эквалайзер недоступен на этом устройстве</string>
+
+    <!-- Выбор шага перемотки. %1$d — шаг в секундах. -->
+    <string name="settings_skip_title">Шаг перемотки</string>
+    <string name="settings_skip_value">%1$d с</string>
+
+    <!-- Показывается, если текст лицензии не удалось прочитать из res/raw. -->
+    <string name="about_licence_missing">Не удалось прочитать текст лицензии в этой сборке.</string>
+
+    <!-- Группы в дереве обзора Android Auto (BrowseTree.kt). -->
+    <string name="browse_albums">Альбомы</string>
+    <string name="browse_artists">Исполнители</string>
+    <string name="browse_playlists">Плейлисты</string>
+
+    <!-- ================= Общие строки (используются на нескольких экранах) ================= -->
+
+    <!-- Кнопки и действия диалогов -->
+    <string name="action_cancel">Отмена</string>
+    <string name="action_create">Создать</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_rename">Переименовать</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_allow">Разрешить</string>
+    <string name="action_not_now">Не сейчас</string>
+    <string name="action_off">Выкл.</string>
+    <string name="action_export">Экспорт</string>
+    <string name="action_play_all">Играть всё</string>
+    <string name="action_shuffle_all">Перемешать всё</string>
+    <string name="action_shuffle">Перемешать</string>
+    <string name="action_repeat">Повтор</string>
+    <string name="action_clear_all">Очистить всё</string>
+    <string name="action_move_up">Вверх</string>
+    <string name="action_move_down">Вниз</string>
+    <string name="action_show_in_folder">Показать в папке</string>
+    <string name="action_add_to_queue">В очередь</string>
+    <string name="action_play_now">Играть сейчас</string>
+    <string name="action_edit_tags">Изменить теги</string>
+    <string name="action_open_it">Открыть</string>
+    <string name="action_add_again">Добавить ещё раз</string>
+
+    <!-- Заглушки и пустые состояния -->
+    <string name="state_nothing_playing">Ничего не играет</string>
+    <string name="state_unknown_title">Неизвестное название</string>
+    <string name="state_unknown_artist">Неизвестный исполнитель</string>
+    <string name="state_unknown_album">Неизвестный альбом</string>
+    <string name="state_empty_library">На телефоне пока нет музыки</string>
+    <string name="state_untitled_playlist">Плейлист без названия</string>
+    <string name="state_favourite_tap_remove">В избранном, нажмите, чтобы убрать</string>
+    <string name="state_not_favourite_tap_add">Не в избранном, нажмите, чтобы добавить</string>
+    <string name="state_not_a_favourite">Не в избранном</string>
+
+    <!-- Названия вкладок -->
+    <string name="tab_tracks">Треки</string>
+    <string name="tab_albums">Альбомы</string>
+    <string name="tab_folders">Папки</string>
+    <string name="tab_lists">Списки</string>
+    <string name="tab_search">Поиск</string>
+    <string name="tab_setup">Настройки</string>
+
+    <!-- Названия умных списков -->
+    <string name="list_favourites">Избранное</string>
+    <string name="list_most_played">Чаще всего</string>
+    <string name="list_recently_added">Недавно добавленные</string>
+    <string name="list_recently_played">Недавно прослушанные</string>
+
+    <!-- Строки настроек, которые также служат заголовками диалогов -->
+    <string name="settings_crossfade_title">Плавный переход</string>
+    <string name="settings_replaygain_title">ReplayGain</string>
+
+    <!-- Короткие подписи полей -->
+    <string name="label_title">Название</string>
+    <string name="label_artist">Исполнитель</string>
+    <string name="label_album">Альбом</string>
+    <string name="label_year">Год</string>
+
+    <!-- Описания кнопок плеера, общие с виджетом лаунчера -->
+    <string name="desc_album_art">Обложка альбома</string>
+    <string name="desc_previous_track">Предыдущий трек</string>
+    <string name="desc_play_pause">Играть или пауза</string>
+    <string name="desc_next_track">Следующий трек</string>
+    <string name="desc_play">Играть</string>
+    <string name="desc_pause">Пауза</string>
+
+    <!-- ================= strings_layout.xml ================= -->
+
+    <!-- Панель очереди -->
+    <string name="layout_queue_empty_hint">Очередь пока пуста — нажмите на трек, чтобы начать</string>
+
+    <!-- Плеер -->
+    <string name="layout_player_zero_time">0:00</string>
+    <string name="layout_player_speed_default">1×</string>
+    <string name="layout_player_lyrics_hidden_desc">Текст песни скрыт, нажмите, чтобы показать</string>
+    <string name="layout_player_queue_desc">Показать очередь</string>
+    <string name="layout_player_shuffle_off_desc">Случайный порядок выключен, нажмите, чтобы включить</string>
+    <string name="layout_player_repeat_off_desc">Повтор выключен, нажмите, чтобы повторять всё</string>
+    <string name="layout_player_sleep_off_desc">Таймер сна выключен, нажмите, чтобы задать</string>
+
+    <!-- Вкладка настроек -->
+    <string name="layout_settings_section_playback">Воспроизведение</string>
+    <string name="layout_settings_replaygain_caption">Выравнивает громкость треков с тегами ReplayGain</string>
+    <string name="layout_settings_equaliser_caption">Настройте звук собственным эквалайзером телефона</string>
+    <string name="layout_settings_crossfade_caption">Плавно переводит конец трека в следующий</string>
+    <string name="layout_settings_resume_title">Продолжать с места остановки</string>
+    <string name="layout_settings_resume_caption">Открывать приложение на том же треке и в том же месте</string>
+    <string name="layout_settings_shuffle_title">Начинать вперемешку</string>
+    <string name="layout_settings_shuffle_caption">Включать случайный порядок при каждом запуске</string>
+    <string name="layout_settings_skip_caption">На сколько секунд перематывают кнопки</string>
+    <string name="layout_settings_connect_title">Играть при подключении</string>
+    <string name="layout_settings_connect_caption">Начинать воспроизведение при подключении наушников или Bluetooth</string>
+    <string name="layout_settings_boot_title">Восстанавливать очередь после перезагрузки</string>
+    <string name="layout_settings_boot_caption">Возвращать очередь на паузе при перезапуске телефона</string>
+    <string name="layout_settings_section_library">Библиотека</string>
+    <string name="layout_settings_rescan_title">Пересканировать музыку</string>
+    <string name="layout_settings_rescan_caption">Заново прочитать музыкальную библиотеку телефона</string>
+    <string name="layout_settings_section_display">Отображение</string>
+    <string name="layout_settings_section_about">О приложении</string>
+    <string name="layout_settings_about_title">Версия и лицензии</string>
+    <string name="layout_settings_about_caption">Что такое Chorus и на чём он построен</string>
+    <string name="layout_settings_about_summary">Chorus воспроизводит только музыку, хранящуюся на этом телефоне. У него нет разрешения на интернет, аналитики и рекламы.</string>
+
+    <!-- Главный экран -->
+    <string name="layout_az">A–Z</string>
+    <string name="layout_new_playlist_button">+ Новый плейлист</string>
+    <string name="layout_import_playlist_button">Импорт плейлиста</string>
+    <string name="layout_playlist_empty_hint">Плейлистов пока нет — нажмите «+ Новый плейлист», чтобы создать</string>
+    <string name="layout_jump_to_letter">Перейти к букве</string>
+
+    <!-- Строка режима Cycle -->
+    <string name="layout_cycle_mode_title">Режим Cycle</string>
+    <string name="layout_cycle_mode_caption">Крупные кнопки, высокий контраст</string>
+
+    <!-- Плейлист -->
+    <string name="layout_playlist_title">Плейлист</string>
+    <string name="layout_playlist_zero_tracks">0 треков</string>
+
+    <!-- Панель поиска -->
+    <string name="layout_search_hint">Поиск треков, исполнителей, альбомов</string>
+    <string name="layout_search_zero_results">0 результатов</string>
+
+    <!-- ================= strings_panels.xml ================= -->
+
+    <!-- QueuePanel -->
+    <string name="panel_clear_queue_title">Очистить очередь?</string>
+    <string name="panel_clear_queue_message">Все треки из очереди будут удалены.</string>
+    <string name="panel_remove_from_queue">Убрать из очереди</string>
+    <string name="panel_queue_row_options">Действия со строкой очереди</string>
+    <string name="panel_shuffle_on">Случайно: вкл.</string>
+    <string name="panel_repeat_all">Повторять всё</string>
+    <string name="panel_repeat_one">Повторять один</string>
+    <string name="panel_now_playing_paused">%1$s  —  %2$s  (пауза)</string>
+
+    <!-- PlaylistPanel / PlaylistAdapter -->
+    <string name="panel_no_playlist_selected">Плейлист не выбран</string>
+    <string name="panel_untitled_playlist">Плейлист</string>
+    <string name="panel_remove_from_playlist">Убрать из плейлиста</string>
+
+    <!-- FolderPanel / FolderAdapter -->
+    <string name="panel_empty_folder">В этой папке нет музыки</string>
+    <string name="panel_go_to">Перейти к %1$s</string>
+    <string name="panel_current_folder">%1$s, текущая папка</string>
+
+    <!-- ArtistPanel -->
+    <string name="panel_no_artists">В библиотеке нет исполнителей</string>
+
+    <!-- SearchPanel -->
+    <string name="panel_no_matches">Совпадений нет — попробуйте другое слово</string>
+
+    <!-- LyricsPanel -->
+    <string name="panel_no_lyrics">Нет текста для этого трека</string>
+    <string name="panel_looking_for_lyrics">Ищем текст песни…</string>
+
+    <!-- Счётчики для панелей и адаптеров -->
+    <plurals name="panel_track_count">
+        <item quantity="one">%1$d трек</item>
+        <item quantity="few">%1$d трека</item>
+        <item quantity="many">%1$d треков</item>
+        <item quantity="other">%1$d трека</item>
+    </plurals>
+    <plurals name="panel_result_count">
+        <item quantity="one">%1$d результат</item>
+        <item quantity="few">%1$d результата</item>
+        <item quantity="many">%1$d результатов</item>
+        <item quantity="other">%1$d результата</item>
+    </plurals>
+    <plurals name="panel_album_count">
+        <item quantity="one">%1$d альбом</item>
+        <item quantity="few">%1$d альбома</item>
+        <item quantity="many">%1$d альбомов</item>
+        <item quantity="other">%1$d альбома</item>
+    </plurals>
+
+    <!-- ================= strings_player.xml ================= -->
+
+    <!-- PlayerPanel: описания кнопок режимов -->
+    <string name="player_shuffle_on_desc">Случайный порядок включён, нажмите, чтобы выключить</string>
+    <string name="player_shuffle_off_desc">Случайный порядок выключен, нажмите, чтобы включить</string>
+    <string name="player_repeat_all_desc">Повторяются все треки, нажмите, чтобы повторять один</string>
+    <string name="player_repeat_one_desc">Повторяется один трек, нажмите, чтобы выключить</string>
+    <string name="player_repeat_off_desc">Повтор выключен, нажмите, чтобы повторять всё</string>
+    <string name="player_no_favourite_desc">Нечего добавить в избранное</string>
+
+    <!-- PlayerPanel: таймер сна -->
+    <string name="player_sleep_off_desc">Таймер сна выключен, нажмите, чтобы задать</string>
+    <string name="player_sleep_running_desc">Таймер сна запущен, нажмите, чтобы изменить или отменить</string>
+    <string name="player_sleep_end_desc">Остановка в конце трека, нажмите, чтобы изменить или отменить</string>
+    <string name="player_sleep_title">Таймер сна</string>
+    <string name="player_sleep_remaining">Таймер сна — осталось %1$s</string>
+    <string name="player_sleep_cancel">Отменить таймер сна</string>
+    <string name="player_sleep_minutes">%1$d минут</string>
+    <string name="player_sleep_end_of_track">Конец трека</string>
+
+    <!-- PlayerPanel: текст песни, время и скорость -->
+    <string name="player_lyrics_shown_desc">Текст песни показан, нажмите, чтобы скрыть</string>
+    <string name="player_lyrics_hidden_desc">Текст песни скрыт, нажмите, чтобы показать</string>
+    <string name="player_time_remaining_desc">Оставшееся время, нажмите, чтобы показать длительность</string>
+    <string name="player_track_length_desc">Длительность трека, нажмите, чтобы показать оставшееся время</string>
+    <string name="player_speed_desc">Скорость воспроизведения, %1$s, нажмите, чтобы изменить, удерживайте для обычной</string>
+    <string name="player_speed_value">%1$s×</string>
+    <string name="player_zero_time">0:00</string>
+
+    <!-- PlayerActivity: строки информации о треке -->
+    <string name="player_row_year">Год %1$d</string>
+    <string name="player_row_track">Трек %1$d</string>
+    <string name="player_row_track_disc">Трек %1$d с диска %2$d</string>
+    <string name="player_row_length">Длительность %1$s</string>
+    <string name="player_row_bitrate">%1$d кбит/с</string>
+    <string name="player_row_format">Формат %1$s</string>
+    <string name="player_row_size">Размер %1$s</string>
+    <string name="player_row_added">Добавлен %1$s</string>
+    <string name="player_row_changed">Изменён %1$s</string>
+    <string name="player_unknown_location">Неизвестное расположение</string>
+
+    <!-- Размеры файлов. %1$s — число с десятичной точкой. -->
+    <string name="player_size_gb">%1$s ГБ</string>
+    <string name="player_size_mb">%1$s МБ</string>
+    <string name="player_size_kb">%1$s КБ</string>
+    <string name="player_size_bytes">%1$d байт</string>
+
+    <!-- PlayerActivity: изменение тегов -->
+    <string name="player_edit_tags_title">Изменение тегов</string>
+    <string name="player_tag_cancelled">Изменение тегов отменено</string>
+    <string name="player_tag_lost">Правка тегов потеряна — попробуйте ещё раз</string>
+    <string name="player_tag_mp3_only">Изменение тегов поддерживается только для файлов MP3</string>
+    <string name="player_tags_updated">Теги обновлены</string>
+    <string name="player_tag_update_failed">Не удалось обновить теги</string>
+    <string name="player_tag_too_long">Новое значение слишком длинное для записи на место</string>
+    <string name="player_file_missing">Этого файла больше нет в библиотеке</string>
+
+    <!-- ShareActivity -->
+    <string name="share_permission_needed">Для сохранения переданных файлов нужно разрешение на доступ к памяти</string>
+    <string name="share_adding">Добавляем в Chorus…</string>
+    <string name="share_import_failed">Не удалось импортировать этот файл</string>
+    <string name="share_import_failed_count">Не удалось импортировать %1$d из переданных файлов</string>
+    <string name="share_added_one">Добавлен “%1$s”</string>
+    <string name="share_added_many">Добавлено треков: %1$d</string>
+    <string name="share_saved_to">Сохранено в Music/%1$s</string>
+
+    <!-- ================= strings_main.xml ================= -->
+
+    <!-- MainActivity: диалог разрешения -->
+    <string name="main_permission_title">Нужно разрешение</string>
+    <string name="main_permission_message">Chorus читает аудиофайлы, уже хранящиеся на этом телефоне. Он никогда ничего не загружает.</string>
+
+    <!-- MainActivity: диалоги плейлистов -->
+    <string name="main_new_playlist_title">Новый плейлист</string>
+    <string name="main_playlist_name_hint">Название плейлиста</string>
+    <string name="main_save_queue_title">Сохранить очередь</string>
+    <string name="main_saved_playlist">Сохранён “%1$s”</string>
+    <string name="main_rename_playlist_title">Переименовать плейлист</string>
+    <string name="main_delete_playlist_title">Удалить плейлист</string>
+    <string name="main_delete_playlist_message">«%1$s» будет удалён. Музыкальные файлы останутся на телефоне.</string>
+
+    <!-- MainActivity: меню строки и выбор плейлиста -->
+    <string name="main_album_detail">Подробнее об альбоме</string>
+    <string name="main_add_to_playlist">Добавить в плейлист</string>
+    <string name="main_new_playlist_option">+ Новый плейлист</string>
+    <string name="main_sort_az">Сортировка A–Z</string>
+    <string name="main_add_one_to">Добавить “%1$s” в</string>
+    <string name="main_add_many_to">Добавить треки (%1$d) в</string>
+    <string name="main_already_in">Уже в %1$s</string>
+    <string name="main_no_tracks">Нет треков для добавления</string>
+    <string name="main_added_one">Добавлено в плейлист</string>
+    <string name="main_added_many">Добавлено треков: %1$d</string>
+    <string name="main_sorted">Сортировка: %1$s</string>
+
+    <!-- MainActivity: экспорт и импорт M3U -->
+    <string name="main_exported">Экспортирован “%1$s”</string>
+    <string name="main_export_failed">Не удалось экспортировать “%1$s”</string>
+    <string name="main_playlist_read_failed">Не удалось прочитать этот файл плейлиста</string>
+    <string name="main_playlist_no_tracks">На этом телефоне нет треков из этого плейлиста</string>
+    <string name="main_import_track_one">1 трек</string>
+    <string name="main_import_track_many">Треков: %1$d</string>
+    <string name="main_import_updated">обновлено</string>
+    <string name="main_import_added">добавлено</string>
+    <string name="main_import_missed">, %1$d не найдено на этом телефоне</string>
+    <string name="main_import_toast">“%1$s”: %2$s</string>
+
+    <!-- MainActivity: ReplayGain -->
+    <string name="main_rg_off">Выкл.</string>
+    <string name="main_rg_track">Трек</string>
+    <string name="main_rg_album">Альбом</string>
+    <string name="main_rg_track_gain">Усиление трека</string>
+    <string name="main_rg_album_gain">Усиление альбома</string>
+
+    <!-- MainActivity: плавный переход -->
+    <string name="main_crossfade_seconds">%1$d с</string>
+    <string name="main_crossfade_2s">2 секунды</string>
+    <string name="main_crossfade_4s">4 секунды</string>
+    <string name="main_crossfade_6s">6 секунд</string>
+    <string name="main_crossfade_8s">8 секунд</string>
+    <string name="main_crossfade_10s">10 секунд</string>
+
+    <!-- MainActivity: пересканирование, о приложении и лицензия -->
+    <string name="main_rescanning">Пересканирование музыкальной библиотеки</string>
+    <string name="main_licence">Лицензия</string>
+    <string name="main_licence_title">GNU General Public License v3</string>
+    <string name="panel_genres">Жанры</string>
+    <string name="panel_no_genres">В библиотеке нет жанров</string>
+</resources>

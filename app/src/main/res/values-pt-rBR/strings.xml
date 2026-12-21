@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== strings.xml ===== -->
+    <string name="app_name">Chorus</string>
+    <string name="widget_description">Faixa atual com anterior, tocar ou pausar, e próxima</string>
+
+    <string name="about_text">Versão %1$s
+
+O Chorus reproduz apenas músicas armazenadas neste celular. Ele não tem permissão de internet, não faz análises de uso nem exibe anúncios — não consegue \"ligar para casa\" nem se quisesse.
+
+Criado com AndroidX (core, appcompat, RecyclerView) e Media3, todos sob a Licença Apache 2.0. Gradle e a biblioteca padrão do Kotlin também são Apache 2.0.
+
+O próprio Chorus é software livre sob a GNU General Public License v3. Você pode ler a licença abaixo, e o código-fonte completo está no repositório.</string>
+
+    <string name="skip_back_desc">Retroceder %1$d segundos</string>
+    <string name="skip_forward_desc">Avançar %1$d segundos</string>
+
+    <string name="settings_equaliser_title">Equalizador</string>
+    <string name="settings_equaliser_custom">Personalizado</string>
+    <string name="settings_equaliser_unavailable">Indisponível</string>
+    <string name="settings_equaliser_missing">O equalizador não está disponível neste dispositivo</string>
+
+    <string name="settings_skip_title">Distância de salto</string>
+    <string name="settings_skip_value">%1$ds</string>
+
+    <string name="about_licence_missing">Não foi possível ler o texto da licença nesta compilação.</string>
+
+    <string name="browse_albums">Álbuns</string>
+    <string name="browse_artists">Artistas</string>
+    <string name="browse_playlists">Playlists</string>
+
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_create">Criar</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_rename">Renomear</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_allow">Permitir</string>
+    <string name="action_not_now">Agora não</string>
+    <string name="action_off">Desligado</string>
+    <string name="action_export">Exportar</string>
+    <string name="action_play_all">Tocar tudo</string>
+    <string name="action_shuffle_all">Tocar tudo aleatoriamente</string>
+    <string name="action_shuffle">Aleatório</string>
+    <string name="action_repeat">Repetir</string>
+    <string name="action_clear_all">Limpar tudo</string>
+    <string name="action_move_up">Mover para cima</string>
+    <string name="action_move_down">Mover para baixo</string>
+    <string name="action_show_in_folder">Mostrar na pasta</string>
+    <string name="action_add_to_queue">Adicionar à fila</string>
+    <string name="action_play_now">Tocar agora</string>
+    <string name="action_edit_tags">Editar tags</string>
+    <string name="action_open_it">Abrir</string>
+    <string name="action_add_again">Adicionar novamente</string>
+
+    <string name="state_nothing_playing">Nada tocando</string>
+    <string name="state_unknown_title">Título desconhecido</string>
+    <string name="state_unknown_artist">Artista desconhecido</string>
+    <string name="state_unknown_album">Álbum desconhecido</string>
+    <string name="state_empty_library">Nenhuma música neste celular ainda</string>
+    <string name="state_untitled_playlist">Playlist sem título</string>
+    <string name="state_favourite_tap_remove">Favorito, toque para remover</string>
+    <string name="state_not_favourite_tap_add">Não é favorito, toque para adicionar</string>
+    <string name="state_not_a_favourite">Não é favorito</string>
+
+    <string name="tab_tracks">Faixas</string>
+    <string name="tab_albums">Álbuns</string>
+    <string name="tab_folders">Pastas</string>
+    <string name="tab_lists">Listas</string>
+    <string name="tab_search">Buscar</string>
+    <string name="tab_setup">Ajustes</string>
+
+    <string name="list_favourites">Favoritos</string>
+    <string name="list_most_played">Mais tocadas</string>
+    <string name="list_recently_added">Adicionadas recentemente</string>
+    <string name="list_recently_played">Tocadas recentemente</string>
+
+    <string name="settings_crossfade_title">Crossfade</string>
+    <string name="settings_replaygain_title">ReplayGain</string>
+
+    <string name="label_title">Título</string>
+    <string name="label_artist">Artista</string>
+    <string name="label_album">Álbum</string>
+    <string name="label_year">Ano</string>
+
+    <string name="desc_album_art">Capa do álbum</string>
+    <string name="desc_previous_track">Faixa anterior</string>
+    <string name="desc_play_pause">Tocar ou pausar</string>
+    <string name="desc_next_track">Próxima faixa</string>
+    <string name="desc_play">Tocar</string>
+    <string name="desc_pause">Pausar</string>
+
+    <!-- ===== strings_layout.xml ===== -->
+    <string name="layout_queue_empty_hint">Nada na fila ainda — toque em uma faixa para começar a tocar</string>
+
+    <string name="layout_player_zero_time">0:00</string>
+    <string name="layout_player_speed_default">1×</string>
+    <string name="layout_player_lyrics_hidden_desc">Letra oculta, toque para mostrar</string>
+    <string name="layout_player_queue_desc">Mostrar a fila</string>
+    <string name="layout_player_shuffle_off_desc">Aleatório desligado, toque para ligar</string>
+    <string name="layout_player_repeat_off_desc">Repetir desligado, toque para repetir tudo</string>
+    <string name="layout_player_sleep_off_desc">Temporizador desligado, toque para definir</string>
+
+    <string name="layout_settings_section_playback">Reprodução</string>
+    <string name="layout_settings_replaygain_caption">Nivela o volume das faixas com tags</string>
+    <string name="layout_settings_equaliser_caption">Ajuste o som com o equalizador do próprio celular</string>
+    <string name="layout_settings_crossfade_caption">Mistura o final de uma faixa com o início da próxima</string>
+    <string name="layout_settings_resume_title">Retomar de onde parou</string>
+    <string name="layout_settings_resume_caption">Reabra o app na mesma faixa e no mesmo ponto</string>
+    <string name="layout_settings_shuffle_title">Começar em aleatório</string>
+    <string name="layout_settings_shuffle_caption">Aleatório ligado toda vez que o app abre</string>
+    <string name="layout_settings_skip_caption">O quanto os botões de salto pulam</string>
+    <string name="layout_settings_connect_title">Tocar ao conectar</string>
+    <string name="layout_settings_connect_caption">Inicia a reprodução quando fones ou Bluetooth conectam</string>
+    <string name="layout_settings_boot_title">Restaurar a fila após reiniciar</string>
+    <string name="layout_settings_boot_caption">Traz a fila de volta pausada quando o celular reinicia</string>
+    <string name="layout_settings_section_library">Biblioteca</string>
+    <string name="layout_settings_rescan_title">Reescanear músicas</string>
+    <string name="layout_settings_rescan_caption">Lê novamente a biblioteca de músicas do celular</string>
+    <string name="layout_settings_section_display">Tela</string>
+    <string name="layout_settings_section_about">Sobre</string>
+    <string name="layout_settings_about_title">Versão e licenças</string>
+    <string name="layout_settings_about_caption">O que é o Chorus e em que ele é baseado</string>
+    <string name="layout_settings_about_summary">O Chorus reproduz apenas músicas armazenadas neste celular. Não tem permissão de internet, não faz análises de uso nem exibe anúncios.</string>
+
+    <string name="layout_az">A–Z</string>
+    <string name="layout_new_playlist_button">+ Nova playlist</string>
+    <string name="layout_import_playlist_button">Importar playlist</string>
+    <string name="layout_playlist_empty_hint">Nenhuma playlist ainda — toque em ‘+ Nova playlist’ para criar uma</string>
+    <string name="layout_jump_to_letter">Ir para a letra</string>
+
+    <string name="layout_cycle_mode_title">Modo ciclo</string>
+    <string name="layout_cycle_mode_caption">Botões grandes, alto contraste</string>
+
+    <string name="layout_playlist_title">Playlist</string>
+    <string name="layout_playlist_zero_tracks">0 faixas</string>
+
+    <string name="layout_search_hint">Buscar faixas, artistas, álbuns</string>
+    <string name="layout_search_zero_results">0 resultados</string>
+
+    <!-- ===== strings_panels.xml ===== -->
+    <string name="panel_clear_queue_title">Limpar a fila?</string>
+    <string name="panel_clear_queue_message">Todas as faixas da fila serão removidas.</string>
+    <string name="panel_remove_from_queue">Remover da fila</string>
+    <string name="panel_queue_row_options">Opções da linha da fila</string>
+    <string name="panel_shuffle_on">Aleatório ligado</string>
+    <string name="panel_repeat_all">Repetir tudo</string>
+    <string name="panel_repeat_one">Repetir uma</string>
+    <string name="panel_now_playing_paused">%1$s  —  %2$s  (pausado)</string>
+
+    <string name="panel_no_playlist_selected">Nenhuma playlist selecionada</string>
+    <string name="panel_untitled_playlist">Playlist</string>
+    <string name="panel_remove_from_playlist">Remover da playlist</string>
+
+    <string name="panel_empty_folder">Nenhuma música nesta pasta</string>
+    <string name="panel_go_to">Ir para %1$s</string>
+    <string name="panel_current_folder">%1$s, pasta atual</string>
+
+    <string name="panel_no_artists">Nenhum artista na biblioteca</string>
+
+    <string name="panel_no_matches">Nenhum resultado — tente outra palavra</string>
+
+    <string name="panel_no_lyrics">Sem letra para esta faixa</string>
+    <string name="panel_looking_for_lyrics">Procurando letra…</string>
+
+    <plurals name="panel_track_count">
+        <item quantity="one">%1$d faixa</item>
+        <item quantity="other">%1$d faixas</item>
+    </plurals>
+    <plurals name="panel_result_count">
+        <item quantity="one">%1$d resultado</item>
+        <item quantity="other">%1$d resultados</item>
+    </plurals>
+    <plurals name="panel_album_count">
+        <item quantity="one">%1$d álbum</item>
+        <item quantity="other">%1$d álbuns</item>
+    </plurals>
+
+    <!-- ===== strings_player.xml ===== -->
+    <string name="player_shuffle_on_desc">Aleatório ligado, toque para desligar</string>
+    <string name="player_shuffle_off_desc">Aleatório desligado, toque para ligar</string>
+    <string name="player_repeat_all_desc">Repetindo tudo, toque para repetir uma faixa</string>
+    <string name="player_repeat_one_desc">Repetindo uma faixa, toque para desligar</string>
+    <string name="player_repeat_off_desc">Repetir desligado, toque para repetir tudo</string>
+    <string name="player_no_favourite_desc">Nenhuma faixa para favoritar</string>
+
+    <string name="player_sleep_off_desc">Temporizador desligado, toque para definir</string>
+    <string name="player_sleep_running_desc">Temporizador ligado, toque para alterar ou cancelar</string>
+    <string name="player_sleep_end_desc">Dormir ao fim da faixa, toque para alterar ou cancelar</string>
+    <string name="player_sleep_title">Temporizador</string>
+    <string name="player_sleep_remaining">Temporizador — restam %1$s</string>
+    <string name="player_sleep_cancel">Cancelar temporizador</string>
+    <string name="player_sleep_minutes">%1$d minutos</string>
+    <string name="player_sleep_end_of_track">Fim da faixa</string>
+
+    <string name="player_lyrics_shown_desc">Letra visível, toque para ocultar</string>
+    <string name="player_lyrics_hidden_desc">Letra oculta, toque para mostrar</string>
+    <string name="player_time_remaining_desc">Tempo restante, toque para mostrar a duração da faixa</string>
+    <string name="player_track_length_desc">Duração da faixa, toque para mostrar o tempo restante</string>
+    <string name="player_speed_desc">Velocidade de reprodução, %1$s, toque para alterar, pressione e segure para normal</string>
+    <string name="player_speed_value">%1$s×</string>
+    <string name="player_zero_time">0:00</string>
+
+    <string name="player_row_year">Ano %1$d</string>
+    <string name="player_row_track">Faixa %1$d</string>
+    <string name="player_row_track_disc">Faixa %1$d do disco %2$d</string>
+    <string name="player_row_length">Duração %1$s</string>
+    <string name="player_row_bitrate">%1$d kbps</string>
+    <string name="player_row_format">Formato %1$s</string>
+    <string name="player_row_size">Tamanho %1$s</string>
+    <string name="player_row_added">Adicionado %1$s</string>
+    <string name="player_row_changed">Alterado %1$s</string>
+    <string name="player_unknown_location">Local desconhecido</string>
+
+    <string name="player_size_gb">%1$s GB</string>
+    <string name="player_size_mb">%1$s MB</string>
+    <string name="player_size_kb">%1$s KB</string>
+    <string name="player_size_bytes">%1$d bytes</string>
+
+    <string name="player_edit_tags_title">Editar tags</string>
+    <string name="player_tag_cancelled">Edição de tags cancelada</string>
+    <string name="player_tag_lost">Edição de tags perdida — tente novamente</string>
+    <string name="player_tag_mp3_only">A edição de tags só é compatível com arquivos MP3</string>
+    <string name="player_tags_updated">Tags atualizadas</string>
+    <string name="player_tag_update_failed">Não foi possível atualizar as tags</string>
+    <string name="player_tag_too_long">Valor novo longo demais para escrever no lugar</string>
+    <string name="player_file_missing">Esse arquivo não está mais na biblioteca</string>
+
+    <string name="share_permission_needed">É preciso permissão de armazenamento para salvar arquivos compartilhados</string>
+    <string name="share_adding">Adicionando ao Chorus…</string>
+    <string name="share_import_failed">Não foi possível importar esse arquivo</string>
+    <string name="share_import_failed_count">%1$d dos arquivos compartilhados não puderam ser importados</string>
+    <string name="share_added_one">Adicionado “%1$s”</string>
+    <string name="share_added_many">%1$d faixas adicionadas</string>
+    <string name="share_saved_to">Salvo em Music/%1$s</string>
+
+    <!-- ===== strings_main.xml ===== -->
+    <string name="main_permission_title">Permissão necessária</string>
+    <string name="main_permission_message">O Chorus lê arquivos de áudio já presentes neste celular. Ele nunca os envia para lugar nenhum.</string>
+
+    <string name="main_new_playlist_title">Nova playlist</string>
+    <string name="main_playlist_name_hint">Nome da playlist</string>
+    <string name="main_save_queue_title">Salvar fila</string>
+    <string name="main_saved_playlist">Salvo “%1$s”</string>
+    <string name="main_rename_playlist_title">Renomear playlist</string>
+    <string name="main_delete_playlist_title">Excluir playlist</string>
+    <string name="main_delete_playlist_message">\"%1$s\" será removida. Os arquivos de música permanecem neste celular.</string>
+
+    <string name="main_album_detail">Detalhes do álbum</string>
+    <string name="main_add_to_playlist">Adicionar à playlist</string>
+    <string name="main_new_playlist_option">+ Nova playlist</string>
+    <string name="main_sort_az">Ordenar A–Z</string>
+    <string name="main_add_one_to">Adicionar “%1$s” a</string>
+    <string name="main_add_many_to">Adicionar %1$d faixas a</string>
+    <string name="main_already_in">Já está em %1$s</string>
+    <string name="main_no_tracks">Nenhuma faixa para adicionar</string>
+    <string name="main_added_one">Adicionada à playlist</string>
+    <string name="main_added_many">%1$d faixas adicionadas</string>
+    <string name="main_sorted">Ordenado por %1$s</string>
+
+    <string name="main_exported">Exportado “%1$s”</string>
+    <string name="main_export_failed">Não foi possível exportar “%1$s”</string>
+    <string name="main_playlist_read_failed">Não foi possível ler esse arquivo de playlist</string>
+    <string name="main_playlist_no_tracks">Nenhuma faixa dessa playlist está neste celular</string>
+    <string name="main_import_track_one">1 faixa</string>
+    <string name="main_import_track_many">%1$d faixas</string>
+    <string name="main_import_updated">atualizada</string>
+    <string name="main_import_added">adicionada</string>
+    <string name="main_import_missed">, %1$d não encontradas neste celular</string>
+    <string name="main_import_toast">“%1$s”: %2$s</string>
+
+    <string name="main_rg_off">Desligado</string>
+    <string name="main_rg_track">Faixa</string>
+    <string name="main_rg_album">Álbum</string>
+    <string name="main_rg_track_gain">Ganho por faixa</string>
+    <string name="main_rg_album_gain">Ganho por álbum</string>
+
+    <string name="main_crossfade_seconds">%1$d s</string>
+    <string name="main_crossfade_2s">2 segundos</string>
+    <string name="main_crossfade_4s">4 segundos</string>
+    <string name="main_crossfade_6s">6 segundos</string>
+    <string name="main_crossfade_8s">8 segundos</string>
+    <string name="main_crossfade_10s">10 segundos</string>
+
+    <string name="main_rescanning">Reescaneando a biblioteca de músicas</string>
+    <string name="main_licence">Licença</string>
+    <string name="main_licence_title">GNU General Public License v3</string>
+    <string name="panel_genres">Gêneros</string>
+    <string name="panel_no_genres">Não há gêneros na biblioteca</string>
+</resources>
