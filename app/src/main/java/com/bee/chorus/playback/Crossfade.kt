@@ -5,6 +5,7 @@ import android.os.Handler
 import android.os.Looper
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
@@ -136,6 +137,15 @@ class Crossfade(
         sp.setMediaItem(next)
         sp.prepare()
         sp.play()
+        // A shadow that dies mid-window must not leave the incoming silent while the
+        // outgoing keeps fading to nothing: restore the host and stand down.
+        // STATE_ENDED is legitimate mid-window (next track shorter than the fade).
+        sp.addListener(object : Player.Listener {
+            override fun onPlayerError(error: PlaybackException) { cancel(host) }
+            override fun onPlaybackStateChanged(state: Int) {
+                if (state == Player.STATE_IDLE) cancel(host)
+            }
+        })
         // The incoming track's gain is parsed off the playback looper, same as the
         // service does at a transition.
         val id = next.mediaId.toLongOrNull()

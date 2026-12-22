@@ -301,6 +301,11 @@ object SleepTimer {
         override fun run() {
             if (!sleepFading) return
             if (mode != Mode.COUNTDOWN) { stopFade(); return }
+            // A crossfade armed mid-glide: it owns the volume now, so yield without
+            // touching it — stopFade's volume restore would pop the ramp back to full.
+            // The deadline still pauses via expireCountdown; crossfade.cancel then
+            // restores the volume on the resulting pause.
+            if (Crossfade.anyFading) { sleepFading = false; fadeMediaId = null; return }
             val p = PlayerHolder.player ?: run { stopFade(); return }
             if (p.currentMediaItem?.mediaId != fadeMediaId) { stopFade(); return }
             val left = remainingMs()
