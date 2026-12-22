@@ -24,17 +24,21 @@ object Dialogs {
     /**
      * An alert-dialog builder in the app's dialog theme.
      *
-     * The theme is chosen from [Settings.isCycleMode] rather than from the Activity's own
-     * theme, so a dialog opened from a panel inside the player matches the rest of the app
-     * even if the Activity behind it is mid-recreation.
+     * Cycle keeps its own config-qualified pair: the cycle Activity also follows the
+     * system, so the two always agree. Otherwise the dialog context is wrapped in
+     * [Appearance.themed], which forces the night configuration to the override's answer:
+     * `Theme.Chorus.Dialog` resolves by *system* ui mode, so under an Always-light/dark
+     * override that disagrees with the system it used to hand back the other palette's
+     * ink over the surface the Activity's tokens had painted — an unreadable menu.
      */
     fun builder(context: Context): AlertDialog.Builder {
-        val theme = if (Settings.isCycleMode(context)) {
-            R.style.Theme_Chorus_Cycle_Dialog
-        } else {
-            R.style.Theme_Chorus_Dialog
+        if (Settings.isCycleMode(context)) {
+            return AlertDialog.Builder(context, R.style.Theme_Chorus_Cycle_Dialog)
         }
-        return AlertDialog.Builder(context, theme)
+        return AlertDialog.Builder(
+            Appearance.themed(context, Appearance.isDark(context)),
+            R.style.Theme_Chorus_Dialog,
+        )
     }
 
     /**
