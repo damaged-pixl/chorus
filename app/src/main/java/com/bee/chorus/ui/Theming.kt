@@ -3,6 +3,7 @@ package com.bee.chorus.ui
 import android.app.Activity
 import android.content.Context
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.util.TypedValue
 import androidx.annotation.AttrRes
 import androidx.annotation.ColorInt
@@ -55,5 +56,22 @@ object Theming {
             isAppearanceLightStatusBars = light
             isAppearanceLightNavigationBars = light
         }
+    }
+
+    /**
+     * Repaint the window background from the theme now in force. Call after
+     * `setContentView`.
+     *
+     * `Activity.recreate()` re-uses the Activity's Window across the relaunch, so when a
+     * theme swap re-runs onCreate (cycle toggle, light/dark choice, a system uiMode
+     * relaunch that preserves the window) the fresh views are laid out over the *old*
+     * theme's windowBackground — the half-painted screens this fixes: dark ink and
+     * surfaces on the previous palette's page colour, and the page colour itself one
+     * theme behind everything else.
+     */
+    fun repaintWindowBackground(activity: Activity) {
+        activity.window.setBackgroundDrawable(
+            ColorDrawable(color(activity, android.R.attr.colorBackground))
+        )
     }
 }

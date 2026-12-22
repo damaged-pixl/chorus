@@ -28,6 +28,7 @@ import com.bee.chorus.data.Settings
 import com.bee.chorus.playback.PlayerHolder
 import com.bee.chorus.ui.CycleMode
 import com.bee.chorus.ui.Appearance
+import com.bee.chorus.ui.Theming
 import com.bee.chorus.ui.Dialogs
 import com.bee.chorus.ui.PlayerPanel
 import com.bee.chorus.ui.chorusShow
@@ -111,6 +112,7 @@ class PlayerActivity : AppCompatActivity() {
         Appearance.applyTheme(this, cycle)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_player)
+        Theming.repaintWindowBackground(this)
 
         // Activity transitions: the player rises over the library (a slide-up reads as
         // "grown from the mini player"). API 34+ has overrideActivityTransition, which

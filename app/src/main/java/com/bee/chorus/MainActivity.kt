@@ -213,6 +213,7 @@ class MainActivity : AppCompatActivity() {
         albumSort = Settings.albumSort(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        Theming.repaintWindowBackground(this)
 
         // First run only: the three onboarding pages before the library shows. Started
         // after the theme is fixed so the pages arrive in the right palette; the flag
