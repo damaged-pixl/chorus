@@ -314,4 +314,14 @@ Chorus selbst ist freie Software unter der GNU General Public License v3. Du kan
     <string name="main_album_grid">Raster</string>
     <string name="main_album_rows">Zeilen</string>
     <string name="layout_settings_section_appearance">Erscheinungsbild</string>
+
+    <!-- Erstart-Seiten (OnboardingActivity). -->
+    <string name="main_onboard_title1">Deine Musik, dein Handy</string>
+    <string name="main_onboard_body1">Chorus ist ein winziger Player für die Musik, die schon auf diesem Handy liegt. Er spielt nur lokale Dateien ab — kein Streaming, keine Konten, keine Internet-Berechtigung, also kann er nie nach Hause telefonieren.</string>
+    <string name="main_onboard_title2">Nichts einzurichten</string>
+    <string name="main_onboard_body2">Öffnen und abspielen. Titel, Alben, Ordner, Wiedergabelisten, Suche und ein Player — hell und dunkel richten sich automatisch nach deinem Handy.</string>
+    <string name="main_onboard_title3">Deine Bibliothek ist schon da</string>
+    <string name="main_onboard_body3">Chorus liest die Musikbibliothek des Handys, deshalb taucht alles von selbst auf, was du kopierst (USB, Downloads). Du kannst auch aus jeder App eine Datei an Chorus teilen oder im Tab Einrichtung neu einlesen.</string>
+    <string name="main_onboard_next">Weiter</string>
+    <string name="main_onboard_start">Los geht\'s</string>
 </resources>

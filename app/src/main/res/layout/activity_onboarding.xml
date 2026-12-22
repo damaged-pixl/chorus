@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First-run onboarding: three read-only pages and a Get started button. Pure framework
+     widgets (a ViewFlipper, not a pager dependency), themed through the design tokens so
+     it follows the phone's light/dark like every other screen. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/onboard_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/chorusBg">
+
+    <ViewFlipper
+        android:id="@+id/onboard_flipper"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView style="@style/OnboardPage">
+            <LinearLayout style="@style/OnboardPageColumn">
+                <TextView style="@style/OnboardTitle"
+                    android:text="@string/main_onboard_title1" />
+                <TextView style="@style/OnboardBody"
+                    android:text="@string/main_onboard_body1" />
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView style="@style/OnboardPage">
+            <LinearLayout style="@style/OnboardPageColumn">
+                <TextView style="@style/OnboardTitle"
+                    android:text="@string/main_onboard_title2" />
+                <TextView style="@style/OnboardBody"
+                    android:text="@string/main_onboard_body2" />
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView style="@style/OnboardPage">
+            <LinearLayout style="@style/OnboardPageColumn">
+                <TextView style="@style/OnboardTitle"
+                    android:text="@string/main_onboard_title3" />
+                <TextView style="@style/OnboardBody"
+                    android:text="@string/main_onboard_body3" />
+            </LinearLayout>
+        </ScrollView>
+    </ViewFlipper>
+
+    <!-- Page dots: three views, the active one accent-tinted. Swapped in code. -->
+    <LinearLayout
+        android:id="@+id/onboard_dots"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:orientation="horizontal">
+
+        <!-- All three start as dividers; the active one is accent-tinted in code. -->
+        <View style="@style/OnboardDot" android:background="?attr/chorusDivider" />
+        <View style="@style/OnboardDot" android:background="?attr/chorusDivider" />
+        <View style="@style/OnboardDot" android:background="?attr/chorusDivider" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/onboard_next"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="20dp"
+        android:text="@string/main_onboard_next" />
+</LinearLayout>

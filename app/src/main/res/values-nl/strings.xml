@@ -268,4 +268,13 @@ Chorus zelf is vrije software onder de GNU General Public License v3. Je kunt de
     <string name="main_album_grid">Raster</string>
     <string name="main_album_rows">Rijen</string>
     <string name="layout_settings_section_appearance">Weergave</string>
+
+    <string name="main_onboard_title1">Jouw muziek, jouw telefoon</string>
+    <string name="main_onboard_body1">Chorus is een piepkleine speler voor de audio die al op deze telefoon staat. Hij speelt alleen lokale bestanden af — geen streaming, geen accounts, geen internettoestemming, dus hij kan nooit iets versturen.</string>
+    <string name="main_onboard_title2">Niets in te stellen</string>
+    <string name="main_onboard_body2">Open en luister. Nummers, albums, mappen, afspeellijsten, zoeken en een speler; licht en donker volgen automatisch je telefoon.</string>
+    <string name="main_onboard_title3">Jouw bibliotheek zit er al in</string>
+    <string name="main_onboard_body3">Chorus leest de muziekbibliotheek van de telefoon, dus alles wat je kopieert (USB, downloads) verschijnt vanzelf. Je kunt ook vanuit elke app een bestand met Chorus delen, of opnieuw scannen via het tabblad Instellingen.</string>
+    <string name="main_onboard_next">Volgende</string>
+    <string name="main_onboard_start">Beginnen</string>
 </resources>

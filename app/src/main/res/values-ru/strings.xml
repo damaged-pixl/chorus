@@ -363,4 +363,13 @@ Chorus воспроизводит только музыку, хранящуюс�
     <string name="main_album_grid">Плитка</string>
     <string name="main_album_rows">Список</string>
     <string name="layout_settings_section_appearance">Оформление</string>
+
+    <string name="main_onboard_title1">Твоя музыка, твой телефон</string>
+    <string name="main_onboard_body1">Chorus — крошечный плеер для музыки, которая уже есть на этом телефоне. Он играет только локальные файлы: без стриминга, без аккаунтов и без разрешения на интернет, так что ничего никуда не отправит.</string>
+    <string name="main_onboard_title2">Настраивать нечего</string>
+    <string name="main_onboard_body2">Открывай и слушай. Треки, альбомы, папки, списки, поиск и плеер; светлая и тёмная темы следуют за телефоном автоматически.</string>
+    <string name="main_onboard_title3">Твоя фонотека уже здесь</string>
+    <string name="main_onboard_body3">Chorus читает музыкальную фонотеку телефона, поэтому всё, что ты скопируешь (по USB, из загрузок), появится само. Можно также отправить файл в Chorus из любого приложения или повторить сканирование на вкладке «Настройки».</string>
+    <string name="main_onboard_next">Далее</string>
+    <string name="main_onboard_start">Начать</string>
 </resources>

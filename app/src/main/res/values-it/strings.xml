@@ -306,4 +306,13 @@ Chorus stessa è software libero sotto la GNU General Public License v3. Puoi le
     <string name="main_album_grid">Griglia</string>
     <string name="main_album_rows">Righe</string>
     <string name="layout_settings_section_appearance">Aspetto</string>
+
+    <string name="main_onboard_title1">La tua musica, il tuo telefono</string>
+    <string name="main_onboard_body1">Chorus è un lettore minuscolo per l\'audio già presente su questo telefono. Riproduce solo file locali: niente streaming, niente account, nessun permesso Internet, quindi non può mai connettersi a nulla.</string>
+    <string name="main_onboard_title2">Niente da configurare</string>
+    <string name="main_onboard_body2">Apri e ascolta. Brani, album, cartelle, playlist, ricerca e lettore; il tema chiaro o scuro segue automaticamente il telefono.</string>
+    <string name="main_onboard_title3">La tua libreria è già qui</string>
+    <string name="main_onboard_body3">Chorus legge la libreria musicale del telefono, quindi tutto ciò che copi (USB, download) appare da solo. Puoi anche condividere un file con Chorus da qualsiasi app, o ripetere la scansione dalla scheda Impostazioni.</string>
+    <string name="main_onboard_next">Avanti</string>
+    <string name="main_onboard_start">Iniziamo</string>
 </resources>

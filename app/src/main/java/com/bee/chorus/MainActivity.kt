@@ -214,6 +214,13 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        // First run only: the three onboarding pages before the library shows. Started
+        // after the theme is fixed so the pages arrive in the right palette; the flag
+        // lives in Settings and the activity never comes back once it is set.
+        if (!Settings.isOnboarded(this)) {
+            startActivity(Intent(this, OnboardingActivity::class.java))
+        }
+
         // A recreation (rotation, uiMode change) while the export picker is open still
         // receives its result — restore the waiting playlist so the write isn't dropped.
         if (savedInstanceState?.containsKey(STATE_EXPORT_ID) == true) {

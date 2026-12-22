@@ -46,6 +46,14 @@
             android:name=".PlayerActivity"
             android:exported="false" />
 
+        <!-- First-run onboarding: three read-only pages before the library is shown.
+             Launched from MainActivity when the Settings flag says the pages have not
+             been seen; not exported, no intent filter. -->
+        <activity
+            android:name=".OnboardingActivity"
+            android:exported="false"
+            android:label="@string/app_name" />
+
         <!-- "Share to Chorus": audio files another app already holds (browser download,
              messenger attachment, file manager) offered into the library. audio/* only —
              Chorus is audio players, not video — and application/octet-stream too,

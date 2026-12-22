@@ -357,4 +357,13 @@ Sam Chorus to wolne oprogramowanie na licencji GNU General Public License v3. Li
     <string name="main_album_grid">Siatka</string>
     <string name="main_album_rows">Wiersze</string>
     <string name="layout_settings_section_appearance">Wygląd</string>
+
+    <string name="main_onboard_title1">Twoja muzyka, twój telefon</string>
+    <string name="main_onboard_body1">Chorus to malutki odtwarzacz na dźwięk, który już jest w tym telefonie. Odtwarza wyłącznie pliki lokalne — bez streamingu, bez kont i bez uprawnienia do internetu, więc nigdy nie połączy się z niczym.</string>
+    <string name="main_onboard_title2">Nic nie trzeba konfigurować</string>
+    <string name="main_onboard_body2">Otwórz i słuchaj. Utwory, albumy, foldery, listy odtwarzania, wyszukiwanie i odtwarzacz; jasny i ciemny motyw podążają automatycznie za telefonem.</string>
+    <string name="main_onboard_title3">Twoja biblioteka już tu jest</string>
+    <string name="main_onboard_body3">Chorus czytuje bibliotekę muzyki telefonu, więc wszystko, co skopiujesz (USB, pobrane), pojawi się samo. Możesz też udostępnić plik do Chorus z dowolnej aplikacji albo ponownie zeskanować w karcie Ustawienia.</string>
+    <string name="main_onboard_next">Dalej</string>
+    <string name="main_onboard_start">Zaczynamy</string>
 </resources>

@@ -29,6 +29,8 @@ object Settings {
     private const val KEY_CYCLE_MODE = "cycle_mode"
     private const val DEFAULT_CYCLE_MODE = false
 
+    private const val KEY_ONBOARDED = "onboarded"
+
     private const val KEY_REPLAYGAIN_MODE = "replaygain_mode"
 
     /** Not a `const`: an enum cannot be a constant. The stored form is its ordinal. */
@@ -156,7 +158,21 @@ object Settings {
         notifyCycleMode(on)
     }
 
-    // ------------------------------------------------------------------ ReplayGain
+    // ------------------------------------------------------------------ first-run onboarding
+
+    /**
+     * False until the first-run pages have been seen. Deliberately not excluded from the
+     * backup: it rides in prefs().all like the rest, which is what we want — restoring a
+     * backup onto a new phone is a person who has already been onboarded.
+     */
+    fun isOnboarded(ctx: Context): Boolean =
+        prefs(ctx).getBoolean(KEY_ONBOARDED, false)
+
+    fun setOnboarded(ctx: Context) {
+        prefs(ctx).edit().putBoolean(KEY_ONBOARDED, true).apply()
+    }
+
+    // ------------------------------------------------------------------ ReplayGain mode
 
     /** The ReplayGain mode in force. Defaults to track gain. */
     fun replayGainMode(ctx: Context): ReplayGainMode {

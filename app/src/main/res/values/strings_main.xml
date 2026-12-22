@@ -83,4 +83,14 @@
     <string name="main_album_layout_title">Album layout</string>
     <string name="main_album_grid">Grid</string>
     <string name="main_album_rows">Rows</string>
+
+    <!-- First-run onboarding (OnboardingActivity). -->
+    <string name="main_onboard_title1">Your music, your phone</string>
+    <string name="main_onboard_body1">Chorus is a tiny player for the audio already on this phone. It plays local files only — no streaming, no accounts, no internet permission at all, so it can never phone home.</string>
+    <string name="main_onboard_title2">Nothing to set up</string>
+    <string name="main_onboard_body2">Open it and play. Tracks, albums, folders, playlists, search and a player — and light and dark follow your phone automatically.</string>
+    <string name="main_onboard_title3">Your library is already here</string>
+    <string name="main_onboard_body3">Chorus reads the phone\'s music library, so anything you copy over (USB, downloads) shows up on its own. You can also share a file to Chorus from any app, or rescan from the Setup tab.</string>
+    <string name="main_onboard_next">Next</string>
+    <string name="main_onboard_start">Get started</string>
 </resources>
