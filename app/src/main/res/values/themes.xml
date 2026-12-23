@@ -285,6 +285,27 @@
     </style>
 
 
+    <!--
+      The bottom-sheet menu: the dialog's palette with a sheet surface and a slide
+      animation. Defined once — the parents resolve per configuration, so the night set's
+      Dialog and Cycle.Dialog definitions (dark / inverted palettes) flow through.
+    -->
+    <style name="Animation.Chorus.Sheet" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/sheet_in</item>
+        <item name="android:windowExitAnimation">@anim/sheet_out</item>
+    </style>
+
+    <style name="Theme.Chorus.Sheet" parent="Theme.Chorus.Dialog">
+        <item name="android:windowBackground">@drawable/sheet_surface</item>
+        <item name="android:windowAnimationStyle">@style/Animation.Chorus.Sheet</item>
+    </style>
+
+    <style name="Theme.Chorus.Cycle.Sheet" parent="Theme.Chorus.Cycle.Dialog">
+        <item name="android:windowBackground">@drawable/sheet_surface</item>
+        <item name="android:windowAnimationStyle">@style/Animation.Chorus.Sheet</item>
+    </style>
+
+
     <!-- First-run onboarding: token-themed so one definition serves light, dark and cycle. -->
     <style name="OnboardPage">
         <item name="android:layout_width">match_parent</item>

@@ -1,6 +1,8 @@
 package com.bee.chorus.ui
 
 import android.content.Context
+import android.view.Gravity
+import android.view.WindowManager
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.bee.chorus.R
@@ -42,6 +44,22 @@ object Dialogs {
     }
 
     /**
+     * A bottom-sheet builder in the app's sheet theme — the Phonograph-style action menu:
+     * it slides up from the bottom edge instead of floating centred, so a long-press feels
+     * like it opens its own place. The theme parent resolves per configuration, so light,
+     * dark and cycle palettes all flow through [Theme.Chorus.Dialog]'s definitions.
+     */
+    fun sheet(context: Context): AlertDialog.Builder {
+        if (Settings.isCycleMode(context)) {
+            return AlertDialog.Builder(context, R.style.Theme_Chorus_Cycle_Sheet)
+        }
+        return AlertDialog.Builder(
+            Appearance.themed(context, Appearance.isDark(context)),
+            R.style.Theme_Chorus_Sheet,
+        )
+    }
+
+    /**
      * Show the dialog, then apply cycle mode's 72dp targets and larger text to it.
      *
      * The dialog's views are inflated by the dialog, not by the Activity, so the Activity's
@@ -50,6 +68,28 @@ object Dialogs {
      */
     fun show(builder: AlertDialog.Builder): AlertDialog {
         val dialog = builder.show()
+        decorate(dialog, builder.context)
+        return dialog
+    }
+
+    /**
+     * Show a sheet built by [sheet]: created before show so the window can be anchored to
+     * the bottom edge at full width — the window exists from create(), and the slide
+     * animation is read from the theme's window-animation style.
+     */
+    fun showSheet(builder: AlertDialog.Builder): AlertDialog {
+        val dialog = builder.create()
+        dialog.window?.apply {
+            setGravity(Gravity.BOTTOM)
+            setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT)
+        }
+        dialog.show()
+        decorate(dialog, builder.context)
+        return dialog
+    }
+
+    /** The styling every menu needs once it is on screen — shared by dialog and sheet. */
+    private fun decorate(dialog: AlertDialog, from: Context) {
         val cycle = Settings.isCycleMode(dialog.context)
         dialog.window?.decorView?.let { CycleMode.apply(it, cycle) }
 
@@ -57,12 +97,11 @@ object Dialogs {
         // platform's window-title style is private, and a button's text appearance wins
         // over any colour a theme sets — so the views that carry them are coloured here,
         // from the *Activity's* theme (the dialog's own theme has no Chorus tokens in it).
-        val accent = Theming.color(builder.context, R.attr.chorusAccentText)
+        val accent = Theming.color(from, R.attr.chorusAccentText)
         dialog.findViewById<TextView>(androidx.appcompat.R.id.alertTitle)?.setTextColor(accent)
         for (id in DIALOG_BUTTON_IDS) {
             dialog.findViewById<TextView>(id)?.setTextColor(accent)
         }
-        return dialog
     }
 
     /**
@@ -81,3 +120,9 @@ object Dialogs {
  * `AlertDialog.Builder.show()` in this app.
  */
 fun AlertDialog.Builder.chorusShow(): AlertDialog = Dialogs.show(this)
+
+/**
+ * Show the bottom-sheet menu built by [Dialogs.sheet] — the drop-in replacement for
+ * `.chorusShow()` on an option menu.
+ */
+fun AlertDialog.Builder.sheetShow(): AlertDialog = Dialogs.showSheet(this)

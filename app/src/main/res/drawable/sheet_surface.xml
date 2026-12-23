@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The surface every bottom-sheet menu sits on: the app's elevated surface with rounded
+  TOP corners only, so the sheet reads as a card slid up from the bottom edge rather than
+  a floating dialog. The colours are theme attributes, so the same drawable serves the
+  normal, the dark and the cycle themes — the sheet's own theme decides which palette.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/chorusSurfaceElevated" />
+    <corners
+        android:topLeftRadius="20dp"
+        android:topRightRadius="20dp" />
+    <stroke
+        android:width="1dp"
+        android:color="?attr/chorusDivider" />
+</shape>

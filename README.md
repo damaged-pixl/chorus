@@ -10,6 +10,14 @@ Grab the latest APK from
 [Releases](https://github.com/damaged-pixl/chorus/releases), install it, done.
 Chorus is free software: **GPL-3.0-only** — see [`LICENSE`](LICENSE).
 
+## Screenshots
+
+| Tracks | Albums |
+|---|---|
+| ![Tracks](screenshots/tracks.png) | ![Albums](screenshots/albums.png) |
+| **Player** | **Bottom-sheet menu** |
+| ![Player](screenshots/player.png) | ![Sheet](screenshots/sheet.png) |
+
 ## How it works
 
 - **Your library, already there.** Chorus reads the music library your phone keeps,

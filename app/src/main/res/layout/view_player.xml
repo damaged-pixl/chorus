@@ -283,14 +283,22 @@
         </LinearLayout>
 
         <!-- Transport. The one filled control on the screen is play/pause, in the accent
-             with a ripple and a lifted disc; prev/next flank it. -->
+             with a ripple and a lifted disc; prev/next flank it. The 10dp vertical padding
+             exists for the disc's 6dp elevation shadow: the row's bounds otherwise hug the
+             76dp button exactly, and the default clip cut the shadow top and bottom —
+             leaving a side-only rim that made the disc read as pasted on. The marginTop and
+             the modes row's are reduced to match, so gaps stay 12dp and the column height
+             is unchanged. -->
         <LinearLayout
             android:id="@+id/player_transport"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="2dp"
+            android:clipToPadding="false"
             android:gravity="center"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingBottom="10dp"
+            android:paddingTop="10dp">
 
             <ImageView
                 android:id="@+id/player_prev"
@@ -339,7 +347,7 @@
             android:id="@+id/player_modes"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="2dp"
             android:orientation="horizontal">
 
             <ImageView

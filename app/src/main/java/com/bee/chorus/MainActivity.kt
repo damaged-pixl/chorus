@@ -66,6 +66,7 @@ import com.bee.chorus.ui.Theming
 import com.bee.chorus.ui.TrackAdapter
 import com.bee.chorus.ui.Ui
 import com.bee.chorus.ui.chorusShow
+import com.bee.chorus.ui.sheetShow
 import java.nio.file.Paths
 import java.util.concurrent.Executors
 
@@ -848,7 +849,7 @@ class MainActivity : AppCompatActivity() {
      * because it is a *look*, not a mode — one album, one trip, then back.
      */
     private fun albumOptionsDialog(album: Album) {
-        Dialogs.builder(this)
+        Dialogs.sheet(this)
             .setTitle(album.title)
             .setItems(
                 arrayOf(
@@ -872,7 +873,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             .setNegativeButton(R.string.action_cancel, null)
-            .chorusShow()
+            .sheetShow()
     }
 
     private fun addToPlaylistDialog(tracks: List<Track>) {
@@ -898,7 +899,7 @@ class MainActivity : AppCompatActivity() {
                     )
                 }
 
-                Dialogs.builder(this)
+                Dialogs.sheet(this)
                     .setTitle(
                         if (tracks.size == 1) getString(R.string.main_add_one_to, tracks[0].title)
                         else getString(R.string.main_add_many_to, tracks.size)
@@ -915,14 +916,14 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
                     .setNegativeButton(R.string.action_cancel, null)
-                    .chorusShow()
+                    .sheetShow()
             }
         }
     }
 
     /** The playlist picked already holds these tracks: open it, or append again. */
     private fun alreadyInDialog(id: Long, name: String, tracks: List<Track>) {
-        Dialogs.builder(this)
+        Dialogs.sheet(this)
             .setTitle(
                 getString(
                     R.string.main_already_in,
@@ -941,7 +942,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             .setNegativeButton(R.string.action_cancel, null)
-            .chorusShow()
+            .sheetShow()
     }
 
     /** Name a new playlist, then add the waiting tracks to it. */
@@ -1030,7 +1031,7 @@ class MainActivity : AppCompatActivity() {
             getString(R.string.main_sort_az),
             getString(R.string.action_delete)
         )
-        Dialogs.builder(this)
+        Dialogs.sheet(this)
             .setTitle(label)
             .setItems(options) { _, which ->
                 when (which) {
@@ -1041,7 +1042,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             .setNegativeButton(R.string.action_cancel, null)
-            .chorusShow()
+            .sheetShow()
     }
 
     /**
@@ -1174,7 +1175,7 @@ class MainActivity : AppCompatActivity() {
             getString(R.string.main_backup_create),
             getString(R.string.main_backup_restore)
         )
-        Dialogs.builder(this)
+        Dialogs.sheet(this)
             .setTitle(R.string.main_backup_title)
             .setItems(options) { _, which ->
                 if (which == 0) {
@@ -1185,7 +1186,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             .setNegativeButton(R.string.action_cancel, null)
-            .chorusShow()
+            .sheetShow()
     }
 
     /** Write the whole app state the user cares about to the document they created. */
@@ -1555,7 +1556,7 @@ class MainActivity : AppCompatActivity() {
             val current = modes.indexOf(Settings.replayGainMode(this))
             // A single-choice dialog does not close itself, so it is dismissed by hand.
             var dialog: AlertDialog? = null
-            dialog = Dialogs.builder(this)
+            dialog = Dialogs.sheet(this)
                 .setTitle(R.string.settings_replaygain_title)
                 .setSingleChoiceItems(labels, current) { _, which ->
                     // The service re-applies the mode to the track that is playing, so the
@@ -1565,7 +1566,7 @@ class MainActivity : AppCompatActivity() {
                     dialog?.dismiss()
                 }
                 .setNegativeButton(R.string.action_cancel, null)
-                .chorusShow()
+                .sheetShow()
         }
 
         // Crossfade: off, or a fade length in seconds.
@@ -1589,7 +1590,7 @@ class MainActivity : AppCompatActivity() {
             )
             val current = seconds.indexOf(Settings.crossfadeSeconds(this)).coerceAtLeast(0)
             var dialog: AlertDialog? = null
-            dialog = Dialogs.builder(this)
+            dialog = Dialogs.sheet(this)
                 .setTitle(R.string.settings_crossfade_title)
                 .setSingleChoiceItems(labels, current) { _, which ->
                     Settings.setCrossfadeSeconds(this, seconds[which])
@@ -1597,7 +1598,7 @@ class MainActivity : AppCompatActivity() {
                     dialog?.dismiss()
                 }
                 .setNegativeButton(R.string.action_cancel, null)
-                .chorusShow()
+                .sheetShow()
         }
 
         // Equaliser: the phone's own effect chain, as one of its presets or hand-set bands.
@@ -1644,7 +1645,7 @@ class MainActivity : AppCompatActivity() {
                 else -> 1 + Settings.equaliserPreset(this).coerceIn(0, caps.presets.size - 1)
             }
             var dialog: AlertDialog? = null
-            dialog = Dialogs.builder(this)
+            dialog = Dialogs.sheet(this)
                 .setTitle(R.string.settings_equaliser_title)
                 .setSingleChoiceItems(labels.toTypedArray(), current) { _, which ->
                     when (which) {
@@ -1663,7 +1664,7 @@ class MainActivity : AppCompatActivity() {
                     if (which != customRow) dialog?.dismiss()
                 }
                 .setNegativeButton(R.string.action_cancel, null)
-                .chorusShow()
+                .sheetShow()
         }
 
         // Resume position: reopen on the same track at the same point.
@@ -1701,7 +1702,7 @@ class MainActivity : AppCompatActivity() {
             // Same shape as the ReplayGain row: a single-choice list that shows what is
             // selected and closes itself on the pick.
             var dialog: AlertDialog? = null
-            dialog = Dialogs.builder(this)
+            dialog = Dialogs.sheet(this)
                 .setTitle(R.string.settings_skip_title)
                 .setSingleChoiceItems(labels, current) { _, which ->
                     Settings.setSkipSeconds(this, choices[which])
@@ -1709,7 +1710,7 @@ class MainActivity : AppCompatActivity() {
                     dialog?.dismiss()
                 }
                 .setNegativeButton(R.string.action_cancel, null)
-                .chorusShow()
+                .sheetShow()
         }
 
         // Play on connect: plug in headphones or pair Bluetooth and it starts.
@@ -1747,7 +1748,7 @@ class MainActivity : AppCompatActivity() {
         fun showAccent() { accentValue.text = accentNames[Settings.accent(this)] }
         showAccent()
         findViewById<View>(R.id.settings_accent).setOnClickListener {
-            Dialogs.builder(this)
+            Dialogs.sheet(this)
                 .setTitle(R.string.main_accent_title)
                 .setSingleChoiceItems(accentNames, Settings.accent(this)) { d, which ->
                     Settings.setAccent(this, which)
@@ -1755,7 +1756,7 @@ class MainActivity : AppCompatActivity() {
                     recreate()
                 }
                 .setNegativeButton(R.string.action_cancel, null)
-                .chorusShow()
+                .sheetShow()
         }
 
         val themeValue = findViewById<TextView>(R.id.settings_theme_value)
@@ -1766,7 +1767,7 @@ class MainActivity : AppCompatActivity() {
         fun showTheme() { themeValue.text = themeNames[Settings.themeMode(this)] }
         showTheme()
         findViewById<View>(R.id.settings_theme).setOnClickListener {
-            Dialogs.builder(this)
+            Dialogs.sheet(this)
                 .setTitle(R.string.main_theme_title)
                 .setSingleChoiceItems(themeNames, Settings.themeMode(this)) { d, which ->
                     Settings.setThemeMode(this, which)
@@ -1774,7 +1775,7 @@ class MainActivity : AppCompatActivity() {
                     recreate()
                 }
                 .setNegativeButton(R.string.action_cancel, null)
-                .chorusShow()
+                .sheetShow()
         }
 
         val layoutValue = findViewById<TextView>(R.id.settings_album_layout_value)
@@ -1786,7 +1787,7 @@ class MainActivity : AppCompatActivity() {
         }
         showLayout()
         findViewById<View>(R.id.settings_album_layout).setOnClickListener {
-            Dialogs.builder(this)
+            Dialogs.sheet(this)
                 .setTitle(R.string.main_album_layout_title)
                 .setSingleChoiceItems(
                     layoutNames, if (Settings.albumGrid(this)) 0 else 1
@@ -1796,7 +1797,7 @@ class MainActivity : AppCompatActivity() {
                     recreate()
                 }
                 .setNegativeButton(R.string.action_cancel, null)
-                .chorusShow()
+                .sheetShow()
         }
 
         // Backup and restore: one JSON file the user picks, holding settings, playlists
@@ -2020,11 +2021,14 @@ class MainActivity : AppCompatActivity() {
      */
     private fun publishNowPlaying(player: Player) {
         val id = player.currentMediaItem?.mediaId?.toLongOrNull()
+        val playing = player.isPlaying
+        // Playing first, everywhere: the id push rebinds rows with the final state.
+        trackAdapter.isPlaying = playing
         trackAdapter.currentTrackId = id
-        searchPanel.setCurrentTrackId(id)
-        playlistPanel.setCurrentTrackId(id)
-        folderPanel.setCurrentTrackId(id)
-        genrePanel.setCurrentTrackId(id)
+        searchPanel.setCurrentTrackId(id, playing)
+        playlistPanel.setCurrentTrackId(id, playing)
+        folderPanel.setCurrentTrackId(id, playing)
+        genrePanel.setCurrentTrackId(id, playing)
     }
 
     override fun onDestroy() {

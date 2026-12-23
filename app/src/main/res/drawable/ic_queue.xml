@@ -1,26 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  Queue: three rows, each a bullet and a line — a list of what is playing next.
-
-  Drawn rather than the "≡" glyph it replaces, and deliberately different from
-  ic_lyrics: that one is four lines of text with no bullets, this one is three rows
-  with them. Both read as "a list", but only this one is the queue.
--->
+<!-- ic_queue.xml — Material Symbols "queue_music" (default), Apache 2.0. Fill is a placeholder; use sites tint from the theme. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="20dp"
     android:height="20dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
     <path
-        android:fillColor="#00000000"
-        android:pathData="M4.5,6.5 h1.6 M4.5,12 h1.6 M4.5,17.5 h1.6"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeWidth="2" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M9,6.5 H20 M9,12 H20 M9,17.5 H16"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeWidth="2" />
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M642.94-160q-47.94 0-81.44-33.56t-33.5-81.5q0-47.94 32.67-81.44Q593.33-390 640-390q15.97 0 30.48 3Q685-384 698-377v-343h182v71H758v375q0 47.5-33.56 80.75T642.94-160ZM120-320v-60h306v60H120Zm0-170v-60h473v60H120Zm0-170v-60h473v60H120Z" />
+    </group>
 </vector>

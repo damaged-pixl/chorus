@@ -6,6 +6,7 @@ import android.os.Looper
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
+import android.view.animation.DecelerateInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
@@ -111,7 +112,15 @@ class MiniPlayer @JvmOverloads constructor(
      */
     fun setVisible(visible: Boolean) {
         visibilityOverride = visible
+        val wasGone = visibility == View.GONE
         visibility = if (visible) View.VISIBLE else View.GONE
+        // Slide in from below the first time it appears; plain show if already laid out.
+        if (visible && wasGone) post {
+            if (visibility != View.VISIBLE) return@post
+            translationY = if (height > 0) height.toFloat() else Ui.dp(context, 64f)
+            animate().translationY(0f).setDuration(220)
+                .setInterpolator(DecelerateInterpolator(1.5f)).start()
+        }
     }
 
     override fun onAttachedToWindow() {

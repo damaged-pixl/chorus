@@ -278,7 +278,9 @@ class PlaylistPanel @JvmOverloads constructor(
      * MediaStore id of the track the shared player holds, or null. Pushed down by the host
      * (the same value the track list gets) so playlist rows carry the now-playing cue too.
      */
-    fun setCurrentTrackId(id: Long?) {
+    fun setCurrentTrackId(id: Long?, playing: Boolean) {
+        // Playing first: the id's rebind then already sees the final state.
+        adapter.isPlaying = playing
         adapter.currentTrackId = id
     }
 
@@ -325,7 +327,7 @@ class PlaylistPanel @JvmOverloads constructor(
             onAlbumRowLongPress?.invoke(track)
             return
         }
-        Dialogs.builder(context)
+        Dialogs.sheet(context)
             .setTitle(track.title)
             .setItems(
                 arrayOf(
@@ -341,7 +343,7 @@ class PlaylistPanel @JvmOverloads constructor(
                 }
             }
             .setNegativeButton(context.getString(R.string.action_cancel), null)
-            .chorusShow()
+            .sheetShow()
     }
 
     /**

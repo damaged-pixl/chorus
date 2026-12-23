@@ -1,11 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Next track: a triangle pointing right and a bar on the right. -->
+<!-- ic_next.xml — Material Symbols "skip_next" (default), Apache 2.0. Fill is a placeholder; use sites tint from the theme. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="26dp"
     android:height="26dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M15.8,5 h2.6 v14 h-2.6 Z M5,5.6 L15,12 L5,18.4 Z" />
+        android:pathData="M680-240v-480h60v480h-60Zm-460 0v-480l346 240-346 240Zm60-240Zm0 125 181-125-181-125v250Z" />
+    </group>
 </vector>

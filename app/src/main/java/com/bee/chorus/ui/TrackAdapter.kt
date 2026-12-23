@@ -5,8 +5,10 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.View
+import com.bee.chorus.PlayerActivity
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
@@ -54,6 +56,26 @@ class TrackAdapter(
             // Only the two rows that changed need rebinding.
             for (i in items.indices) {
                 if (items[i].id == previous || items[i].id == value) notifyItemChanged(i)
+            }
+        }
+
+    /**
+     * Whether the shared player is actually rolling. Pushed alongside [currentTrackId]
+     * (set it first, then the id, so the id's rebind already sees the final state);
+     * the playing row's bars animate only while this is true and freeze when it isn't.
+     */
+    var isPlaying: Boolean = false
+        set(value) {
+            if (field == value) return
+            field = value
+            // Only the playing row reads this — rebind exactly that one.
+            val id = currentTrackId
+            if (id == null) return
+            for (i in items.indices) {
+                if (items[i].id == id) {
+                    notifyItemChanged(i)
+                    break
+                }
             }
         }
 
@@ -124,12 +146,16 @@ class TrackAdapter(
         private val duration: TextView = view.findViewById(R.id.duration)
         private val star: ImageView = view.findViewById(R.id.track_star)
         private val cue: View = view.findViewById(R.id.now_playing_bar)
+        private val playingBars: EqualizerBars = view.findViewById(R.id.playing_bars)
 
         /** Off-star tint, resolved once per recycled holder, not per bind. */
         private val starOffColor = Theming.color(view.context, R.attr.chorusTextMuted)
 
         /** On-star tint: the amber accent, darkened on a light page so it still reads. */
         private val starOnColor = Theming.color(view.context, R.attr.chorusAccentText)
+
+        /** Idle title colour, captured once so the playing row can restore it. */
+        private val titleOffColors = title.textColors
 
         /** The row's two press/tint backgrounds, built once — a bind just swaps them. */
         private val rowIdle = Ui.rowBackground(view.context, cue = false)
@@ -148,12 +174,23 @@ class TrackAdapter(
             // Cue colours are read off the theme here rather than in the layout: a @color
             // resolves by configuration, not by theme, so it would ignore cycle mode.
             cue.background = Ui.accentBar(view.context)
+            // Bars match the cue bar and the seek fill exactly: one accent, one system.
+            playingBars.setColor(Ui.accent(view.context))
 
             // Set once: the handler resolves its own position at click time, so it never
             // needs re-binding and costs no allocation per bind.
             itemView.setOnClickListener {
                 val p = bindingAdapterPosition
-                if (p != RecyclerView.NO_POSITION) onClick?.invoke(p, items)
+                if (p != RecyclerView.NO_POSITION) {
+                    // Phonograph pattern: the row that is already playing opens the player
+                    // instead of silently restarting the track from 0:00.
+                    val track = items.getOrNull(p)
+                    if (track != null && track.id == currentTrackId) {
+                        PlayerActivity.start(view.context)
+                    } else {
+                        onClick?.invoke(p, items)
+                    }
+                }
             }
             // Set once like the click listener; returns the bound Track at gesture time.
             itemView.setOnLongClickListener {
@@ -169,7 +206,13 @@ class TrackAdapter(
             // fires the row's play action. Resolves its own position like the others.
             star.setOnClickListener {
                 val p = bindingAdapterPosition
-                if (p != RecyclerView.NO_POSITION) items.getOrNull(p)?.let { Favourites.toggle(it.id) }
+                if (p != RecyclerView.NO_POSITION) items.getOrNull(p)?.let {
+                    star.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                    star.animate().scaleX(1.3f).scaleY(1.3f).setDuration(80).withEndAction {
+                        star.animate().scaleX(1f).scaleY(1f).setDuration(120).start()
+                    }.start()
+                    Favourites.toggle(it.id)
+                }
             }
         }
 
@@ -187,6 +230,14 @@ class TrackAdapter(
                 showingCue = playing
                 itemView.background = if (playing) rowPlaying else rowIdle
             }
+
+            // The playing row swaps its art for the live bars (frozen when paused) and
+            // takes the readable accent for its title — the row that is rolling reads
+            // differently from every idle row at a glance. Art returns when it stops.
+            playingBars.visibility = if (playing) View.VISIBLE else View.GONE
+            playingBars.active = playing && isPlaying
+            art.visibility = if (playing) View.INVISIBLE else View.VISIBLE
+            if (playing) title.setTextColor(starOnColor) else title.setTextColor(titleOffColors)
 
             // MediaStore drops fields it cannot fill in, so build from the parts that
             // actually exist instead of concatenating blindly (which left a leading

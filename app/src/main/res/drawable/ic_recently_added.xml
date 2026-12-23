@@ -1,10 +1,12 @@
-<!-- Recently added: a plus — something new joined the library. -->
+<!-- ic_recently_added.xml — Material Symbols "add" (default), Apache 2.0. Fill is a placeholder; use sites tint from the theme. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="20dp"
     android:height="20dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M11,5 h2 v6 h6 v2 h-6 v6 h-2 v-6 L5,13 v-2 h6 Z" />
+        android:pathData="M450-450H200v-60h250v-250h60v250h250v60H510v250h-60v-250Z" />
+    </group>
 </vector>

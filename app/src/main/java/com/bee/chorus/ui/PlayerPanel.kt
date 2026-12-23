@@ -16,6 +16,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.AttributeSet
 import android.view.Gravity
+import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -890,7 +891,7 @@ class PlayerPanel @JvmOverloads constructor(
             context.getString(R.string.player_sleep_title)
         }
 
-        Dialogs.builder(context)
+        Dialogs.sheet(context)
             .setTitle(title)
             .setItems(options.toTypedArray()) { _, which ->
                 val picked = if (running) which - 1 else which
@@ -904,7 +905,7 @@ class PlayerPanel @JvmOverloads constructor(
                 }
             }
             .setNegativeButton(context.getString(R.string.action_close), null)
-            .chorusShow()
+            .sheetShow()
     }
 
     // ---------------------------------------------------------------- wiring
@@ -998,6 +999,10 @@ class PlayerPanel @JvmOverloads constructor(
             // Toggling notifies Favourites listeners, which comes straight back here
             // (favouritesListener) — so the pill flips without touching the player.
             val id = lastStarId ?: return@setOnClickListener
+            starButton.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            starButton.animate().scaleX(1.2f).scaleY(1.2f).setDuration(80).withEndAction {
+                starButton.animate().scaleX(1f).scaleY(1f).setDuration(120).start()
+            }.start()
             Favourites.toggle(id)
         }
 

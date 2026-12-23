@@ -116,7 +116,9 @@ class GenrePanel @JvmOverloads constructor(
     }
 
     /** MediaStore id of the track the shared player holds, or null. Pushed by the host. */
-    fun setCurrentTrackId(id: Long?) {
+    fun setCurrentTrackId(id: Long?, playing: Boolean) {
+        // Playing first: the id's rebind then already sees the final state.
+        trackAdapter.isPlaying = playing
         trackAdapter.currentTrackId = id
     }
 

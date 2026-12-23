@@ -523,6 +523,7 @@
              the back ladder steps out of it to the album list, then out of that. -->
         <com.bee.chorus.ui.ArtistPanel
             android:id="@+id/artist_panel"
+            android:background="@drawable/panel_surface"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone" />
@@ -531,12 +532,14 @@
              from the Genres door in the album sort bar, torn down by show(). -->
         <com.bee.chorus.ui.GenrePanel
             android:id="@+id/genre_panel"
+            android:background="@drawable/panel_surface"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone" />
 
         <com.bee.chorus.ui.FolderPanel
             android:id="@+id/folder_panel"
+            android:background="@drawable/panel_surface"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone" />
@@ -690,18 +693,21 @@
 
         <com.bee.chorus.ui.PlaylistPanel
             android:id="@+id/playlist_panel"
+            android:background="@drawable/panel_surface"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone" />
 
         <com.bee.chorus.ui.SearchPanel
             android:id="@+id/search_panel"
+            android:background="@drawable/panel_surface"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone" />
 
         <com.bee.chorus.ui.QueuePanel
             android:id="@+id/queue_panel"
+            android:background="@drawable/panel_surface"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone" />

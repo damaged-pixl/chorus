@@ -34,13 +34,28 @@
         android:importantForAccessibility="no"
         android:visibility="invisible" />
 
-    <ImageView
-        android:id="@+id/art"
+    <!-- Art slot. TrackAdapter swaps the art for @id/playing_bars while this row's track
+         is the playing one (bars animate only while the player rolls; frozen when
+         paused). Default gone so QueuePanel's copy of this row is untouched. -->
+    <FrameLayout
         android:layout_width="56dp"
-        android:layout_height="56dp"
-        android:scaleType="centerCrop"
-        android:contentDescription="@null"
-        android:importantForAccessibility="no" />
+        android:layout_height="56dp">
+
+        <ImageView
+            android:id="@+id/art"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no" />
+
+        <com.bee.chorus.ui.EqualizerBars
+            android:id="@+id/playing_bars"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <LinearLayout
         android:layout_width="0dp"

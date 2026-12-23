@@ -1,26 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  Shuffle: two lines crossing between the outputs, each ending in an arrowhead.
-  Stroked rather than filled, so the arrows read at 20dp.
--->
+<!-- ic_shuffle.xml — Material Symbols "shuffle" (default), Apache 2.0. Fill is a placeholder; use sites tint from the theme. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="20dp"
     android:height="20dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M3,7 h3.4 c1.7,0 2.7,0.9 3.5,2 L14.6,17.2 c0.8,1.1 1.8,1.8 3.4,1.8 H20"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeWidth="1.9" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M3,17 h3.4 c1.7,0 2.7,-0.9 3.5,-2 L14.6,6.8 c0.8,-1.1 1.8,-1.8 3.4,-1.8 H20"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeWidth="1.9" />
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M17.6,3.2 L21,5.4 L17.6,7.6 Z M17.6,16.4 L21,18.6 L17.6,20.8 Z" />
+        android:pathData="M576-160v-60h120L522-393l42-43 176 174v-121h60v223H576Zm-374 0-42-43 538-537H576v-60h224v223h-60v-120L202-160Zm193-363L160-757l43-43 235 234-43 43Z" />
+    </group>
 </vector>

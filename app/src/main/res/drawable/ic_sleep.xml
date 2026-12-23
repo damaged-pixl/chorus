@@ -1,23 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  Sleep timer: a clock face with hands at ten past ten. Stroked, and small (16dp) so it can
-  sit beside the countdown text on the same pill.
--->
+<!-- ic_sleep.xml — Material Symbols "schedule" (default), Apache 2.0. Fill is a placeholder; use sites tint from the theme. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="16dp"
     android:height="16dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
     <path
-        android:fillColor="#00000000"
-        android:pathData="M12,3 a9,9 0 1 1 -0.01,0"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="1.8" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M12,7 V12 L15.4,14"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:strokeWidth="1.8" />
+        android:fillColor="#FFFFFFFF"
+        android:pathData="m627-287 45-45-159-160v-201h-60v225l174 181ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-82 31.5-155t86-127.5Q252-817 325-848.5T480-880q82 0 155 31.5t127.5 86Q817-708 848.5-635T880-480q0 82-31.5 155t-86 127.5Q708-143 635-111.5T480-80Zm0-400Zm0 340q140 0 240-100t100-240q0-140-100-240T480-820q-140 0-240 100T140-480q0 140 100 240t240 100Z" />
+    </group>
 </vector>

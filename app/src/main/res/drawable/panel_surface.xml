@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The surface the overlay panels sit on: the app's raised surface with rounded TOP
+  corners and a hairline top edge, so a panel reads as its own sheet slid over the
+  library instead of "the home screen again" — the same raised-surface language the
+  bottom-sheet menus use. Colours are theme attributes: the same drawable serves the
+  normal, dark and cycle palettes.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/chorusSurface" />
+    <corners
+        android:topLeftRadius="20dp"
+        android:topRightRadius="20dp" />
+    <stroke
+        android:width="1dp"
+        android:color="?attr/chorusDivider" />
+</shape>

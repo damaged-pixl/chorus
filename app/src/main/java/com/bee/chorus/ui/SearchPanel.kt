@@ -137,7 +137,9 @@ class SearchPanel @JvmOverloads constructor(
      * MediaStore id of the track the shared player holds, or null. Pushed down by the host
      * (the same value the track list gets) so result rows carry the now-playing cue too.
      */
-    fun setCurrentTrackId(id: Long?) {
+    fun setCurrentTrackId(id: Long?, playing: Boolean) {
+        // Playing first: the id's rebind then already sees the final state.
+        adapter.isPlaying = playing
         adapter.currentTrackId = id
     }
 

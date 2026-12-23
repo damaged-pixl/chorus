@@ -1,21 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  Rescan: the two arrows that mean "load again". Used by the library rescan action in
-  Setup. Drawn as a loop, like ic_repeat, but with the arrows in opposite corners so it
-  reads as a refresh rather than a repeat.
--->
+<!-- ic_rescan.xml — Material Symbols "refresh" (default), Apache 2.0. Fill is a placeholder; use sites tint from the theme. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="20dp"
     android:height="20dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M19,12 a7,7 0 1 1 -2.1,-5"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeWidth="1.9" />
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M13.6,3.6 L18.4,6.2 L16.2,11.2 Z" />
+        android:pathData="M480-160q-133 0-226.5-93.5T160-480q0-133 93.5-226.5T480-800q85 0 149 34.5T740-671v-129h60v254H546v-60h168q-38-60-97-97t-137-37q-109 0-184.5 75.5T220-480q0 109 75.5 184.5T480-220q83 0 152-47.5T728-393h62q-29 105-115 169t-195 64Z" />
+    </group>
 </vector>

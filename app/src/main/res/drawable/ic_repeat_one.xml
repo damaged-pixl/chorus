@@ -1,37 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  Repeat one: the same loop as ic_repeat, with a 1 inside it. The loop fills the frame
-  for the same reason as the "all" variant — the first version sat small and high in
-  the 24x24 box and read as squished beside the shuffle icon.
--->
+<!-- ic_repeat_one.xml — Material Symbols "repeat_one" (default), Apache 2.0. Fill is a placeholder; use sites tint from the theme. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="20dp"
     android:height="20dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M5,7 H19"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeWidth="2" />
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M16,3.6 L20.6,7 L16,10.4 Z" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M19,7 v5 a4,4 0 0 1 -4,4 H5"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeWidth="2" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M9,12 L4.4,16 L9,19.6 Z" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M10.8,10.6 L13,8.8 V16"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:strokeWidth="1.9" />
+        android:pathData="M466-362v-189h-56v-49h105v238h-49ZM280-80 120-240l160-160 42 44-86 86h464v-160h60v220H236l86 86-42 44Zm-80-450v-220h524l-86-86 42-44 160 160-160 160-42-44 86-86H260v160h-60Z" />
+    </group>
 </vector>

@@ -279,7 +279,7 @@ class QueuePanel @JvmOverloads constructor(
             context.getString(R.string.action_move_down),
             context.getString(R.string.panel_remove_from_queue)
         )
-        Dialogs.builder(context)
+        Dialogs.sheet(context)
             .setTitle(title)
             .setItems(options) { _, which ->
                 PlayerHolder.whenReady { c ->
@@ -292,7 +292,7 @@ class QueuePanel @JvmOverloads constructor(
                 }
             }
             .setNegativeButton(context.getString(R.string.action_cancel), null)
-            .chorusShow()
+            .sheetShow()
     }
 
     /** Live index of [mediaId] in the real queue, or -1 once it is no longer there. */
